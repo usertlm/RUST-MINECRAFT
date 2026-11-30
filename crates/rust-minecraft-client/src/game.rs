@@ -13062,6 +13062,10 @@ impl Loading {
         options.world = None;
         options.server = None;
         let gui = self.gui.take().ok_or("missing menu bundle")?;
+        // The startup menu phase rasterized glyphs only into the old texture;
+        // build_renderer rebuilds it from atlas.pixels (without them), so the
+        // cache must be invalidated to re-rasterize into the new texture.
+        gui.atlas.font.reset_cache();
         let window = self.window.clone().ok_or("window closed")?;
         // Keep the loader's device and swap in the real textures in one step.
         if let Some(renderer) = &mut self.renderer {
