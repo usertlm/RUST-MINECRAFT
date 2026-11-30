@@ -1,0 +1,62 @@
+# Mods and data packs
+
+RustMinecraft has its own mod system, written for RustMinecraft and not compatible with Java mods. Data packs work in part. This page says what you can do with each today.
+
+## Mods
+
+RustMinecraft mods are written in Rust, compiled to WebAssembly and run in a sandbox. A mod can only do what it asks for and you allow, and a mod that crashes is switched off without taking the game down.
+
+> **Early.** The mod system is new. There is no store for RustMinecraft mods yet: they are files to put in a folder. The launcher's **Mods** page (see below) finds resource packs, shader packs and modpacks, not `.hmod` mods.
+
+**Playing with mods**
+
+1. Put the mod's `.hmod` file in the `rust-minecraft-mods` folder of the game folder (see [Install](/docs/install#first-launch) for where that is), or use the **Open Mod Folder** button on the Mods screen.
+2. Open **Options, Mods...**. Each mod is listed with what it may do ("May see your position, health and the time, draw text on your screen…") and a switch. Mods start off. Turn on the ones you trust.
+3. A mod that failed to load shows why, in red, on its row.
+
+**What a mod can do today**
+
+- **Client mods** read the same things the F3 screen shows (your position, health, food, the time), draw text panels on the HUD, show chat lines only you see, and add chat commands. They work in single player and on any server, and a server cannot see them.
+- **Content mods** add blocks and items from data and assets: models, textures, recipes, loot tables and tags, with no code. They work in single player today. This is also what the launcher's [modpack](/docs/modpacks) carry-over produces.
+- **Server mods**, which run where the world is simulated, are planned.
+
+**Making a mod**
+
+```sh
+rustup target add wasm32-unknown-unknown
+cargo install --git https://github.com/ludovic111/horizon cargo-rust-minecraft-mod
+cargo rust-minecraft-mod new my-mod
+cd my-mod
+cargo rust-minecraft-mod run
+```
+
+`run` builds the mod and starts the game with it. After an edit, `cargo rust-minecraft-mod build` rebuilds it and the running game reloads it. The full guide, with the API, the manifest and the roadmap, is [docs/mods.md](https://github.com/ludovic111/horizon/blob/main/docs/mods.md). What carries over from Java mods, and why jars cannot run, is in [the Java mod notes](https://github.com/ludovic111/horizon/blob/main/docs/research/java-mod-compat.md).
+
+## Finding resource packs, shader packs and modpacks
+
+The launcher's **Mods** page (launcher 0.17 and newer) searches [Modrinth](https://modrinth.com) for what RustMinecraft can load: resource packs, Java shader packs and modpacks. Each result says how well it runs in RustMinecraft (**Works**, **Partly**, or **Doesn't run**), and by default the page shows only what runs. **Install** downloads the file, checks it against the checksum Modrinth lists and refuses anything that does not match, then puts it in the right folder, with the packs it needs. **Update** and **Remove** are there too. A resource pack still has to be turned on in the game's Resource Packs screen, and a shader pack in Video, Shader Packs. A modpack is imported on the [Modpacks page](/docs/modpacks).
+
+CurseForge support is coming soon: the page shows it, but doesn't search it yet. The same things work from a terminal: `rust-minecraft-launcher mods search`, `install`, `update` and `remove`.
+
+## Java mods from the Mods page (next launcher release)
+
+Java code does not run in RustMinecraft, but much of what a mod adds is data: blocks, items, recipes, loot tables, tags, worldgen, textures. From the next launcher release, the Mods page also lists Fabric, NeoForge and Forge mods made for 26.3 and, before offering one, downloads its jar, checks it against Modrinth's checksum and reads it (without running it) to say what of it RustMinecraft runs:
+
+- **Works**: the mod is only content, and all of it carries over.
+- **Partly**: its content carries over; the row lists what does not, such as machines and containers, mobs, blocks or items with behaviour of their own, recipe types of its own, or Mixins.
+- **Doesn't run**: there is nothing to carry over (performance mods, libraries, mods that are all code). It is not offered.
+
+**Install** brings the mod over into `rust-minecraft-mods` and turns it on; start the game again to load it. Blocks take the closest vanilla block's shape, hardness and sounds, so a carried-over block can break faster or slower than in Java. Most popular mods today are **Partly** or **Doesn't run**: the verdict is the honest answer for each one.
+
+## Data packs
+
+A world's data packs go in its `datapacks` folder, as folders or `.zip` files with a `pack.mcmeta`, as in vanilla.
+
+**Works today (single player and open-to-LAN worlds):**
+
+- **Functions** (`.mcfunction`, with macros and line continuation), **function tags** (such as `minecraft:load` and `minecraft:tick`), **predicates** and **item modifiers**.
+- The `/function`, `/datapack` and `/reload` commands, and the choice of which packs are on, kept with the world.
+
+**Not applied from data packs yet:** custom recipes, loot tables, advancements and world generation. RustMinecraft reads those from the vanilla data it prepared, and from content mods.
+
+Vanilla's own data is always on, and it matches vanilla: every command runs as vanilla does, and recipes, loot and world generation are checked against the real game.

@@ -1,0 +1,37 @@
+/.local/
+/target/
+**/__pycache__/
+*.py[cod]
+/.venv/
+# Downloaded/decompiled game content and private profiling artifacts.
+*.jar
+*.class
+*.jfr
+*.hprof
+/decompiled/
+/minecraft/
+/assets/
+/run/
+/logs/
+/dist/
+/mods/rust-minecraft/build/
+/saves/
+/backups/
+/tools/logs/
+.DS_Store
+# What the client writes to its working directory when run from the repo root.
+/options.txt
+/rust-minecraft.txt
+/rust-minecraft-graphics.txt
+/rust-minecraft-controller.txt
+/rust-minecraft-extras.txt
+/rust-minecraft-player.txt
+/servers.dat
+/screenshots/
+/.rust-minecraft-cache/
+/crash-reports/
+/debug/
+/*.log
+/*.sock
+/shot.png
+
