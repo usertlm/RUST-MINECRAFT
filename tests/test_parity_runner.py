@@ -258,6 +258,9 @@ class OracleReuseTests(unittest.TestCase):
         python = Path(sys.executable).parent
         self.env = dict(os.environ, PATH=f"{self.shim}:{self.bin}:{python}", PARITY_SHIM_REAL_PATH=str(self.bin),
                         PARITY_SHIM_CACHE=str(root / "cache"))
+        import shutil as _sh
+        print(f"[setup] parity={parity.__file__!r} target_exists={(Path(parity.__file__).with_name('parity_shim.py')).exists()} "
+              f"which={_sh.which('java', path=str(self.shim))!r}", file=sys.stderr, flush=True)
         self.subprocess = subprocess
 
     def tearDown(self):
