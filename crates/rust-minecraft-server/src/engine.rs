@@ -1,4 +1,4 @@
-//! The engine: the game itself, run headless (`rust_minecraft-client --dedicated`, crates/rust_minecraft-client
+//! The engine: the game itself, run headless (`rust-minecraft-client --dedicated`, crates/rust-minecraft-client
 //! game/dedicated.rs). It reads the vanilla files the supervisor writes, takes console commands on stdin and
 //! logs on stdout.
 
@@ -12,7 +12,7 @@ use std::{
 };
 
 /// The game's program names, most specific first: the server build (the game without sound or
-/// controllers, so it needs neither ALSA nor udev on Linux; `rust_minecraft-server-linux-x86_64.tar.gz` holds it),
+/// controllers, so it needs neither ALSA nor udev on Linux; `rust-minecraft-server-linux-x86_64.tar.gz` holds it),
 /// else the full game.
 const PROGRAMS: [&str; 2] = ["rust-minecraft-engine", "rust-minecraft-client"];
 
@@ -20,7 +20,7 @@ fn exe(name: &str) -> String {
     format!("{name}{}", std::env::consts::EXE_SUFFIX)
 }
 
-/// The game program: `engine.path`, else one installed beside `rust_minecraft-server` (in the release in use when
+/// The game program: `engine.path`, else one installed beside `rust-minecraft-server` (in the release in use when
 /// it was installed by the installers), else one on the PATH.
 pub fn program(config: &Config, dir: &Path) -> Result<PathBuf, String> {
     program_in(config, dir, crate::update::Install::find().as_ref())
@@ -58,7 +58,7 @@ pub fn program_in(
         })
         .find(|p| p.is_file())
         .ok_or_else(|| {
-            "the game program (rust_minecraft-client) is neither beside rust_minecraft-server nor on the PATH: \
+            "the game program (rust-minecraft-client) is neither beside rust-minecraft-server nor on the PATH: \
              install it there, or set engine.path in server.toml"
                 .into()
         })
@@ -120,7 +120,7 @@ pub fn resource_candidates(config: &Config, dir: &Path, program: Option<&Path>) 
     }
     let version = "26.3";
     let mut out = vec![dir.join("resources")];
-    // A release folder or a checkout: .local/rust_minecraft-client/<version> beside the program or above it.
+    // A release folder or a checkout: .local/rust-minecraft-client/<version> beside the program or above it.
     if let Some(program) = program {
         for ancestor in program.ancestors().skip(1).take(4) {
             out.push(ancestor.join(".local/rust-minecraft-client").join(version));
@@ -129,7 +129,7 @@ pub fn resource_candidates(config: &Config, dir: &Path, program: Option<&Path>) 
     out
 }
 
-/// The prepared game files: a folder holding the manifest every `rust_minecraft-prepare` run writes
+/// The prepared game files: a folder holding the manifest every `rust-minecraft-prepare` run writes
 /// (`asset-index.json` comes only with the optional sounds, which a server doesn't need).
 pub fn resources(config: &Config, dir: &Path, program: Option<&Path>) -> Result<PathBuf, String> {
     let candidates = resource_candidates(config, dir, program);
@@ -144,7 +144,7 @@ pub fn resources(config: &Config, dir: &Path, program: Option<&Path>) -> Result<
                 .collect();
             format!(
                 "no prepared game files. RustMinecraft reads them from your own copy of Minecraft 26.3:\n\
-                 prepare them with `rust_minecraft-prepare --prepare --server-jar PATH` (or the launcher) and copy \
+                 prepare them with `rust-minecraft-prepare --prepare --server-jar PATH` (or the launcher) and copy \
                  the folder to resources/ here, or set engine.resources in server.toml. Looked in:\n{}",
                 tried.join("\n")
             )
@@ -155,7 +155,7 @@ pub fn resources(config: &Config, dir: &Path, program: Option<&Path>) -> Result<
 /// on the control endpoint.
 pub fn spawn(program: &Path, resources: &Path, dir: &Path) -> std::io::Result<Child> {
     // The game runs in the server folder, so a folder given relative to ours (`--dir srv`) would put its
-    // control endpoint in `srv/srv/.rust_minecraft`, which doesn't exist.
+    // control endpoint in `srv/srv/.rust-minecraft`, which doesn't exist.
     let dir = std::path::absolute(dir)?;
     let resources = std::path::absolute(resources)?;
     let mut command = Command::new(program);
@@ -261,7 +261,7 @@ mod tests {
         let config = Config::default();
         let server = root.join("server");
         assert!(resources(&config, &server, Some(&program)).is_err());
-        // What `rust_minecraft-prepare` writes on every run; no asset index without `rust_minecraft-prepare sounds`.
+        // What `rust-minecraft-prepare` writes on every run; no asset index without `rust-minecraft-prepare sounds`.
         std::fs::write(prepared.join("rust-minecraft-resources.json"), "{}").unwrap();
         assert_eq!(resources(&config, &server, Some(&program)), Ok(prepared));
         std::fs::remove_dir_all(&root).unwrap();
@@ -273,19 +273,19 @@ mod tests {
         let text = start_failure(
             program,
             Some(127),
-            "/opt/rust_minecraft/rust_minecraft-client: error while loading shared libraries: libasound.so.2: cannot open \
+            "/opt/rust-minecraft/rust-minecraft-client: error while loading shared libraries: libasound.so.2: cannot open \
              shared object file: No such file or directory\n",
         );
         assert!(text.starts_with(
-            "the game (/opt/rust_minecraft/rust_minecraft-client) can't start (exit status 127): /opt/rust_minecraft/rust_minecraft-client: \
+            "the game (/opt/rust-minecraft/rust-minecraft-client) can't start (exit status 127): /opt/rust-minecraft/rust-minecraft-client: \
              error while loading shared libraries: libasound.so.2"
         ));
         assert!(text.contains("sudo apt install libasound2 libudev1"));
-        // Another library: no ALSA advice (the server build, rust_minecraft-engine, links neither).
+        // Another library: no ALSA advice (the server build, rust-minecraft-engine, links neither).
         let engine = start_failure(
             Path::new("/opt/rust-minecraft/rust-minecraft-engine"),
             Some(127),
-            "/opt/rust_minecraft/rust_minecraft-engine: error while loading shared libraries: libgcc_s.so.1: cannot open \
+            "/opt/rust-minecraft/rust-minecraft-engine: error while loading shared libraries: libgcc_s.so.1: cannot open \
              shared object file: No such file or directory\n",
         );
         assert!(!engine.contains("libasound"), "{engine}");

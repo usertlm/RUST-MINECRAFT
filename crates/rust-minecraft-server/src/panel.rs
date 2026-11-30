@@ -174,7 +174,7 @@ fn handle(shared: &Arc<Shared>, address: SocketAddr, request: &Request) -> Respo
         }
         _ => {}
     }
-    if method == "POST" && request.header("x-rust-minecraft") != Some("1") {
+    if method == "POST" && request.header("x-rustminecraft") != Some("1") {
         return Response::error(403, "missing the X-RustMinecraft header");
     }
     if (method, path) == ("POST", "/logout") {
