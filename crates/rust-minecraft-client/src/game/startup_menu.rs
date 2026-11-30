@@ -278,8 +278,13 @@ impl Loading {
         }
         rust_minecraft_client::hud::GUI_SCALE.store(self.settings.gui_scale, Ordering::Relaxed);
         if let Some(gui) = &mut self.gui {
-            gui.atlas.font.uniform = self.settings.force_unicode;
-            gui.atlas.font.japanese = self.settings.japanese_glyphs;
+            if gui.atlas.font.uniform != self.settings.force_unicode
+                || gui.atlas.font.japanese != self.settings.japanese_glyphs
+            {
+                gui.atlas.font.uniform = self.settings.force_unicode;
+                gui.atlas.font.japanese = self.settings.japanese_glyphs;
+                gui.atlas.font.reset_cache();
+            }
         }
         if let Some(window) = &self.window
             && let Some(want) = self.fullscreen.request(self.settings.fullscreen)
