@@ -112,6 +112,12 @@ pub fn fonts(root: &Path, minecraft: Option<&Path>, log: Log) -> Result<PathBuf,
     copy_assets(root, minecraft, log, is_font, "Font", &UNIFONT)
 }
 
+/// Copies every language Mojang ships plus the language list (`pack.mcmeta`), which the client
+/// JAR does not contain (it ships only `en_us`). Also usable on prepared resources without Java.
+pub fn lang(root: &Path, minecraft: Option<&Path>, log: Log) -> Result<PathBuf, String> {
+    copy_assets(root, minecraft, log, is_lang, "Language", &["pack.mcmeta"])
+}
+
 /// Full preparation can run from cached JARs without an official launcher install.
 pub(crate) fn optional_assets(root: &Path, minecraft: Option<&Path>, log: Log) {
     if let Err(error) = panorama(root, minecraft, log) {
@@ -127,6 +133,11 @@ pub(crate) fn optional_assets(root: &Path, minecraft: Option<&Path>, log: Log) {
     if let Err(error) = packs(root, minecraft, log) {
         log(&format!(
             "Programmer Art and High Contrast not imported: {error}; run rust-minecraft-prepare packs later"
+        ));
+    }
+    if let Err(error) = lang(root, minecraft, log) {
+        log(&format!(
+            "Languages not imported: {error}; run rust-minecraft-prepare lang later"
         ));
     }
 }
@@ -178,6 +189,11 @@ fn is_built_in_pack(name: &str) -> bool {
 /// The fonts only the asset index holds (the JAR has the bitmap fonts).
 fn is_font(name: &str) -> bool {
     name.starts_with("minecraft/font/")
+}
+
+/// The language files and the language list only the asset index holds (the JAR ships only `en_us`).
+fn is_lang(name: &str) -> bool {
+    name == "pack.mcmeta" || name.starts_with("minecraft/lang/")
 }
 
 fn copy_assets(
@@ -533,13 +549,14 @@ mod tests {
                 lines[0],
                 format!("Title panorama not imported: {error}; run rust-minecraft-prepare panorama later")
             );
-            // The fonts and packs come on their own when only a panorama face is missing.
+            // The fonts, packs and languages come on their own when only a panorama face is missing.
             match missing {
                 "last-object" => assert_eq!(
                     lines[1..],
                     [
                         "Font assets ready: 2 files, 0.0 MB",
-                        "Built-in pack assets ready: 2 files, 0.0 MB"
+                        "Built-in pack assets ready: 2 files, 0.0 MB",
+                        "Languages not imported: pack.mcmeta is missing from the asset index; run rust-minecraft-prepare lang later"
                     ]
                 ),
                 _ => {
@@ -549,9 +566,14 @@ mod tests {
                             && lines[2].ends_with("; run rust-minecraft-prepare packs later"),
                         "{lines:?}"
                     );
+                    assert!(
+                        lines[3].starts_with("Languages not imported: ")
+                            && lines[3].ends_with("; run rust-minecraft-prepare lang later"),
+                        "{lines:?}"
+                    );
                 }
             }
-            assert_eq!(lines.len(), 3);
+            assert_eq!(lines.len(), 4);
             for name in PANORAMA {
                 assert_eq!(fs::read(target.join(name)).unwrap(), b"jar placeholder");
             }

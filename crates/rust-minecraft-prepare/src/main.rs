@@ -20,6 +20,7 @@ Usage: rust_minecraft-prepare [--prepare] [--server-jar PATH] [--minecraft-dir P
        rust_minecraft-prepare panorama [--minecraft-dir PATH] [--root PATH]
        rust_minecraft-prepare fonts [--minecraft-dir PATH] [--root PATH]
        rust_minecraft-prepare packs [--minecraft-dir PATH] [--root PATH]
+       rust_minecraft-prepare lang [--minecraft-dir PATH] [--root PATH]
 
   --prepare             Import the pinned game files from your own copy first
   --server-jar PATH     The pinned server jar you downloaded yourself
@@ -36,7 +37,8 @@ The resources go to <root>/.local/rust_minecraft-client/<version>; pass that to 
 rust_minecraft-prepare panorama repairs the classic menu background in existing resources without Java.
 rust_minecraft-prepare fonts adds the GNU Unifont glyphs (characters the bitmap fonts lack) the same way.
 rust_minecraft-prepare packs adds the built-in Programmer Art and High Contrast resource packs the same way.
-Full preparation also imports all three after extracting the client JAR's placeholders.
+rust_minecraft-prepare lang adds every language and the language list (pack.mcmeta) the same way.
+Full preparation also imports all four after extracting the client JAR's placeholders.
 
 rust_minecraft-prepare sounds copies the pinned version's sounds (about 380 MB) from the official
 launcher's asset store into the same folder, checking every file. It is optional: without it the
@@ -69,7 +71,7 @@ fn main() -> ExitCode {
     let mut root = None;
     let mut args = std::env::args_os().skip(1).peekable();
     let assets =
-        args.next_if(|a| matches!(a.to_str(), Some("sounds" | "panorama" | "fonts" | "packs")));
+        args.next_if(|a| matches!(a.to_str(), Some("sounds" | "panorama" | "fonts" | "packs" | "lang")));
     while let Some(arg) = args.next() {
         let text = arg.to_string_lossy().into_owned();
         let (flag, inline) = match text.split_once('=') {
@@ -137,6 +139,9 @@ fn main() -> ExitCode {
         }
         Some("packs") => {
             rust_minecraft_prepare::packs(&options.root, options.minecraft_dir.as_deref(), &log)
+        }
+        Some("lang") => {
+            rust_minecraft_prepare::lang(&options.root, options.minecraft_dir.as_deref(), &log)
         }
         _ => rust_minecraft_prepare::prepare(&options, &log),
     };
