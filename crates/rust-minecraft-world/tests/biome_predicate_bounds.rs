@@ -16,18 +16,18 @@ fn biome_registry_identity_and_holder_set_bounds() {
     let bindings = BiomePredicateBindings::new(&names, &tags).unwrap();
     assert!(
         bindings
-            .resolve(r##""#rust_minecraft:empty""##)
+            .resolve(r##""#rust-minecraft:empty""##)
             .unwrap()
             .is_empty()
     );
     assert_eq!(
         bindings
-            .resolve(r##""#rust_minecraft:both""##)
+            .resolve(r##""#rust-minecraft:both""##)
             .unwrap()
             .len(),
         2
     );
-    assert!(bindings.resolve(r##"["#rust_minecraft:both"]"##).is_err());
+    assert!(bindings.resolve(r##"["#rust-minecraft:both"]"##).is_err());
     assert!(
         bindings
             .resolve(&serde_json::to_string(&vec!["plains"; 8193]).unwrap())

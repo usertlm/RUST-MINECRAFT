@@ -1,9 +1,9 @@
 //! Lithostitched's processors that pick processors, carried as data
-//! (`rust_minecraft:apply_random` and `rust_minecraft:condition`): one runs a processor
+//! (`rust-minecraft:apply_random` and `rust-minecraft:condition`): one runs a processor
 //! list drawn by weight, the other one list or another by a test of the
 //! block. Both draw from Lithostitched's RandomSettings: a random seeded from
 //! the world seed and a name, at the block, the piece or the structure.
-//! `rust_minecraft:set_block` is its `set_block`, which the conditions mostly run.
+//! `rust-minecraft:set_block` is its `set_block`, which the conditions mostly run.
 use super::{Processor, ProcessorList};
 use crate::{
     registry::{BlockRegistry, BlockStateId},

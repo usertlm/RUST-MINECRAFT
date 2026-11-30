@@ -1,4 +1,4 @@
-//! Formations' SimpleStructure (`rust_minecraft:formations`, which
+//! Formations' SimpleStructure (`rust-minecraft:formations`, which
 //! `rust_minecraft-port-pack` writes for its `formations:simple`; docs/modpacks.md):
 //! one pool element at a random spot of the chunk, at a height its
 //! placement finds in the noise columns under the element's corners and
@@ -6,7 +6,7 @@
 //!
 //! Its PiecedStructure (the fountain) starts the same way, then lays out
 //! the element's jigsaw children with vanilla's jigsaw
-//! ([`super::jigsaw::add_children`]): `rust_minecraft:pieced` on the structure
+//! ([`super::jigsaw::add_children`]): `rust-minecraft:pieced` on the structure
 //! holds its `max_depth` and `max_distance_from_center`.
 use super::{
     BoundingBox, Rotation, StructureResources,

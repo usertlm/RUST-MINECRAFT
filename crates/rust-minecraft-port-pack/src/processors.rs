@@ -3,7 +3,7 @@
 //!
 //! - Moog's Structure Lib's and Repurposed Structures' spawner randomizing
 //!   processors pick a mob from a weighted list for each spawner. They become
-//!   `rust_minecraft:spawner_mobs` (`rust_minecraft_world::worldgen::structure::processor`),
+//!   `rust-minecraft:spawner_mobs` (`rust_minecraft_world::worldgen::structure::processor`),
 //!   with Repurposed's `rs_spawners` list written in.
 //! - YUNG's Better Dungeons and Better Desert Temples turn a spawner or a
 //!   placeholder block into a spawner of a fixed mob. That is vanilla's `rule`
@@ -13,11 +13,11 @@
 //! - Lithostitched's `reference` runs other processor lists in turn: their
 //!   processors are written in its place (Choice Theorem's Overhauled
 //!   Villages builds most of its lists so). Its `apply_random` and
-//!   `condition` become the game's `rust_minecraft:apply_random` and
-//!   `rust_minecraft:condition`, with the lists inside them carried the same way,
-//!   and its `set_block` (simple or weighted states) `rust_minecraft:set_block`.
+//!   `condition` become the game's `rust-minecraft:apply_random` and
+//!   `rust-minecraft:condition`, with the lists inside them carried the same way,
+//!   and its `set_block` (simple or weighted states) `rust-minecraft:set_block`.
 //! - Repurposed Structures' mineshaft sky view becomes the game's
-//!   `rust_minecraft:mineshaft_sky_view`.
+//!   `rust-minecraft:mineshaft_sky_view`.
 //! - Choice Theorem's Overhauled Village's `modular_compat` runs another
 //!   list only when the mod it names is loaded: that list is written in its
 //!   place when the mod is ported along, and it is taken out (a no-op, as in
@@ -298,7 +298,7 @@ fn nested(list: &Value, data: &ProcessorData, carried: &mut BTreeMap<String, usi
     list
 }
 
-/// Lithostitched's `apply_random` as `rust_minecraft:apply_random`: its weighted
+/// Lithostitched's `apply_random` as `rust-minecraft:apply_random`: its weighted
 /// lists, or its set of lists at weight 1. A tag is not carried.
 fn apply_random(
     p: &Value,
@@ -344,7 +344,7 @@ fn apply_random(
     Some(out)
 }
 
-/// Lithostitched's `condition` as `rust_minecraft:condition`, when the game runs
+/// Lithostitched's `condition` as `rust-minecraft:condition`, when the game runs
 /// every condition in it (true, all_of, any_of, not, random_chance,
 /// matching_blocks with plain property values); else it stays Java.
 fn condition(
@@ -656,7 +656,7 @@ fn as_data(kind: &str, p: &Value, data: &ProcessorData) -> Option<Vec<Value>> {
 
 /// YUNG's leg processors (Better Ocean Monuments, Better Witch Huts): a
 /// placeholder block becomes `state` and a column of it runs down through
-/// air and fluids: the game's `rust_minecraft:yung_pillar` with fixed states, and
+/// air and fluids: the game's `rust-minecraft:yung_pillar` with fixed states, and
 /// the placeholder's properties kept for the fence legs.
 fn yung_leg(target: &str, state: Value, keep_properties: bool) -> Value {
     let fixed = json!({"entries": [], "defaultBlockState": state});
@@ -667,9 +667,9 @@ fn yung_leg(target: &str, state: Value, keep_properties: bool) -> Value {
 
 /// Better Ocean Monuments' processors (no fields; what they do is in their
 /// Java code): placeholder blocks as vanilla's `rule` or the game's
-/// `rust_minecraft:pick` (a new `nextFloat` for each chance, as the mod draws),
-/// and its sea-level ones as the game's `rust_minecraft:flood_air`,
-/// `rust_minecraft:waterlog` and `rust_minecraft:keep_world_block`.
+/// `rust-minecraft:pick` (a new `nextFloat` for each chance, as the mod draws),
+/// and its sea-level ones as the game's `rust-minecraft:flood_air`,
+/// `rust-minecraft:waterlog` and `rust-minecraft:keep_world_block`.
 fn ocean_monument(kind: &str) -> Option<Vec<Value>> {
     let rule = |rules: &[(&str, Value)]| {
         let rules: Vec<Value> = rules
@@ -806,7 +806,7 @@ const VAULT_STATES: States = (
 /// Moog's trial spawner and vault processors keep the block, take keys out
 /// of its block entity and set others. As vanilla's `rule`: one rule per
 /// state of the block, matching it and writing it back, with the game's
-/// `rust_minecraft:edit` modifier taking out `remove` and merging `nbt(state)` in.
+/// `rust-minecraft:edit` modifier taking out `remove` and merging `nbt(state)` in.
 fn same_state_rule(
     states: &States,
     remove: &[&str],
@@ -899,7 +899,7 @@ fn block(id: &str) -> Value {
 
 /// Better Desert Temples' placeholder blocks (glass, concrete and wool in
 /// the templates) as the mod's processors turn them: the fixed ones as
-/// vanilla's `rule`, the random ones as the game's `rust_minecraft:pick`, with the
+/// vanilla's `rule`, the random ones as the game's `rust-minecraft:pick`, with the
 /// mod's bounds on one `nextFloat` (YUNG's BlockStateRandomizer adds its
 /// chances up in floats). The ones that read or change the world around
 /// (pillars, Diorite's waterlogging) stay dropped.
@@ -996,7 +996,7 @@ fn desert_temple(kind: &str) -> Option<Value> {
     })
 }
 
-/// [`as_data`]'s `rust_minecraft:spawner_mobs` for the mods' spawner randomizing
+/// [`as_data`]'s `rust-minecraft:spawner_mobs` for the mods' spawner randomizing
 /// processors, whose fields have the same names and defaults.
 fn spawner_mobs(p: &Value, mobs: Vec<Value>, rules: Option<Value>) -> Value {
     let mut out = json!({"processor_type": "rust-minecraft:spawner_mobs", "mobs": mobs});

@@ -739,7 +739,7 @@ const ADDABLE: [(&str, &str); 2] = [
     ("worldgen/template_pools.json", "elements"),
 ];
 
-/// A mod file's additions (`rust_minecraft:add_to`): its entries appended to the
+/// A mod file's additions (`rust-minecraft:add_to`): its entries appended to the
 /// list of each set or pool it names, as lithostitched's
 /// `add_structure_set_entries` and `add_template_pool_elements` do for
 /// NeoForge and Fabric packs.

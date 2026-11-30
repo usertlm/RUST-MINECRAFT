@@ -10,7 +10,7 @@ use std::{
 pub const MANIFEST: &str = "rust-minecraft-mod.toml";
 /// The component's file name in a `.hmod` or a mod folder.
 pub const WASM: &str = "mod.wasm";
-/// The API (WIT package `rust_minecraft:mods`) versions this build runs: a mod
+/// The API (WIT package `rust-minecraft:mods`) versions this build runs: a mod
 /// built for any 0.1.x SDK.
 pub const API: &str = "0.1";
 /// The manifest `api` lines this build loads. 0.2 is 0.1 plus content:
@@ -81,7 +81,7 @@ impl Capability {
         Capability::Storage,
         Capability::Registries,
     ];
-    /// The WIT interface it grants, in `rust_minecraft:mods`.
+    /// The WIT interface it grants, in `rust-minecraft:mods`.
     pub fn interface(self) -> &'static str {
         match self {
             Capability::GameRead => "game",
@@ -314,7 +314,7 @@ pub fn componentize(core: &[u8]) -> Result<Vec<u8>, String> {
         .map_err(|e| format!("{e:#}"))
 }
 
-/// The names a component imports: `rust_minecraft:mods/game@0.1.0`, ...
+/// The names a component imports: `rust-minecraft:mods/game@0.1.0`, ...
 #[cfg(feature = "pack")]
 pub fn component_imports(component: &[u8]) -> Result<Vec<String>, String> {
     use wit_parser::{WorldItem, WorldKey};

@@ -624,12 +624,12 @@ fn content_root_carries_a_structure_mod() {
         // Additions to vanilla's set and pool; a target nobody defines is skipped.
         (
             "data/huts/worldgen/structure_set/added/villages.json",
-            r#"{"rust_minecraft:add_to": "minecraft:villages",
+            r#"{"rust-minecraft:add_to": "minecraft:villages",
                 "structures": [{"structure": "huts:hut", "weight": 3}]}"#,
         ),
         (
             "data/huts/worldgen/template_pool/added/houses.json",
-            r#"{"rust_minecraft:add_to": ["othermod:houses", "minecraft:village/plains/houses"],
+            r#"{"rust-minecraft:add_to": ["othermod:houses", "minecraft:village/plains/houses"],
                 "elements": [{"weight": 2, "element": {"element_type": "minecraft:single_pool_element",
                 "location": "huts:hut", "projection": "rigid", "processors": "minecraft:empty"}}]}"#,
         ),

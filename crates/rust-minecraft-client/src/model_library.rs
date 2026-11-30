@@ -148,14 +148,14 @@ mod tests {
             std::process::id()
         )));
         fixture.write("rust-minecraft:parent", r##"{"textures":{"side":"#all","all":"block/stone"},"elements":[{"from":[0,0,0],"to":[16,8,16],"faces":{"up":{"texture":"#side"}}}]}"##);
-        fixture.write("rust-minecraft:nested/child", r#"{"parent":"rust_minecraft:parent","textures":{"all":"block/glass"},"display":{"gui":{"rotation":[30,45,0]}}}"#);
+        fixture.write("rust-minecraft:nested/child", r#"{"parent":"rust-minecraft:parent","textures":{"all":"block/glass"},"display":{"gui":{"rotation":[30,45,0]}}}"#);
         fixture.write("rust-minecraft:broken", "{");
         fixture.write(
             "rust-minecraft:dangling",
-            r#"{"parent":"rust_minecraft:absent"}"#,
+            r#"{"parent":"rust-minecraft:absent"}"#,
         );
-        fixture.write("rust-minecraft:a", r#"{"parent":"rust_minecraft:b"}"#);
-        fixture.write("rust-minecraft:b", r#"{"parent":"rust_minecraft:a"}"#);
+        fixture.write("rust-minecraft:a", r#"{"parent":"rust-minecraft:b"}"#);
+        fixture.write("rust-minecraft:b", r#"{"parent":"rust-minecraft:a"}"#);
         fixture.write(
             GENERATED_MODEL,
             r#"{"elements":[{"from":[0,0,0],"to":[1,1,1],"faces":{"up":{"texture":"particle"}}}],"gui_light":"side"}"#,

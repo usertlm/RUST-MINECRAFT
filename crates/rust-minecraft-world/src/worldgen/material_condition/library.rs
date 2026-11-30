@@ -304,7 +304,7 @@ mod tests {
         let definitions = BTreeMap::from([
             (
                 "rust-minecraft:a".to_owned(),
-                r#"{"type":"condition","if_true":{"type":"hole"},"then_run":"rust_minecraft:z"}"#
+                r#"{"type":"condition","if_true":{"type":"hole"},"then_run":"rust-minecraft:z"}"#
                     .to_owned(),
             ),
             (
@@ -324,10 +324,10 @@ mod tests {
         };
         let mut valid = load(&definitions).unwrap();
         for bad in [
-            r#"{"type":"condition","if_true":{"type":"hole"},"then_run":"rust_minecraft:a"}"#,
-            r#"{"type":"condition","if_true":{"type":"hole"},"then_run":"rust_minecraft:missing"}"#,
-            r#""rust_minecraft:z""#,
-            r#"{"type":"ore_vein","ore_block":"stone","raw_ore_block":"stone","filler_block":"stone","raw_ore_chance":0.1,"density":"rust_minecraft:missing","richness":0,"filler_gap":0}"#,
+            r#"{"type":"condition","if_true":{"type":"hole"},"then_run":"rust-minecraft:a"}"#,
+            r#"{"type":"condition","if_true":{"type":"hole"},"then_run":"rust-minecraft:missing"}"#,
+            r#""rust-minecraft:z""#,
+            r#"{"type":"ore_vein","ore_block":"stone","raw_ore_block":"stone","filler_block":"stone","raw_ore_chance":0.1,"density":"rust-minecraft:missing","richness":0,"filler_gap":0}"#,
         ] {
             let mut invalid = definitions.clone();
             invalid.insert("rust-minecraft:z".to_owned(), bad.to_owned());

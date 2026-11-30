@@ -53,7 +53,7 @@ enum PosRule {
         max_dist: i32,
         axis: Option<usize>,
     },
-    /// `rust_minecraft:piece_origin_axis_aligned_linear_pos`: Repurposed Structures'
+    /// `rust-minecraft:piece_origin_axis_aligned_linear_pos`: Repurposed Structures'
     /// PieceOriginAxisAlignedLinearPosRuleTest, vanilla's axis-aligned chance
     /// over the block's distance from the template's origin along one axis.
     PieceOrigin {
@@ -63,7 +63,7 @@ enum PosRule {
         max_dist: i32,
         axis: usize,
     },
-    /// `rust_minecraft:y_value`: Repurposed Structures' YValuePosRuleTest, the
+    /// `rust-minecraft:y_value`: Repurposed Structures' YValuePosRuleTest, the
     /// block's world height in `min_y_value..=max_y_value`.
     YValue {
         min: i32,
@@ -76,7 +76,7 @@ enum Modifier {
     Clear,
     AppendLoot(String),
     AppendStatic(Compound),
-    /// `rust_minecraft:edit`: `remove`'s keys taken out of the block entity, then
+    /// `rust-minecraft:edit`: `remove`'s keys taken out of the block entity, then
     /// `data` merged in as append_static does. The data form of the mods'
     /// processors that copy a block entity and change parts of it (Moog's
     /// trial spawners and vaults drop their saved state).
@@ -292,53 +292,53 @@ pub enum Processor {
     SpawnerMobs(Box<SpawnerMobs>),
     Pick(Box<Pick>),
     CountCap(Box<CountCap>),
-    /// `rust_minecraft:block_swap` (Lithostitched's `block_swap`): blocks by name
+    /// `rust-minecraft:block_swap` (Lithostitched's `block_swap`): blocks by name
     /// become others, keeping the properties both have.
     BlockSwap(std::collections::BTreeMap<String, String>),
-    /// `rust_minecraft:apply_random` (Lithostitched's `apply_random`): a processor
+    /// `rust-minecraft:apply_random` (Lithostitched's `apply_random`): a processor
     /// list drawn by weight runs on the block.
     ApplyRandom(Box<lithostitched::ApplyRandom>),
-    /// `rust_minecraft:condition` (Lithostitched's `condition`): `then` or `else`
+    /// `rust-minecraft:condition` (Lithostitched's `condition`): `then` or `else`
     /// runs on the block, by a test of it.
     Condition(Box<lithostitched::Conditional>),
-    /// `rust_minecraft:set_block` (Lithostitched's `set_block`).
+    /// `rust-minecraft:set_block` (Lithostitched's `set_block`).
     SetBlock(Box<lithostitched::SetBlock>),
-    /// `rust_minecraft:pillar` (Repurposed Structures' and Moog's pillars): a
+    /// `rust-minecraft:pillar` (Repurposed Structures' and Moog's pillars): a
     /// trigger block starts a column down to the ground.
     Pillar(Box<pillars::Pillar>),
-    /// `rust_minecraft:bottom_pillar` (Repurposed Structures'): the bottom layer
+    /// `rust-minecraft:bottom_pillar` (Repurposed Structures'): the bottom layer
     /// continues down to the ground.
     BottomPillar(Box<pillars::BottomPillar>),
-    /// `rust_minecraft:close_off_fluid_sources` (Repurposed Structures' and Moog's):
+    /// `rust-minecraft:close_off_fluid_sources` (Repurposed Structures' and Moog's):
     /// fluid sources beside open blocks are walled off.
     CloseOffFluidSources(Box<pillars::CloseOffFluidSources>),
-    /// `rust_minecraft:close_off_air_sources` (Repurposed Structures'): air and
+    /// `rust-minecraft:close_off_air_sources` (Repurposed Structures'): air and
     /// other liquids beside the template's fluids are walled off.
     CloseOffAirSources(Box<pillars::CloseOffAirSources>),
-    /// `rust_minecraft:yung_pillar` (YUNG's pillars: Better Fortresses, Better
+    /// `rust-minecraft:yung_pillar` (YUNG's pillars: Better Fortresses, Better
     /// Jungle Temples).
     YungPillar(Box<pillars::YungPillar>),
-    /// `rust_minecraft:stair_pillar` (Better Fortresses' stair supports).
+    /// `rust-minecraft:stair_pillar` (Better Fortresses' stair supports).
     StairPillar(Box<pillars::StairPillar>),
-    /// `rust_minecraft:flood_air` (Better Ocean Monuments'): air below sea level
+    /// `rust-minecraft:flood_air` (Better Ocean Monuments'): air below sea level
     /// becomes water.
     FloodAir(Box<sea_level::FloodAir>),
-    /// `rust_minecraft:waterlog` (Better Ocean Monuments'): blocks below sea level
+    /// `rust-minecraft:waterlog` (Better Ocean Monuments'): blocks below sea level
     /// are waterlogged.
     Waterlog,
-    /// `rust_minecraft:keep_world_block` (Better Ocean Monuments' structure void).
+    /// `rust-minecraft:keep_world_block` (Better Ocean Monuments' structure void).
     KeepWorldBlock(Box<sea_level::KeepWorldBlock>),
-    /// `rust_minecraft:waterlog_in_world_water` (Repurposed Structures'): blocks
+    /// `rust-minecraft:waterlog_in_world_water` (Repurposed Structures'): blocks
     /// are waterlogged where the world holds water, dry where it does not.
     WaterlogInWorldWater,
-    /// `rust_minecraft:mineshaft_sky_view` (Repurposed Structures' mineshafts):
+    /// `rust-minecraft:mineshaft_sky_view` (Repurposed Structures' mineshafts):
     /// nothing above the ocean floor but rails on solid ground.
     MineshaftSkyView,
 }
 #[derive(Clone, Debug, Default)]
 pub struct ProcessorList(pub Vec<Processor>);
 
-/// The spawner fields `rust_minecraft:spawner_mobs` writes: its JSON key, the NBT
+/// The spawner fields `rust-minecraft:spawner_mobs` writes: its JSON key, the NBT
 /// key and the default (BaseSpawner's).
 const SPAWNER_FIELDS: [(&str, &str, i16); 7] = [
     ("delay", "Delay", 20),
@@ -350,7 +350,7 @@ const SPAWNER_FIELDS: [(&str, &str, i16); 7] = [
     ("spawn_range", "SpawnRange", 4),
 ];
 
-/// `rust_minecraft:pick`, which `rust_minecraft-port-pack` writes for the mods' processors
+/// `rust-minecraft:pick`, which `rust_minecraft-port-pack` writes for the mods' processors
 /// that turn a placeholder block into one of several (YUNG's, written in
 /// Java): a block of `block` takes the first of `picks` whose `below` is past
 /// one `settings.getRandom(pos).nextFloat()`, else `default` (no float is
@@ -504,7 +504,7 @@ impl Pick {
     }
 }
 
-/// `rust_minecraft:count_cap`, which `rust_minecraft-port-pack` writes for Better
+/// `rust-minecraft:count_cap`, which `rust_minecraft-port-pack` writes for Better
 /// Dungeons' chest processor (Java in the mod): of the `blocks` one
 /// placement meets, the first `min` stay, the rest each stay when
 /// `settings.getRandom(pos).nextFloat() <= chance` until `max` have, and the
@@ -554,7 +554,7 @@ impl CountCap {
     }
 }
 
-/// `rust_minecraft:spawner_mobs`, which `rust_minecraft-port-pack` writes for the spawner
+/// `rust-minecraft:spawner_mobs`, which `rust_minecraft-port-pack` writes for the spawner
 /// randomizing processors of Moog's Structure Lib and Repurposed Structures
 /// (Java code in the mods): a spawner gets one mob of a weighted list,
 /// picked with `settings.getRandom(pos).nextFloat()` as theirs do, and the
@@ -907,7 +907,7 @@ pub struct PlaceSettings<'a> {
     /// StructurePlaceSettings.ignoreEntities / finalizeEntities.
     pub ignore_entities: bool,
     pub finalize_entities: bool,
-    /// The blocks `rust_minecraft:count_cap` kept in this placement.
+    /// The blocks `rust-minecraft:count_cap` kept in this placement.
     counted: u32,
 }
 impl<'a> PlaceSettings<'a> {

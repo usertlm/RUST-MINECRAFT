@@ -6,7 +6,7 @@
 //! The libraries' types add rules on top of vanilla's. The start and
 //! placement rules of Repurposed Structures' and Moog's jigsaws (no start in
 //! liquid, biomes and terrain height in a radius, a minimum distance from
-//! the world origin, sets to keep away from) are written under `rust_minecraft:`
+//! the world origin, sets to keep away from) are written under `rust-minecraft:`
 //! keys the game reads (`rust_minecraft_world::worldgen::structure::start_checks`),
 //! so those structures start where the mod would. Rules that change how the
 //! pieces are laid out (piece caps, burying, clipping) are lost and counted
@@ -33,7 +33,7 @@ const NETHER_JIGSAWS: [&str; 2] = [
     "repurposed_structures:generic_nether_jigsaw_structure",
 ];
 /// Repurposed Structures' generic jigsaws with a start check of their own: the
-/// `repurposed` key of `rust_minecraft:start_checks` names it.
+/// `repurposed` key of `rust-minecraft:start_checks` names it.
 const REPURPOSED_CHECKED: [(&str, &str); 3] = [
     ("repurposed_structures:city_nether_structure", "city_nether"),
     (
@@ -43,9 +43,9 @@ const REPURPOSED_CHECKED: [(&str, &str); 3] = [
     ("repurposed_structures:stronghold_end", "stronghold_end"),
 ];
 /// Repurposed Structures' mineshaft: its generic jigsaw laid out under the
-/// terrain (`"layout": "mineshaft"` in `rust_minecraft:piece_limited`).
+/// terrain (`"layout": "mineshaft"` in `rust-minecraft:piece_limited`).
 const REPURPOSED_MINESHAFT: &str = "repurposed_structures:generic_mineshaft";
-/// Layout rules the piece-limited assembler keeps (`rust_minecraft:piece_limited`).
+/// Layout rules the piece-limited assembler keeps (`rust-minecraft:piece_limited`).
 const PIECE_LIMITED_RULES: [&str; 4] = [
     "y_allowance",
     "burying_type",
@@ -114,7 +114,7 @@ const MO_AVOID_CHUNKS: i64 = 3;
 /// Moog's Structure Lib spreads its structures 1.65 times as far apart as
 /// its files say (AdvancedRandomSpread's constructor).
 const MOOGS_SPACING: f64 = 1.65;
-/// The jigsaws' start rules and the `rust_minecraft:start_checks` key each maps to.
+/// The jigsaws' start rules and the `rust-minecraft:start_checks` key each maps to.
 const START_RULES: [(&str, &str); 3] = [
     ("valid_biome_radius_check", "biome_radius"),
     ("terrain_height_radius_check", "terrain_radius"),
@@ -129,7 +129,7 @@ const LAYOUT_RULES: [&str; 4] = [
     "pools_that_ignore_boundaries",
 ];
 /// The libraries' terrain kernel field, the game's
-/// `rust_minecraft:enhanced_terrain_adaptation` (docs/mods.md).
+/// `rust-minecraft:enhanced_terrain_adaptation` (docs/mods.md).
 const ENHANCED_TERRAIN: &str = "enhanced_terrain_adaptation";
 const RUST_MINECRAFT_ENHANCED_TERRAIN: &str = "rust-minecraft:enhanced_terrain_adaptation";
 /// Fields of older versions the mods' codecs no longer read: their own
@@ -169,7 +169,7 @@ pub struct Upgrade {
     /// ([`crate::processors::rule_tests`]), by type.
     pub rule_tests_carried: BTreeMap<String, usize>,
     /// Entries added to other structure sets and template pools
-    /// (`rust_minecraft:add_to`), by the set or pool they join.
+    /// (`rust-minecraft:add_to`), by the set or pool they join.
     pub added_to: BTreeMap<String, usize>,
     /// Lithostitched worldgen modifiers not carried: by type, `conditions`
     /// when they need a mod that is not ported along, `target` when they
@@ -184,7 +184,7 @@ pub const ADDED: &str = "rust_minecraft_added";
 /// A lithostitched worldgen modifier
 /// (`data/<ns>/lithostitched/worldgen_modifier/`) that adds to structure
 /// sets or template pools, as a file the game merges into them (the key
-/// `rust_minecraft:add_to`, `rust_minecraft_client::mod_content`): (kind, file). The
+/// `rust-minecraft:add_to`, `rust_minecraft_client::mod_content`): (kind, file). The
 /// modifier's conditions are checked against `loaded`, the mods ported
 /// along: a compat addition for a mod that is not would place that mod's
 /// blocks, which the game does not have. Other modifier types are left out.
@@ -390,7 +390,7 @@ pub fn upgrade(
 }
 
 /// Takes the processors written in Java (any type outside `minecraft:` and
-/// the game's own `rust_minecraft:`) out of a processor list: `{"processors":
+/// the game's own `rust-minecraft:`) out of a processor list: `{"processors":
 /// [...]}`, a bare list, or an id (left as it is). The ones with a data form
 /// were rewritten before ([`crate::processors::carry`]). The game, like vanilla, refuses a list holding a type it
 /// does not know, and with it every pool that names the list, so without
@@ -558,7 +558,7 @@ fn upgrade_types(
                 true
             }
             // Its PiecedStructure: the same start, then vanilla's jigsaw
-            // (`rust_minecraft:pieced`).
+            // (`rust-minecraft:pieced`).
             Some("formations:pieced") => {
                 let Some(o) = v.as_object_mut() else {
                     return false;
@@ -654,9 +654,9 @@ fn upgrade_types(
 }
 
 /// YUNG's API's jigsaw as vanilla's, laid out by its own assembler in the
-/// game (`rust_minecraft:yungsapi`, `rust_minecraft_world::worldgen::structure::yung`):
+/// game (`rust-minecraft:yungsapi`, `rust_minecraft_world::worldgen::structure::yung`):
 /// the heights pieces stay within move under the key, its terrain
-/// adaptation under `rust_minecraft:enhanced_terrain_adaptation`. A start offset in
+/// adaptation under `rust-minecraft:enhanced_terrain_adaptation`. A start offset in
 /// the chunk is lost.
 fn yung_structure(v: &mut Value, lost: &mut BTreeMap<String, usize>) {
     let Some(o) = v.as_object_mut() else {
@@ -685,9 +685,9 @@ fn yung_structure(v: &mut Value, lost: &mut BTreeMap<String, usize>) {
 }
 
 /// YUNG's single pool element as vanilla's, its rules under
-/// `rust_minecraft:yungsapi`: name and `max_count`, depth range, priority,
+/// `rust-minecraft:yungsapi`: name and `max_count`, depth range, priority,
 /// `ignore_bounds`, its condition, dead-end pool and modifiers; its terrain
-/// adaptation under `rust_minecraft:enhanced_terrain_adaptation`.
+/// adaptation under `rust-minecraft:enhanced_terrain_adaptation`.
 fn yung_element(element: &mut Value, lost: &mut BTreeMap<String, usize>) {
     let Some(o) = element.as_object_mut() else {
         return;
@@ -876,7 +876,7 @@ fn yung_condition(c: &Value, lost: &mut BTreeMap<String, usize>) -> Value {
 }
 
 /// Moves a Repurposed Structures or Moog's jigsaw's start rules under
-/// `rust_minecraft:start_checks`, and counts the layout rules it loses. `liquid` is
+/// `rust-minecraft:start_checks`, and counts the layout rules it loses. `liquid` is
 /// the block its no-start-in-liquid rule reads.
 fn start_checks(v: &mut Value, liquid: &str, lost: &mut BTreeMap<String, usize>, limited: bool) {
     let Some(o) = v.as_object_mut() else {
@@ -955,7 +955,7 @@ fn piece_limited(v: &mut Value, library: &str) -> Value {
 /// The pieces' spawn counts of the structures a mod ships, by structure id:
 /// Repurposed Structures' `rs_pieces_spawn_counts` (each file names its
 /// `target_structure`) and Moog's `msl_pieces_spawn_counts` (the file's id),
-/// in the game's `rust_minecraft:piece_limited` shape.
+/// in the game's `rust-minecraft:piece_limited` shape.
 pub fn piece_counts<R: Read + std::io::Seek>(
     zip: &mut zip::ZipArchive<R>,
 ) -> BTreeMap<String, Value> {
@@ -1016,7 +1016,7 @@ pub fn piece_counts<R: Read + std::io::Seek>(
     out
 }
 
-/// Adds a structure's piece counts to its `rust_minecraft:piece_limited` key.
+/// Adds a structure's piece counts to its `rust-minecraft:piece_limited` key.
 pub fn add_piece_counts(id: &str, v: &mut Value, counts: &BTreeMap<String, Value>) -> bool {
     match (counts.get(id), v.get_mut("rust-minecraft:piece_limited")) {
         (Some(pieces), Some(limited)) => {
@@ -1045,7 +1045,7 @@ fn moogs_spacing(p: &mut Value, lost: &mut BTreeMap<String, usize>) {
 }
 
 /// An advanced random spread's minimum distance from the world origin and
-/// its super exclusion zone (sets named by a tag) under `rust_minecraft:` keys.
+/// its super exclusion zone (sets named by a tag) under `rust-minecraft:` keys.
 fn placement_rules(
     p: &mut Value,
     set_tags: &BTreeMap<String, Vec<String>>,
@@ -1085,7 +1085,7 @@ fn placement_rules(
 
 /// Mo' Structures' placement as vanilla's random spread: the spacing and
 /// separation of its config key, and its sets to avoid as
-/// `rust_minecraft:exclusion_zone` tested by their spread alone
+/// `rust-minecraft:exclusion_zone` tested by their spread alone
 /// (ModStructurePlacement.exclusionZoneCheck). A key the config does not
 /// have fails the mod's codec, and the set stays as it is.
 fn mo_placement(p: &mut Value, lost: &mut BTreeMap<String, usize>) -> bool {
@@ -1118,11 +1118,11 @@ fn mo_placement(p: &mut Value, lost: &mut BTreeMap<String, usize>) -> bool {
     true
 }
 
-/// One of YUNG's placements as vanilla's random spread with `rust_minecraft:` keys:
-/// the enhanced exclusion zone as `rust_minecraft:exclusion_zone`; the temples'
+/// One of YUNG's placements as vanilla's random spread with `rust-minecraft:` keys:
+/// the enhanced exclusion zone as `rust-minecraft:exclusion_zone`; the temples'
 /// ocean and river search (findBiomeHorizontal around the chunk's middle
-/// block at y 120, 48 blocks, every 2 quarts) as `rust_minecraft:avoid_biomes`; the
-/// strongholds' rings as `rust_minecraft:ring_sections`.
+/// block at y 120, 48 blocks, every 2 quarts) as `rust-minecraft:avoid_biomes`; the
+/// strongholds' rings as `rust-minecraft:ring_sections`.
 fn yung_placement(
     t: &str,
     p: &mut Value,
@@ -1161,7 +1161,7 @@ fn yung_placement(
 
 /// Marks a YUNG's structure that the game can start (its type is vanilla's
 /// after the upgrade) with the vanilla type its mod turns off, under
-/// `rust_minecraft:disables`. One the game cannot start leaves the vanilla
+/// `rust-minecraft:disables`. One the game cannot start leaves the vanilla
 /// structure in place, so the world keeps one of the two.
 pub fn disables(id: &str, v: &mut Value) -> bool {
     let Some((_, vanilla)) = YUNG_REPLACES.iter().find(|(s, _)| id.starts_with(s)) else {

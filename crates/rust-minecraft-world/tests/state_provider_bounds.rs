@@ -54,7 +54,7 @@ fn bound_recursive_providers_and_registry_lists_before_sampling() {
     let definitions = BTreeMap::from([
         (
             "rust-minecraft:cycle".into(),
-            r#"{"type":"copy_properties","source":"rust_minecraft:cycle"}"#.into(),
+            r#"{"type":"copy_properties","source":"rust-minecraft:cycle"}"#.into(),
         ),
         ("rust-minecraft:valid".into(), r#"{"id":"stone"}"#.into()),
         (
@@ -63,13 +63,13 @@ fn bound_recursive_providers_and_registry_lists_before_sampling() {
         ),
         (
             "rust-minecraft:alias".into(),
-            r#""rust_minecraft:valid""#.into(),
+            r#""rust-minecraft:valid""#.into(),
         ),
     ]);
     let catalog = StateProviderCatalog::from_resources(&definitions).unwrap();
     assert!(
         catalog
-            .provider(r#""rust_minecraft:valid""#, &bindings)
+            .provider(r#""rust-minecraft:valid""#, &bindings)
             .is_ok()
     );
     for name in [
@@ -86,7 +86,7 @@ fn bound_recursive_providers_and_registry_lists_before_sampling() {
     }
     assert!(
         catalog
-            .direct_provider(r#""rust_minecraft:valid""#, &bindings)
+            .direct_provider(r#""rust-minecraft:valid""#, &bindings)
             .is_err()
     );
     let duplicate = BTreeMap::from([

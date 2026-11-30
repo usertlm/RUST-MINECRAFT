@@ -119,7 +119,7 @@ fn matter_phase_matches_what_a_block_is_made_of() {
                    invert: bool,
                    random: &mut rust_minecraft_core::random::LegacyRandom| {
         let json = format!(
-            r#"{{"predicate_type":"rust_minecraft:matter_phase","phase_to_test_for":"{phase}","invert_condition":{invert}}}"#
+            r#"{{"predicate_type":"rust-minecraft:matter_phase","phase_to_test_for":"{phase}","invert_condition":{invert}}}"#
         );
         let test = RuleTest::from_json(&json, &bindings).unwrap();
         (0..names.len() as u32)
@@ -145,9 +145,9 @@ fn matter_phase_matches_what_a_block_is_made_of() {
     assert_eq!(matches("AIR", true, &mut random), [3, 4, 5, 6]);
     // The phase is the enum's name as written; SOLID needs canOcclude.
     for json in [
-        r#"{"predicate_type":"rust_minecraft:matter_phase","phase_to_test_for":"air"}"#,
-        r#"{"predicate_type":"rust_minecraft:matter_phase","phase_to_test_for":"SOLID"}"#,
-        r#"{"predicate_type":"rust_minecraft:matter_phase"}"#,
+        r#"{"predicate_type":"rust-minecraft:matter_phase","phase_to_test_for":"air"}"#,
+        r#"{"predicate_type":"rust-minecraft:matter_phase","phase_to_test_for":"SOLID"}"#,
+        r#"{"predicate_type":"rust-minecraft:matter_phase"}"#,
     ] {
         assert!(RuleTest::from_json(json, &bindings).is_err(), "{json}");
     }

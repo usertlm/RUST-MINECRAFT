@@ -257,7 +257,7 @@ mod tests {
     #[test]
     fn inherited_alias_uses_child_material_and_geometry_outlives_library() {
         let parent = CuboidModel::from_json(r##"{"textures":{"side":"#all","all":"block/stone"},"elements":[{"from":[0,0,0],"to":[16,8,16],"faces":{"up":{"texture":"#side"}}}]}"##).unwrap();
-        let child = CuboidModel::from_json(r#"{"parent":"rust_minecraft:parent","textures":{"all":{"sprite":"block/glass","force_translucent":true}}}"#).unwrap();
+        let child = CuboidModel::from_json(r#"{"parent":"rust-minecraft:parent","textures":{"all":{"sprite":"block/glass","force_translucent":true}}}"#).unwrap();
         let library = ModelLibrary::new(BTreeMap::from([
             ("rust-minecraft:parent".into(), parent),
             ("rust-minecraft:child".into(), child),
@@ -276,10 +276,10 @@ mod tests {
     }
     #[test]
     fn absent_parents_fall_back_but_cycles_invalidate_descendants() {
-        let a = CuboidModel::from_json(r#"{"parent":"rust_minecraft:b"}"#).unwrap();
-        let b = CuboidModel::from_json(r#"{"parent":"rust_minecraft:a"}"#).unwrap();
+        let a = CuboidModel::from_json(r#"{"parent":"rust-minecraft:b"}"#).unwrap();
+        let b = CuboidModel::from_json(r#"{"parent":"rust-minecraft:a"}"#).unwrap();
         let child =
-            CuboidModel::from_json(r#"{"parent":"rust_minecraft:a","elements":[]}"#).unwrap();
+            CuboidModel::from_json(r#"{"parent":"rust-minecraft:a","elements":[]}"#).unwrap();
         let library = ModelLibrary::new(BTreeMap::from([
             ("rust-minecraft:a".into(), a),
             ("rust-minecraft:b".into(), b),

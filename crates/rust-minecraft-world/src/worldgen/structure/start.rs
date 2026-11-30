@@ -92,7 +92,7 @@ pub enum StructureKind {
     Fortress,
     NetherFossil(HeightProvider),
     EndCity,
-    /// `rust_minecraft:formations`: Formations' SimpleStructure.
+    /// `rust-minecraft:formations`: Formations' SimpleStructure.
     Formations(super::formations::Def),
     /// A structure type whose generator is not implemented yet.
     Unsupported(String),

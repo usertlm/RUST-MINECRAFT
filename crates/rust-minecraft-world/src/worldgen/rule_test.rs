@@ -27,7 +27,7 @@ enum Node {
     Height(i32, i32),
     Phase(Box<MatterPhase>),
 }
-/// `rust_minecraft:matter_phase`: Repurposed Structures' MatterPhaseRuleTest, which
+/// `rust-minecraft:matter_phase`: Repurposed Structures' MatterPhaseRuleTest, which
 /// its mineshafts and Nether monument use to match a block by what it is
 /// made of (`phase_to_test_for`), optionally inverted (`invert_condition`).
 #[derive(Clone, Debug)]
