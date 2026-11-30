@@ -5,7 +5,7 @@ tools/parity.py puts `java` and `javac` links to this script first on PATH.
 A run is identified by its command line, stdin when it is a file, and the
 real program. After a successful run, the files it created or changed under
 the paths its arguments name (classpath and sourcepath entries included) are
-recorded as its outputs, with their size and mtime and its stdout and stderr;
+recorded as its outputs, with their content hash and its stdout and stderr;
 every other file under those paths is recorded as an input with its content
 hash. The next run of the same command replays the recorded output instead
 of running the oracle if every input has the same content, no file was added
@@ -158,8 +158,12 @@ def reusable(saved, paths, hashes):
     outputs = saved["outputs"]
     if files_under(paths) - set(outputs) != set(saved["inputs"]):
         return False
-    if any(snapshot([path]).get(path) != stamp for path, stamp in outputs.items()):
-        return False
+    for path, sha in outputs.items():
+        try:
+            if hashes.file(path) != sha:
+                return False
+        except FileNotFoundError:
+            return False
     return all(hashes.file(path) == sha for path, sha in saved["inputs"].items())
 
 
@@ -189,8 +193,9 @@ def main():
     if status != 0:
         return status
     after = snapshot(paths)
-    outputs = {path: stamp for path, stamp in after.items() if stamp is not None and before.get(path) != stamp}
-    for path in outputs:
+    changed = [path for path, stamp in after.items() if stamp is not None and before.get(path) != stamp]
+    outputs = {path: hashes.file(path) for path in changed}
+    for path in changed:
         inputs.pop(path, None)
     (CACHE / f"{key}.stdout").write_bytes(captured["stdout"])
     (CACHE / f"{key}.stderr").write_bytes(captured["stderr"])
