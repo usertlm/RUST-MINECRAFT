@@ -1,5 +1,6 @@
 from pathlib import Path
 import os
+import sys
 import tempfile
 import unittest
 from unittest import mock
@@ -265,6 +266,8 @@ class OracleReuseTests(unittest.TestCase):
     def oracle(self):
         result = self.subprocess.run(["java", str(self.input), str(self.output)], env=self.env, capture_output=True, text=True,
                                      stdin=self.subprocess.DEVNULL, check=True)
+        if result.stderr:
+            print(f"[shim stderr] {result.stderr!r}", file=sys.stderr)
         self.assertEqual(result.stdout, "done\n")
         return int((self.input.parent / "runs").read_text())
 

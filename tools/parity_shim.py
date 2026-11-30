@@ -156,15 +156,26 @@ def note_outputs(outputs):
 def reusable(saved, paths, hashes):
     """The recorded inputs are unchanged, nothing was added beside them, and the outputs are as left."""
     outputs = saved["outputs"]
-    if files_under(paths) - set(outputs) != set(saved["inputs"]):
+    fu = files_under(paths)
+    dbg = f"fu={sorted(fu)} out={sorted(outputs)} inp={sorted(saved['inputs'])}"
+    if fu - set(outputs) != set(saved["inputs"]):
+        print(f"DEBUG reusable check1 FAIL {dbg}", file=sys.stderr)
         return False
     for path, sha in outputs.items():
         try:
-            if hashes.file(path) != sha:
+            cur = hashes.file(path)
+            if cur != sha:
+                print(f"DEBUG reusable check2 FAIL {path}: {cur} != {sha} {dbg}", file=sys.stderr)
                 return False
         except FileNotFoundError:
+            print(f"DEBUG reusable check2 MISSING {path} {dbg}", file=sys.stderr)
             return False
-    return all(hashes.file(path) == sha for path, sha in saved["inputs"].items())
+    for path, sha in saved["inputs"].items():
+        cur = hashes.file(path)
+        if cur != sha:
+            print(f"DEBUG reusable check3 FAIL {path}: {cur} != {sha} {dbg}", file=sys.stderr)
+            return False
+    return True
 
 
 def main():
