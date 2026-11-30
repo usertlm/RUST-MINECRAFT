@@ -97,6 +97,13 @@ See `docs/native-client.md` for the full list. Briefly:
 | `crates/rust-minecraft-mods` | WebAssembly mod runtime + SDK |
 | `launcher/` | GPUI desktop launcher |
 
+## Acknowledgments
+
+Special thanks to [Horizon](https://codeberg.org/Svartskogen/horizon) and its
+authors. This project draws heavily on Horizon's architecture, its
+vanilla-parity testing approach, and its design — we are grateful for the ideas
+and the groundwork that made this reimplementation possible.
+
 ## License
 
 MIT. See `LICENSE`. Dependencies keep their own licenses; see
