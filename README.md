@@ -1,5 +1,7 @@
 # RustMinecraft
 
+<img src="docs/logo.png" alt="RustMinecraft logo" width="160">
+
 Minecraft: Java Edition 26.3 reimplemented in Rust. A native client and server
 rendered with `wgpu`/Vulkan, generated from your own copy of the game, and
 checked against vanilla by hundreds of differential parity harnesses.
