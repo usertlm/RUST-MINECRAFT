@@ -156,30 +156,18 @@ def note_outputs(outputs):
 def reusable(saved, paths, hashes):
     """The recorded inputs are unchanged, nothing was added beside them, and the outputs are as left."""
     outputs = saved["outputs"]
-    fu = files_under(paths)
-    dbg = f"fu={sorted(fu)} out={sorted(outputs)} inp={sorted(saved['inputs'])}"
-    if fu - set(outputs) != set(saved["inputs"]):
-        print(f"DEBUG reusable check1 FAIL {dbg}", file=sys.stderr)
+    if files_under(paths) - set(outputs) != set(saved["inputs"]):
         return False
     for path, sha in outputs.items():
         try:
-            cur = hashes.file(path)
-            if cur != sha:
-                print(f"DEBUG reusable check2 FAIL {path}: {cur} != {sha} {dbg}", file=sys.stderr)
+            if hashes.file(path) != sha:
                 return False
         except FileNotFoundError:
-            print(f"DEBUG reusable check2 MISSING {path} {dbg}", file=sys.stderr)
             return False
-    for path, sha in saved["inputs"].items():
-        cur = hashes.file(path)
-        if cur != sha:
-            print(f"DEBUG reusable check3 FAIL {path}: {cur} != {sha} {dbg}", file=sys.stderr)
-            return False
-    return True
+    return all(hashes.file(path) == sha for path, sha in saved["inputs"].items())
 
 
 def main():
-    print(f"DEBUG start: cache={os.environ.get('PARITY_JAVA_CACHE')!r} argv0={sys.argv[0]!r}", flush=True)
     name = os.path.basename(sys.argv[0])
     arguments = sys.argv[1:]
     program = real(name)
@@ -194,7 +182,6 @@ def main():
     key = hashlib.sha256(json.dumps(command, sort_keys=True).encode()).hexdigest()
     record = CACHE / f"{key}.json"
     saved = json.loads(record.read_text()) if record.exists() else None
-    print(f"DEBUG main: exists={record.exists()} saved={saved is not None} key={key[:8]} stdin={stdin!r}", flush=True)
     if saved and reusable(saved, paths, hashes):
         note_outputs(saved["outputs"])
         sys.stdout.buffer.write((CACHE / f"{key}.stdout").read_bytes())
@@ -215,7 +202,6 @@ def main():
     temporary = record.with_suffix(f".{os.getpid()}.tmp")
     temporary.write_text(json.dumps({"command": command, "inputs": inputs, "outputs": outputs}))
     temporary.replace(record)
-    print(f"DEBUG main: saved record exists={record.exists()} key={key[:8]}", file=sys.stderr)
     note_outputs(outputs)
     return 0
 

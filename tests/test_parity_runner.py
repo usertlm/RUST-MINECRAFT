@@ -1,6 +1,5 @@
 from pathlib import Path
 import os
-import sys
 import tempfile
 import unittest
 from unittest import mock
@@ -258,9 +257,6 @@ class OracleReuseTests(unittest.TestCase):
         python = Path(sys.executable).parent
         self.env = dict(os.environ, PATH=f"{self.shim}:{self.bin}:{python}", PARITY_SHIM_REAL_PATH=str(self.bin),
                         PARITY_SHIM_CACHE=str(root / "cache"))
-        import shutil as _sh
-        print(f"[setup] parity={parity.__file__!r} target_exists={(Path(parity.__file__).with_name('parity_shim.py')).exists()} "
-              f"which={_sh.which('java', path=str(self.shim))!r}", file=sys.stderr, flush=True)
         self.subprocess = subprocess
 
     def tearDown(self):
@@ -269,7 +265,6 @@ class OracleReuseTests(unittest.TestCase):
     def oracle(self):
         result = self.subprocess.run(["java", str(self.input), str(self.output)], env=self.env, capture_output=True, text=True,
                                      stdin=self.subprocess.DEVNULL, check=True)
-        print(f"[shim] rc={result.returncode} stdout={result.stdout!r} stderr={result.stderr!r}", file=sys.stderr, flush=True)
         self.assertEqual(result.stdout, "done\n")
         return int((self.input.parent / "runs").read_text())
 
