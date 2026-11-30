@@ -179,6 +179,7 @@ def reusable(saved, paths, hashes):
 
 
 def main():
+    print(f"DEBUG start: cache={os.environ.get('PARITY_JAVA_CACHE')!r} argv0={sys.argv[0]!r}", flush=True)
     name = os.path.basename(sys.argv[0])
     arguments = sys.argv[1:]
     program = real(name)
