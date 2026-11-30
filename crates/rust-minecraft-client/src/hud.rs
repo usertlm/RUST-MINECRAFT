@@ -1253,6 +1253,9 @@ impl HudRenderer {
         batch: &HudBatch,
         size: [u32; 2],
     ) {
+        if !batch.patches.is_empty() {
+            log::info!("hud prepare: {} patches", batch.patches.len());
+        }
         if let Some(texture) = &self.atlas_texture {
             for p in &batch.patches {
                 uploads.texture(

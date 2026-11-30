@@ -1552,6 +1552,7 @@ impl Renderer {
         let atlas_view = atlas.create_view(&Default::default());
         let mut hud = HudRenderer::new(&device, config.format.remove_srgb_suffix(), &atlas_view)?;
         hud.atlas_texture = Some(atlas.clone());
+        log::info!("Renderer::new atlas texture {atlas_width}x{atlas_height}");
         let entity_shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
             label: Some("RustMinecraft entities"),
             source: wgpu::ShaderSource::Wgsl(entity_shader().into()),
@@ -2533,6 +2534,7 @@ impl Renderer {
         if self.offscreen.is_some() {
             return Ok(());
         }
+        log::info!("recreate_surface");
         // Wayland allows only one tearing-control object per window surface.
         self.release_surface();
         let surface = self.instance.create_surface(self.window.clone())?;
@@ -2603,6 +2605,7 @@ impl Renderer {
         }
     }
     pub fn resize(&mut self, width: u32, height: u32) {
+        log::info!("resize: {width}x{height}");
         self.suspended = width == 0 || height == 0;
         if self.suspended {
             return;

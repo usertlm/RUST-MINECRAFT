@@ -277,7 +277,7 @@ struct Logger {
 static LOGGER: std::sync::OnceLock<Logger> = std::sync::OnceLock::new();
 
 fn ours(target: &str) -> bool {
-    target.starts_with("rust-minecraft")
+    target.starts_with("rust_minecraft")
 }
 
 impl log::Log for Logger {
