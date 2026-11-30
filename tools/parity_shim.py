@@ -193,7 +193,7 @@ def main():
     key = hashlib.sha256(json.dumps(command, sort_keys=True).encode()).hexdigest()
     record = CACHE / f"{key}.json"
     saved = json.loads(record.read_text()) if record.exists() else None
-    print(f"DEBUG main: exists={record.exists()} saved={saved is not None} key={key[:8]} stdin={stdin!r}", file=sys.stderr)
+    print(f"DEBUG main: exists={record.exists()} saved={saved is not None} key={key[:8]} stdin={stdin!r}", file=sys.stderr, flush=True)
     if saved and reusable(saved, paths, hashes):
         note_outputs(saved["outputs"])
         sys.stdout.buffer.write((CACHE / f"{key}.stdout").read_bytes())

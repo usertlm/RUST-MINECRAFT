@@ -266,8 +266,7 @@ class OracleReuseTests(unittest.TestCase):
     def oracle(self):
         result = self.subprocess.run(["java", str(self.input), str(self.output)], env=self.env, capture_output=True, text=True,
                                      stdin=self.subprocess.DEVNULL, check=True)
-        if result.stderr:
-            print(f"[shim stderr] {result.stderr!r}", file=sys.stderr)
+        print(f"[shim] rc={result.returncode} stdout={result.stdout!r} stderr={result.stderr!r}", file=sys.stderr, flush=True)
         self.assertEqual(result.stdout, "done\n")
         return int((self.input.parent / "runs").read_text())
 
