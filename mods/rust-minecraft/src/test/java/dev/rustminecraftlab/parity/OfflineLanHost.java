@@ -10,7 +10,7 @@ import net.minecraft.server.MinecraftServer;
  * unchanged, and once the singleplayer world is up it turns off the
  * integrated server's authentication (it always authenticates guests against
  * Mojang's session servers, which offline test clients cannot pass) and opens
- * the world to LAN on the port in -Dhorizon.lanPort, with commands allowed,
+ * the world to LAN on the port in -Drust-minecraft.lanPort, with commands allowed,
  * as the "Open to LAN" screen does.
  */
 public final class OfflineLanHost {

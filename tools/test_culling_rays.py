@@ -75,7 +75,7 @@ def main():
         if platform.system() == "Linux" and not args.native_display:
             command = ["xvfb-run", "-a", *command]
         environment = os.environ.copy()
-        environment["_JAVA_OPTIONS"] = "-Dhorizon.fixture.exit=true"
+        environment["_JAVA_OPTIONS"] = "-Drust-minecraft.fixture.exit=true"
         run = run_fixture(command, instance, environment)
         marker = "RUST_MINECRAFT_CULLING_RAYS_RESULT "
         reports = [json.loads(line.split(marker, 1)[1]) for line in run.stdout.splitlines() if marker in line]

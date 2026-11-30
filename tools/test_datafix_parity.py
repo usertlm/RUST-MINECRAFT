@@ -88,7 +88,7 @@ def run_vanilla(classpath, world, out, target=None):
                        check=True, stdout=f, stderr=subprocess.STDOUT)
 
 
-def run_horizon(binary, world, out, target=None):
+def run_rust_minecraft(binary, world, out, target=None):
     shutil.rmtree(out, ignore_errors=True)
     log = out.parent / (out.name + '.log')
     with log.open('w') as f:
@@ -232,7 +232,7 @@ def main():
         run_vanilla(classpath, world, RUN / f'{tag}-vanilla', band)
         if binary is None:
             continue
-        run_horizon(binary, world, RUN / f'{tag}-rust-minecraft', band)
+        run_rust_minecraft(binary, world, RUN / f'{tag}-rust-minecraft', band)
         failures = summarize(compare(RUN / f'{tag}-vanilla', RUN / f'{tag}-rust-minecraft'))
         print(f'  {version}: {"ok" if not failures else f"{failures} differences"}')
         total += failures

@@ -42,7 +42,7 @@ def main():
         if platform.system() == "Linux" and not args.native_display:
             command = ["xvfb-run", "-a", *command]
         environment = os.environ.copy()
-        environment["_JAVA_OPTIONS"] = "-Dhorizon.fixture.exit=true"
+        environment["_JAVA_OPTIONS"] = "-Drust-minecraft.fixture.exit=true"
         run = subprocess.run(command, cwd=root, env=environment, text=True, stdout=subprocess.PIPE,
                              stderr=subprocess.STDOUT, timeout=240)
         (instance / "fixture.log").write_text(run.stdout)

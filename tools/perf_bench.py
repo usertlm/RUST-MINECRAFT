@@ -383,7 +383,7 @@ def wait_loaded(control, near, limit, min_chunks=0):
     raise TimeoutError(f"not loaded after {limit} s")
 
 
-def run_horizon(args, distance):
+def run_rust_minecraft(args, distance):
     game_dir = WORK / "rust-minecraft"
     shutil.rmtree(game_dir, ignore_errors=True)
     options = write_options(game_dir, distance)
@@ -575,7 +575,7 @@ def run_vanilla(args, distance):
                *runtime.conditional_client_jvm_options(manifest),
                "--enable-native-access=ALL-UNNAMED",
                f"-Djava.library.path={natives}", f"-Dorg.lwjgl.system.SharedLibraryExtractPath={natives}",
-               f"-Dhorizon.bench.script={script}", f"-Dhorizon.bench.out={events}",
+               f"-Drust-minecraft.bench.script={script}", f"-Drust-minecraft.bench.out={events}",
                "-Dfabric.log.disableAnsi=true",
                "-cp", os.pathsep.join(map(str, game_jars + fabric)),
                "net.fabricmc.loader.impl.launch.knot.KnotClient",
@@ -666,7 +666,7 @@ def run_neoforge(args, distance):
     java = Path(os.environ["JAVA_HOME"]) / "bin/java" if os.environ.get("JAVA_HOME") else "java"
     _, command = neoforge_oracle.client_command(
         java, args.heap, game_dir, natives, assets,
-        jvm=[*LAUNCHER_JVM, f"-Dhorizon.bench.script={script}", f"-Dhorizon.bench.out={events}"],
+        jvm=[*LAUNCHER_JVM, f"-Drust-minecraft.bench.script={script}", f"-Drust-minecraft.bench.out={events}"],
         game=["--width", str(args.width), "--height", str(args.height)])
     natives.mkdir(parents=True, exist_ok=True)
     extract_natives(neoforge_oracle.client()[3], natives)
@@ -836,7 +836,7 @@ def main():
         return
     args.label = args.label or f"{args.game}-{platform.node().split('.')[0]}"
     WORK.mkdir(parents=True, exist_ok=True)
-    run = {"rust-minecraft": run_horizon, "neoforge": run_neoforge}.get(args.game, run_vanilla)
+    run = {"rust-minecraft": run_rust_minecraft, "neoforge": run_neoforge}.get(args.game, run_vanilla)
     label = args.label
     for args.width, args.height in parse_sizes(args.sizes):
         args.label = size_label(label, args.width, args.height)

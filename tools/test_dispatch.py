@@ -56,7 +56,7 @@ def main():
         if platform.system() == "Linux" and not args.native_display:
             command = ["xvfb-run", "-a", *command]
         environment = os.environ.copy()
-        environment["_JAVA_OPTIONS"] = "-Dhorizon.fixture.exit=true"
+        environment["_JAVA_OPTIONS"] = "-Drust-minecraft.fixture.exit=true"
         try:
             run = run_fixture(command, instance, environment)
         except RuntimeError:

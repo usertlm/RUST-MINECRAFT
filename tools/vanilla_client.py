@@ -132,7 +132,7 @@ def command(args):
         cp = cmd.index("-cp") + 1
         cmd[cp] = os.pathsep.join([str(args.classes), cmd[cp]])
         main = cmd.index("net.minecraft.client.main.Main")
-        cmd[main:main + 1] = [f"-Dhorizon.lanPort={args.lan_port}", "dev.rustminecraftlab.parity.OfflineLanHost"]
+        cmd[main:main + 1] = [f"-Drust-minecraft.lanPort={args.lan_port}", "dev.rustminecraftlab.parity.OfflineLanHost"]
     if args.backend:
         cmd += ["--graphicsBackend", args.backend]
     return cmd
