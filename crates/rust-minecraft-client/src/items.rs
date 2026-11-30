@@ -1462,7 +1462,11 @@ impl LootContext<'_> {
 /// `DispensibleContainerItem`: shared contents for hand use and dispensers.
 pub fn bucket_contents(
     item: &str,
-) -> Option<(rust_minecraft_world::level::BucketContent, &str, Option<&str>)> {
+) -> Option<(
+    rust_minecraft_world::level::BucketContent,
+    &str,
+    Option<&str>,
+)> {
     use rust_minecraft_world::{fluid::FluidKind, level::BucketContent as C};
     Some(match item {
         "minecraft:water_bucket" => (

@@ -630,7 +630,9 @@ impl Game<'_> {
                         format_list(
                             sorted
                                 .into_iter()
-                                .map(|s| Text::literal(s).with_color(rust_minecraft_client::text::GREEN))
+                                .map(|s| {
+                                    Text::literal(s).with_color(rust_minecraft_client::text::GREEN)
+                                })
                                 .collect(),
                         )
                     };

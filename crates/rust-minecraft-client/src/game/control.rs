@@ -134,7 +134,11 @@ impl Game<'_> {
         }
     }
 
-    fn answer(&mut self, request: rust_minecraft_client::control::Request, event_loop: &ActiveEventLoop) {
+    fn answer(
+        &mut self,
+        request: rust_minecraft_client::control::Request,
+        event_loop: &ActiveEventLoop,
+    ) {
         let reply = match self.control_command(&request.line, &request.reply, event_loop) {
             Ok(Some(value)) => value,
             // Deferred: the command keeps its own reply channel.
@@ -321,7 +325,10 @@ impl Game<'_> {
                         self.control_key_down(key)?;
                         self.keys.remove(&key);
                         self.physical_keys.remove(&physical);
-                        self.debug_key(physical, rust_minecraft_client::debug_keys::KeyAction::Release);
+                        self.debug_key(
+                            physical,
+                            rust_minecraft_client::debug_keys::KeyAction::Release,
+                        );
                     }
                     other => {
                         return Err(format!(

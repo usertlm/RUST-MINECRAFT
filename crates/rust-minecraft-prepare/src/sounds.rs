@@ -517,7 +517,10 @@ mod tests {
             error,
             format!("{} is missing from the asset index", PANORAMA[6])
         );
-        assert!(!f.root.join(".local/rust-minecraft-client/9.9/assets").exists());
+        assert!(!f
+            .root
+            .join(".local/rust-minecraft-client/9.9/assets")
+            .exists());
     }
 
     #[test]

@@ -337,8 +337,12 @@ impl StructureRegistry {
                     aliases: v["pool_aliases"].as_array().cloned().unwrap_or_default(),
                     padding: pair(v.get("dimension_padding"), "bottom", "top", 0),
                     waterlogging: v["liquid_settings"].as_str() != Some("ignore_waterlogging"),
-                    checks: super::start_checks::StartChecks::decode(v.get("rust-minecraft:start_checks")),
-                    yung: v.get("rust-minecraft:yungsapi").map(super::yung::Config::decode),
+                    checks: super::start_checks::StartChecks::decode(
+                        v.get("rust-minecraft:start_checks"),
+                    ),
+                    yung: v
+                        .get("rust-minecraft:yungsapi")
+                        .map(super::yung::Config::decode),
                     piece_limited: v
                         .get("rust-minecraft:piece_limited")
                         .map(super::piece_limited::Config::decode),
@@ -465,7 +469,9 @@ impl StructureRegistry {
                     chunk_count: z["chunk_count"].as_i64().unwrap_or(0) as i32,
                     their_zones: z["their_zones"].as_bool().unwrap_or(true),
                 }),
-                rings: p.get("rust-minecraft:ring_sections").map(RingSections::decode),
+                rings: p
+                    .get("rust-minecraft:ring_sections")
+                    .map(RingSections::decode),
                 avoid_biomes: p
                     .get("rust-minecraft:avoid_biomes")
                     .map(|a| AvoidBiomes::decode(a, biome_set))

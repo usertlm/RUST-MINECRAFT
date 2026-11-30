@@ -1070,7 +1070,8 @@ mod tests {
 
     /// A resource root with these font definitions and files.
     fn root(name: &str, files: &[(&str, &[u8])]) -> PathBuf {
-        let root = std::env::temp_dir().join(format!("rust-minecraft-font-{name}-{}", std::process::id()));
+        let root =
+            std::env::temp_dir().join(format!("rust-minecraft-font-{name}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
         for (path, bytes) in files {
             let path = root.join(path);

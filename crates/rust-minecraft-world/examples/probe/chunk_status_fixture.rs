@@ -1,4 +1,6 @@
-use rust_minecraft_world::{chunk_status::ChunkStatus, nbt::Tag, worldgen::terrain::PreLightChunkStage};
+use rust_minecraft_world::{
+    chunk_status::ChunkStatus, nbt::Tag, worldgen::terrain::PreLightChunkStage,
+};
 use serde_json::Value;
 use std::{
     fs,

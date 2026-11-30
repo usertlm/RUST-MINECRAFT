@@ -544,7 +544,8 @@ fn wrap64(d: f64) -> f64 {
 }
 impl Game<'_> {
     fn fight_path(&self) -> std::path::PathBuf {
-        rust_minecraft_client::save::dimension_dir(&self.world_root, "minecraft:the_end").join(FIGHT_FILE)
+        rust_minecraft_client::save::dimension_dir(&self.world_root, "minecraft:the_end")
+            .join(FIGHT_FILE)
     }
     /// The saved fight, or `createDefault` with the gateways shuffled by the seed.
     fn load_fight(&mut self) {
@@ -2361,7 +2362,9 @@ impl Game<'_> {
             0xFFFF_FFFF
         };
         let overlay = u32::from(d.hurt_time > 0);
-        rust_minecraft_client::mobs::render::draw(model, base, &poses, skin, color, light, overlay, out);
+        rust_minecraft_client::mobs::render::draw(
+            model, base, &poses, skin, color, light, overlay, out,
+        );
         // RenderTypes.eyes: the glowing eyes, added on top.
         let mut eye_quads = Vec::new();
         rust_minecraft_client::mobs::render::draw(
@@ -2673,7 +2676,9 @@ impl Game<'_> {
     /// the synched data that differs from the defaults: its health, defined
     /// as 1, and `DATA_PHASE`, defined as hovering). Vanilla pairs it with no
     /// attribute instances.
-    pub(super) fn lan_dragon_state(&self) -> Option<rust_minecraft_client::lan::entity::EntityState> {
+    pub(super) fn lan_dragon_state(
+        &self,
+    ) -> Option<rust_minecraft_client::lan::entity::EntityState> {
         use rust_minecraft_protocol::entity_data::{Value, serializer};
         let d = self.dragon.as_ref().filter(|d| d.id != 0)?;
         let mut meta = Vec::new();
@@ -2948,7 +2953,8 @@ impl Game<'_> {
                 if !(start || end) {
                     return;
                 }
-                let spikes = rust_minecraft_world::worldgen::end_spike::spikes_for_seed(self.level.seed);
+                let spikes =
+                    rust_minecraft_world::worldgen::end_spike::spikes_for_seed(self.level.seed);
                 let index = (time / 40) as usize;
                 if let Some(spike) = spikes.get(index) {
                     if start {

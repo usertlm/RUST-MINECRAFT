@@ -270,7 +270,10 @@ impl Game<'_> {
                 a.iter().map(|s| s as &dyn std::fmt::Display).collect();
             err(
                 "commands.function.instantiationFailure",
-                &[&f.id, &rust_minecraft_client::text::Text::tr(&key, &args).plain()],
+                &[
+                    &f.id,
+                    &rust_minecraft_client::text::Text::tr(&key, &args).plain(),
+                ],
             )
         })?;
         if self.exec.function_depth >= 128 {

@@ -1786,7 +1786,8 @@ mod tests {
         use crate::{models::catalog::StateModels, sprites::Sprites};
         use rust_minecraft_world::{DATA_VERSION, chunk::BlockState, nbt::Tag};
         let root = std::path::PathBuf::from(
-            std::env::var_os("RUST_MINECRAFT_TEST_RESOURCES").expect("RUST_MINECRAFT_TEST_RESOURCES"),
+            std::env::var_os("RUST_MINECRAFT_TEST_RESOURCES")
+                .expect("RUST_MINECRAFT_TEST_RESOURCES"),
         );
         let names = [
             "white_banner",
@@ -1818,7 +1819,9 @@ mod tests {
                 "defaults",
                 Tag::compound(names.iter().enumerate().map(|(id, name)| {
                     (
-                        rust_minecraft_world::nbt::JavaString::from(format!("minecraft:{name}").as_str()),
+                        rust_minecraft_world::nbt::JavaString::from(
+                            format!("minecraft:{name}").as_str(),
+                        ),
                         Tag::Int(id as i32),
                     )
                 })),

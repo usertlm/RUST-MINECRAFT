@@ -965,10 +965,9 @@ impl Hub {
         };
         self.send_to(
             conn,
-            &C::PlaceGhostRecipe(rust_minecraft_protocol::packets::recipes::PlaceGhostRecipe {
-                container,
-                display,
-            }),
+            &C::PlaceGhostRecipe(
+                rust_minecraft_protocol::packets::recipes::PlaceGhostRecipe { container, display },
+            ),
         );
     }
     pub fn send_inventory(&mut self, i: usize) {

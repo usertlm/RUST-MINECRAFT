@@ -95,7 +95,10 @@ pub struct World {
     pub pois: crate::poi_sections::PoiSections<crate::mobs::villager_brain::Poi>,
     /// The moving-piston block entities of the level, by position, copied
     /// from the block ticks after each tick: collision and rendering read them.
-    pub moving_pistons: Vec<([i32; 3], rust_minecraft_world::piston_shape::MovingPistonState)>,
+    pub moving_pistons: Vec<(
+        [i32; 3],
+        rust_minecraft_world::piston_shape::MovingPistonState,
+    )>,
 }
 /// ServerLevel weather state (advanceWeatherCycle).
 #[derive(Clone, Copy, Debug, Default)]

@@ -262,7 +262,10 @@ fn link() {
     }
     println!("  open over {:?} after {:?}", link.open(), start.elapsed());
     link.set(State {
-        triggers: [TRIGGER_OFF, rust_minecraft_dualsense::trigger::weapon(2, 6, 6)],
+        triggers: [
+            TRIGGER_OFF,
+            rust_minecraft_dualsense::trigger::weapon(2, 6, 6),
+        ],
         lightbar: Some([0x8b, 0x5c, 0xf6]),
         player_leds: Some(0b00100),
     });

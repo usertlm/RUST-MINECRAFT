@@ -91,7 +91,8 @@ impl TrialSpawnerLevel for GameLevel<'_, '_> {
             .is_empty()
     }
     fn loot_items(&self, table: &str, seed: i64) -> Vec<ItemStack> {
-        let Some(loot) = rust_minecraft_client::structure_blocks::loot_data(&self.game.options.resources)
+        let Some(loot) =
+            rust_minecraft_client::structure_blocks::loot_data(&self.game.options.resources)
         else {
             return Vec::new();
         };

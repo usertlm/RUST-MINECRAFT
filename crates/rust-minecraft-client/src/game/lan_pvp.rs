@@ -189,7 +189,10 @@ impl Game<'_> {
             Victim::Guest(conn) => host.hub.guest(conn).and_then(|g| team_of(self, &g.name)),
         };
         let refused = !(self.ui.rules.bool("pvp")
-            && rust_minecraft_client::scoreboard::teams_allow_damage(target.as_ref(), attacker.as_ref()));
+            && rust_minecraft_client::scoreboard::teams_allow_damage(
+                target.as_ref(),
+                attacker.as_ref(),
+            ));
         let on_player = Hit::Entity {
             who: Who::Player,
             at,

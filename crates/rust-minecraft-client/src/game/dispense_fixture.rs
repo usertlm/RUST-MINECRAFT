@@ -121,10 +121,11 @@ impl Game<'_> {
             for cz in -2..=2 {
                 let mut chunk = Chunk::empty(cx, cz);
                 for section in &mut chunk.sections {
-                    Arc::make_mut(section).biomes = rust_minecraft_core::paletted::PalettedContainer::new(
-                        rust_minecraft_client::chunk::BIOME_STRATEGY,
-                        plains,
-                    );
+                    Arc::make_mut(section).biomes =
+                        rust_minecraft_core::paletted::PalettedContainer::new(
+                            rust_minecraft_client::chunk::BIOME_STRATEGY,
+                            plains,
+                        );
                 }
                 self.world.chunks.insert((cx, cz), Arc::new(chunk));
             }
@@ -784,7 +785,10 @@ impl Game<'_> {
         };
         let Some(stack) = stack else { return };
         if id == "minecraft:decorated_pot" {
-            map.insert("item".into(), rust_minecraft_client::save::item_to_nbt(&stack));
+            map.insert(
+                "item".into(),
+                rust_minecraft_client::save::item_to_nbt(&stack),
+            );
             return;
         }
         let mut item = rust_minecraft_client::save::item_to_nbt(&stack);

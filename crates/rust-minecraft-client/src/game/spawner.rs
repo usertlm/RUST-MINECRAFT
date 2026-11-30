@@ -195,7 +195,8 @@ impl Game<'_> {
                 tag.insert("PersistenceRequired".into(), Tag::Byte(1));
             }
             let tag = Tag::Compound(tag);
-            let mob = rust_minecraft_client::entity_nbt::mob_from_nbt(&tag, self.res.mob_types(), 0)?;
+            let mob =
+                rust_minecraft_client::entity_nbt::mob_from_nbt(&tag, self.res.mob_types(), 0)?;
             let bounds = mob.bounds();
             planned.push(Planned::Loaded(tag));
             bounds
@@ -404,13 +405,15 @@ impl Game<'_> {
                 Some(BlockEntity::Spawner(s)) => {
                     s.display_pose(alpha as f32, mob.width(), mob.height())
                 }
-                Some(BlockEntity::TrialSpawner(s)) => rust_minecraft_client::mobs::spawner::display_pose(
-                    s.o_spin,
-                    s.spin,
-                    alpha as f32,
-                    mob.width(),
-                    mob.height(),
-                ),
+                Some(BlockEntity::TrialSpawner(s)) => {
+                    rust_minecraft_client::mobs::spawner::display_pose(
+                        s.o_spin,
+                        s.spin,
+                        alpha as f32,
+                        mob.width(),
+                        mob.height(),
+                    )
+                }
                 _ => continue,
             };
             let origin = glam::Mat4::from_translation(
@@ -425,7 +428,11 @@ impl Game<'_> {
                 self.sulfur_cube_body_geometry(
                     mob,
                     alpha as f32,
-                    rust_minecraft_client::mobs::render::base_transform_at(mob, alpha as f32, origin),
+                    rust_minecraft_client::mobs::render::base_transform_at(
+                        mob,
+                        alpha as f32,
+                        origin,
+                    ),
                     packed,
                     out,
                 );

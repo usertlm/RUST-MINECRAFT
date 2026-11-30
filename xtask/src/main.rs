@@ -36,7 +36,11 @@ const ARCHIVED: [&str; 5] = [
 /// play the game, rust_minecraft-prepare, which prepares the resources from the player's own
 /// Minecraft, and rust_minecraft-server, which hosts a server with the client as its engine
 /// (docs/server.md).
-const TOOLS: [&str; 3] = ["rust-minecraft-ctl", "rust-minecraft-prepare", "rust-minecraft-server"];
+const TOOLS: [&str; 3] = [
+    "rust-minecraft-ctl",
+    "rust-minecraft-prepare",
+    "rust-minecraft-server",
+];
 
 /// The programs beside the engine in a server folder.
 const SERVER_TOOLS: [&str; 2] = ["rust-minecraft-prepare", "rust-minecraft-server"];
@@ -80,7 +84,8 @@ fn git(repo: &Path, args: &[&str]) -> Result<Vec<u8>, String> {
 
 fn tokens() -> Result<(), String> {
     let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../website/src/tokens.css");
-    fs::write(&path, rust_minecraft_theme::css()).map_err(|e| format!("{}: {e}", path.display()))?;
+    fs::write(&path, rust_minecraft_theme::css())
+        .map_err(|e| format!("{}: {e}", path.display()))?;
     println!("wrote website/src/tokens.css");
     Ok(())
 }
@@ -228,7 +233,10 @@ fn package(binary: &Path, out: &Path) -> Result<(), String> {
 
 fn package_server(engine: &Path, out: &Path) -> Result<(), String> {
     new_folder(out)?;
-    copy(engine, &out.join(program_name(engine, "rust-minecraft-engine")))?;
+    copy(
+        engine,
+        &out.join(program_name(engine, "rust-minecraft-engine")),
+    )?;
     copy_beside(engine, &SERVER_TOOLS, out)
 }
 

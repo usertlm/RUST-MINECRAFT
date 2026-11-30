@@ -709,7 +709,10 @@ impl Game<'_> {
         self.trigger(name, |c, w| adv::item_entity(c, &me, target, &it, w));
     }
     /// `EnterBlockTrigger`: the block, its state properties and the player.
-    pub(super) fn trigger_enter_block(&mut self, state: rust_minecraft_world::registry::BlockStateId) {
+    pub(super) fn trigger_enter_block(
+        &mut self,
+        state: rust_minecraft_world::registry::BlockStateId,
+    ) {
         let Some(definition) = self.pack.assets.registry.state(state).cloned() else {
             return;
         };

@@ -512,8 +512,9 @@ impl Game<'_> {
             let mut scratch = self.world.random.clone();
             let mut pushes = rust_minecraft_client::mobs::PendingPushes::default();
             let mut keep = Vec::with_capacity(mobs.len());
-            let mut grid =
-                rust_minecraft_client::mobs::seen_grid::SeenGrid::new(snapshot.iter().map(|s| s.bounds));
+            let mut grid = rust_minecraft_client::mobs::seen_grid::SeenGrid::new(
+                snapshot.iter().map(|s| s.bounds),
+            );
             // All but the snapshot is the same for every mob of the tick, so
             // build it once: the player view and the teams scan every UUID.
             let base = self.mob_world_base(&[]);
@@ -731,7 +732,8 @@ impl Game<'_> {
     fn drop_death_loot(&mut self, m: &mut Mob, by_player: bool, consumed: bool, pos: [f64; 3]) {
         use rust_minecraft_client::mobs::{DamageKind, Who, drops};
         use rust_minecraft_world::loot::{LootDamage, LootEntity};
-        let Some(loot) = rust_minecraft_client::structure_blocks::loot_data(&self.options.resources)
+        let Some(loot) =
+            rust_minecraft_client::structure_blocks::loot_data(&self.options.resources)
         else {
             return;
         };
@@ -796,11 +798,12 @@ impl Game<'_> {
         for d in items {
             match d {
                 drops::Drop::Item(stack) => {
-                    let item = if raider && stack.item == rust_minecraft_client::mobs::raider::BANNER {
-                        rust_minecraft_client::mobs::raider::ominous_banner()
-                    } else {
-                        from_loot(&stack)
-                    };
+                    let item =
+                        if raider && stack.item == rust_minecraft_client::mobs::raider::BANNER {
+                            rust_minecraft_client::mobs::raider::ominous_banner()
+                        } else {
+                            from_loot(&stack)
+                        };
                     self.spawn_item(item, pos, [0.0, 0.2, 0.0], 10);
                 }
                 drops::Drop::Orb(value) if !consumed => self.spawn_orbs(pos, value as u32),
@@ -1051,7 +1054,9 @@ impl Game<'_> {
                 }
                 MobEvent::Particles { kind, at, count } => {
                     // Mob particle bursts (hearts, smoke, splashes) around a point.
-                    if let Some(ty) = rust_minecraft_client::particles::ParticleType::from_name(kind) {
+                    if let Some(ty) =
+                        rust_minecraft_client::particles::ParticleType::from_name(kind)
+                    {
                         if kind.starts_with("item_") {
                             self.ensure_item_particle_sprites();
                         }
@@ -1084,7 +1089,9 @@ impl Game<'_> {
                     burst,
                 } => self.particles_around(kind, feet, [width, height], burst),
                 MobEvent::ParticleAt { kind, at, velocity } => {
-                    if let Some(ty) = rust_minecraft_client::particles::ParticleType::from_name(kind) {
+                    if let Some(ty) =
+                        rust_minecraft_client::particles::ParticleType::from_name(kind)
+                    {
                         let options = rust_minecraft_client::particles::ParticleOptions::simple(ty);
                         self.particles.add(&options, at, velocity);
                     }
@@ -1097,13 +1104,13 @@ impl Game<'_> {
                         .get("regeneration")
                         .map_or(0, |e| e.duration);
                     if (0..=2399).contains(&previous) {
-                        self.potions
-                            .effects
-                            .add(rust_minecraft_client::effects::EffectInstance::new(
+                        self.potions.effects.add(
+                            rust_minecraft_client::effects::EffectInstance::new(
                                 "regeneration",
                                 (previous + 100).min(2400),
                                 0,
-                            ));
+                            ),
+                        );
                     }
                     self.potions
                         .effects
@@ -1405,7 +1412,8 @@ impl Game<'_> {
                     conn,
                     &rust_minecraft_protocol::packets::play::Clientbound::GameEvent(
                         rust_minecraft_protocol::packets::play::GameEvent {
-                            event: rust_minecraft_client::lan::hub::game_event::GUARDIAN_ELDER_EFFECT,
+                            event:
+                                rust_minecraft_client::lan::hub::game_event::GUARDIAN_ELDER_EFFECT,
                             param: 1.0,
                         },
                     ),
@@ -1708,7 +1716,9 @@ impl Game<'_> {
                 }
                 let (keep, hit) = match (p.arrow.is_some(), mob_shot || pvp) {
                     (true, false) => rust_minecraft_client::arrows::tick(p, &scene, &arrow_targets),
-                    (true, true) => rust_minecraft_client::arrows::tick(p, &scene, &arrow_targets_guests),
+                    (true, true) => {
+                        rust_minecraft_client::arrows::tick(p, &scene, &arrow_targets_guests)
+                    }
                     (false, false) => p.tick(&pw),
                     (false, true) => p.tick(&pw_guests),
                 };
@@ -1732,7 +1742,11 @@ impl Game<'_> {
                 {
                     super::wind::reverse(p, jitter);
                     if p.arrow.is_some() {
-                        rust_minecraft_client::arrows::finish_entity_hit(p, &scene, EntityHit::Deflected);
+                        rust_minecraft_client::arrows::finish_entity_hit(
+                            p,
+                            &scene,
+                            EntityHit::Deflected,
+                        );
                         let a = p.arrow.as_mut().expect("an arrow");
                         arrow_events.extend(a.events.drain(..).map(|e| (p.position, e)));
                     }
@@ -1920,7 +1934,11 @@ impl Game<'_> {
     fn finish_arrow_hit(&mut self, mut arrow: Projectile, outcome: EntityHit) {
         let keep = {
             let rain = self.arrow_rain();
-            rust_minecraft_client::arrows::finish_entity_hit(&mut arrow, &self.arrow_scene(&rain), outcome)
+            rust_minecraft_client::arrows::finish_entity_hit(
+                &mut arrow,
+                &self.arrow_scene(&rain),
+                outcome,
+            )
         };
         let Some(a) = arrow.arrow.as_mut() else {
             return;
@@ -2335,7 +2353,9 @@ impl Game<'_> {
             (ProjectileKind::ShulkerBullet { .. }, Hit::Block { .. }) => {
                 self.audio
                     .play("minecraft:entity.shulker_bullet.hit", Some(atp), 1.0, 1.0);
-                if let Some(ty) = rust_minecraft_client::particles::ParticleType::from_name("explosion") {
+                if let Some(ty) =
+                    rust_minecraft_client::particles::ParticleType::from_name("explosion")
+                {
                     let options = rust_minecraft_client::particles::ParticleOptions::simple(ty);
                     for _ in 0..2 {
                         let r = &mut self.world.random;
@@ -2408,9 +2428,9 @@ impl Game<'_> {
             && self.mobs[index].alive()
         {
             let mut filled = ItemStack::new("minecraft:axolotl_bucket", 1);
-            filled.extra = Some(Box::new(rust_minecraft_client::entity_nbt::bucket_components(
-                &self.mobs[index],
-            )));
+            filled.extra = Some(Box::new(
+                rust_minecraft_client::entity_nbt::bucket_components(&self.mobs[index]),
+            ));
             self.audio.play(
                 "minecraft:item.bucket.fill_axolotl",
                 Some(self.mobs[index].center()),
@@ -2521,7 +2541,8 @@ impl Game<'_> {
             }
             Species::Sheep if item == "minecraft:shears" && !m.extra.sheared && !m.is_baby() => {
                 m.extra.sheared = true;
-                let color = rust_minecraft_client::mobs::render::DYE_NAMES[m.extra.color as usize & 15];
+                let color =
+                    rust_minecraft_client::mobs::render::DYE_NAMES[m.extra.color as usize & 15];
                 let stacks = self.res.items().loot_table(
                     &format!("minecraft:shearing/sheep/{color}"),
                     false,
@@ -3035,11 +3056,14 @@ impl Game<'_> {
             self.mob_block_geometry(mob, camera, alpha, packed, out);
             // Glowing outlines and a guardian's beam remain visible independently
             // of whether the body is hidden behind terrain.
-            if !mob.glowing && rust_minecraft_client::mobs::guardian::beam(mob, alpha as f32).is_none() {
+            if !mob.glowing
+                && rust_minecraft_client::mobs::guardian::beam(mob, alpha as f32).is_none()
+            {
                 self.cull_entity_vertices(out, entity_start);
             }
             // GuardianRenderer: the laser to the locked target.
-            if let Some((time, scale)) = rust_minecraft_client::mobs::guardian::beam(mob, alpha as f32)
+            if let Some((time, scale)) =
+                rust_minecraft_client::mobs::guardian::beam(mob, alpha as f32)
                 && let Some(target) = self.beam_target(mob.ai.target, alpha)
                 && let Some(uv) = lookup("entity/guardian/guardian_beam")
             {
@@ -3195,7 +3219,10 @@ impl Game<'_> {
 }
 /// Mob.getBaseExperienceReward
 /// The damage type id of a RustMinecraft damage kind.
-pub(super) fn damage_type(kind: rust_minecraft_client::mobs::DamageKind, player: bool) -> &'static str {
+pub(super) fn damage_type(
+    kind: rust_minecraft_client::mobs::DamageKind,
+    player: bool,
+) -> &'static str {
     use rust_minecraft_client::mobs::DamageKind as K;
     match kind {
         K::PlayerAttack => "minecraft:player_attack",

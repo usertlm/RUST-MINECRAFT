@@ -329,7 +329,10 @@ impl Game<'_> {
     /// Ctrl+A/C/V/X: the title box (an `EditBox` of 15) while signing, else
     /// the page (`MultilineTextField.insertText`: line breaks kept, cut to
     /// the 1024 characters left, rejected when it overflows the 14 lines).
-    pub(super) fn book_shortcut(&mut self, shortcut: rust_minecraft_client::clipboard::EditShortcut) {
+    pub(super) fn book_shortcut(
+        &mut self,
+        shortcut: rust_minecraft_client::clipboard::EditShortcut,
+    ) {
         let font = &self.gui.atlas.font;
         match self.book.as_mut() {
             Some(BookScreen::Edit {
@@ -355,10 +358,11 @@ impl Game<'_> {
                     shortcut,
                     &mut self.clipboard,
                     |value, pasted| {
-                        let text: String = rust_minecraft_client::clipboard::filter_text(pasted, true)
-                            .chars()
-                            .take(room)
-                            .collect();
+                        let text: String =
+                            rust_minecraft_client::clipboard::filter_text(pasted, true)
+                                .chars()
+                                .take(room)
+                                .collect();
                         let next = format!("{value}{text}");
                         font.split(&Text::literal(&next), 114.0).len() <= LINES && {
                             *value = next;
@@ -1035,7 +1039,10 @@ impl Game<'_> {
     }
 }
 /// `LecternBlockEntity.getRedstoneSignal`.
-pub(super) fn lectern_signal(world: &rust_minecraft_client::world::World, pos: BlockPos) -> Option<i32> {
+pub(super) fn lectern_signal(
+    world: &rust_minecraft_client::world::World,
+    pos: BlockPos,
+) -> Option<i32> {
     match world.block_entities.get(&(pos.x, pos.y, pos.z)) {
         Some(BlockEntity::Lectern(l)) => Some(l.book.as_ref().map_or(0, |b| {
             let data = b.data();

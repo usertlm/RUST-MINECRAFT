@@ -472,10 +472,11 @@ mod tests {
 
     #[test]
     fn armor_stand_poses_send_only_what_differs() {
-        let tag =
-            rust_minecraft_world::nbt::parse_snbt("{Pose:{Head:[10f,20f,0f],LeftArm:[-10f,0f,-10f]}}")
-                .unwrap()
-                .0;
+        let tag = rust_minecraft_world::nbt::parse_snbt(
+            "{Pose:{Head:[10f,20f,0f],LeftArm:[-10f,0f,-10f]}}",
+        )
+        .unwrap()
+        .0;
         let meta = stand_poses(Some(&tag));
         assert_eq!(
             meta,

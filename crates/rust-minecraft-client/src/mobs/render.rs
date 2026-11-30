@@ -1302,7 +1302,12 @@ mod tests {
             })
         };
         for baby in [false, true] {
-            let mut mob = Mob::new(1, kind.clone(), rust_minecraft_core::geometry::Vec3::ZERO, 0.0);
+            let mut mob = Mob::new(
+                1,
+                kind.clone(),
+                rust_minecraft_core::geometry::Vec3::ZERO,
+                0.0,
+            );
             mob.extra.age = if baby { -24000 } else { 0 };
             super::super::sulfur_cube::finalize(&mut mob);
             assert_eq!(mob.is_baby(), baby);

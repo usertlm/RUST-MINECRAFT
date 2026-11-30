@@ -145,8 +145,9 @@ impl SpecialHost for Host<'_> {
         // SkullBlockRenderer.getPlayerSkin: SkinManager.getInsecureSkinInformation
         // accepts a texture property without a signature, unlike the tab list.
         let url = rust_minecraft_client::skins::profile_skin_url(profile)?;
-        let location =
-            rust_minecraft_client::skins::skin_location(&rust_minecraft_client::skins::texture_hash(&url)?);
+        let location = rust_minecraft_client::skins::skin_location(
+            &rust_minecraft_client::skins::texture_hash(&url)?,
+        );
         let _ = self
             .skins
             .borrow_mut()

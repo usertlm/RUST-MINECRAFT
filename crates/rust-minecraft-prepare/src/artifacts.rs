@@ -848,8 +848,10 @@ mod tests {
         fn new() -> Self {
             static NEXT: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
             let n = NEXT.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
-            let directory = std::env::temp_dir()
-                .join(format!("rust-minecraft-import-reuse-{}-{n}", std::process::id()));
+            let directory = std::env::temp_dir().join(format!(
+                "rust-minecraft-import-reuse-{}-{n}",
+                std::process::id()
+            ));
             let source = directory.join("old");
             let target = directory.join("new");
             fs::create_dir_all(&target).unwrap();

@@ -123,9 +123,9 @@ impl Game<'_> {
                 }
                 first = false;
                 let piece = if interpret {
-                    rust_minecraft_client::scoreboard::comp_text(&rust_minecraft_client::scoreboard::tag_to_json(
-                        &tag,
-                    ))
+                    rust_minecraft_client::scoreboard::comp_text(
+                        &rust_minecraft_client::scoreboard::tag_to_json(&tag),
+                    )
                 } else if plain {
                     Text::literal(rust_minecraft_client::snbt::pretty(&tag).plain())
                 } else {

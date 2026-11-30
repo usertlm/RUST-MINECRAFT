@@ -67,7 +67,9 @@ pub fn loot_item_with_components(s: &rust_minecraft_world::loot::LootStack) -> I
 }
 
 /// The exploration map search an item still waits for, removed from it.
-pub fn take_pending_map(item: &mut ItemStack) -> Option<rust_minecraft_world::loot::ExplorationMap> {
+pub fn take_pending_map(
+    item: &mut ItemStack,
+) -> Option<rust_minecraft_world::loot::ExplorationMap> {
     let data = item.extra.as_deref_mut()?;
     let i = data
         .other
@@ -114,7 +116,9 @@ pub fn loot_data(root: &Path) -> Option<Arc<LootData>> {
     LOOT.get_or_init(|| match LootData::load(root) {
         Ok(data) => Some(Arc::new(data)),
         Err(e) => {
-            log::warn!("RustMinecraft: loot tables unavailable, structure containers stay empty: {e}");
+            log::warn!(
+                "RustMinecraft: loot tables unavailable, structure containers stay empty: {e}"
+            );
             None
         }
     })
@@ -156,9 +160,9 @@ pub fn block_entities(
             let seed = match nbt.get(&JavaString::from("LootTableSeed")) {
                 Some(Tag::Long(seed)) => *seed,
                 // Seed 0 means "the level's random": derive one from the position.
-                _ => rust_minecraft_core::random::position_seed(rust_minecraft_core::position::BlockPos::new(
-                    x, y, z,
-                )),
+                _ => rust_minecraft_core::random::position_seed(
+                    rust_minecraft_core::position::BlockPos::new(x, y, z),
+                ),
             };
             let biome = chunk.biome_at(x, y, z);
             for (slot, stack) in slots

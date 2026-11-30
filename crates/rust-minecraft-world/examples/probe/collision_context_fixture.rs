@@ -393,7 +393,8 @@ pub fn main() -> Result<(), Box<dyn std::error::Error>> {
                 .into(),
             };
             let rule =
-                rust_minecraft_world::block_collision::ScaffoldingCollision::from_state(&state)?.unwrap();
+                rust_minecraft_world::block_collision::ScaffoldingCollision::from_state(&state)?
+                    .unwrap();
             emit(
                 &mut out,
                 &rule.shape(

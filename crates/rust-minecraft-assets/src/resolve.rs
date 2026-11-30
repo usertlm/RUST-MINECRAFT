@@ -278,7 +278,8 @@ mod tests {
     fn absent_parents_fall_back_but_cycles_invalidate_descendants() {
         let a = CuboidModel::from_json(r#"{"parent":"rust_minecraft:b"}"#).unwrap();
         let b = CuboidModel::from_json(r#"{"parent":"rust_minecraft:a"}"#).unwrap();
-        let child = CuboidModel::from_json(r#"{"parent":"rust_minecraft:a","elements":[]}"#).unwrap();
+        let child =
+            CuboidModel::from_json(r#"{"parent":"rust_minecraft:a","elements":[]}"#).unwrap();
         let library = ModelLibrary::new(BTreeMap::from([
             ("rust-minecraft:a".into(), a),
             ("rust-minecraft:b".into(), b),

@@ -277,7 +277,8 @@ fn villager_flag(m: &mut Mob, flag: &str) {
         "gossip" => {
             let g: Vec<&str> = v.split(':').collect();
             assert_eq!(g[0], "player", "gossip about the player only");
-            let kind = rust_minecraft_client::gossip::GossipType::from_id(g[1]).expect("gossip type");
+            let kind =
+                rust_minecraft_client::gossip::GossipType::from_id(g[1]).expect("gossip type");
             villager::ext_mut(m)
                 .gossips
                 .add(PLAYER_UUID, kind, g[2].parse().unwrap());
@@ -402,7 +403,12 @@ fn villager_events(
                 child.extra.bed = Some(bed);
                 let seed = spawn_seed(index);
                 child.random = LegacyRandom::new(seed);
-                rust_minecraft_client::mobs::villager_brain::init(&mut child, w.game_time, day_time, seed);
+                rust_minecraft_client::mobs::villager_brain::init(
+                    &mut child,
+                    w.game_time,
+                    day_time,
+                    seed,
+                );
                 born.push(child);
             }
             _ => i += 1,
@@ -495,8 +501,11 @@ impl HiveHost for ProbeHive<'_, '_> {
     }
     fn load(&mut self, tag: &rust_minecraft_world::nbt::Tag) -> Option<Mob> {
         let index = self.first + self.added.len();
-        let mut m =
-            rust_minecraft_client::entity_nbt::mob_from_nbt(tag, self.types, 100_000 + index as u32)?;
+        let mut m = rust_minecraft_client::entity_nbt::mob_from_nbt(
+            tag,
+            self.types,
+            100_000 + index as u32,
+        )?;
         if m.species() != Species::Bee {
             return None;
         }
@@ -519,7 +528,8 @@ fn hive_state(registry: &BlockRegistry, world: &World, at: [i32; 3]) -> (Option<
         .map(|s| s.properties.clone())
         .unwrap_or_default();
     let honey = props.get("honey_level").and_then(|v| v.parse().ok());
-    let facing = rust_minecraft_client::beehive::facing_step(props.get("facing").map(String::as_str));
+    let facing =
+        rust_minecraft_client::beehive::facing_step(props.get("facing").map(String::as_str));
     (honey, facing)
 }
 fn is_hive(b: &[String]) -> bool {
@@ -977,10 +987,13 @@ pub fn main() -> rust_minecraft_client::Result<()> {
                     }
                     // Set once the brain exists (below).
                     x if x.starts_with("cooldown=") => {}
-                    "leashed" => m.extra.leash = Some(rust_minecraft_client::mobs::leash::Holder::Player),
+                    "leashed" => {
+                        m.extra.leash = Some(rust_minecraft_client::mobs::leash::Holder::Player)
+                    }
                     x if x.starts_with("leashto=") => {
                         let n: u32 = x[8..].parse().unwrap();
-                        m.extra.leash = Some(rust_minecraft_client::mobs::leash::Holder::Mob(100_000 + n));
+                        m.extra.leash =
+                            Some(rust_minecraft_client::mobs::leash::Holder::Mob(100_000 + n));
                     }
                     other => villager_flag(&mut m, other),
                 }
@@ -1285,7 +1298,8 @@ pub fn main() -> rust_minecraft_client::Result<()> {
                         continue;
                     };
                     let tag = rust_minecraft_client::entity_nbt::mob_to_nbt(&mobs[i], [0; 4], None);
-                    let flower = rust_minecraft_client::mobs::bee::get(&mobs[i]).and_then(|b| b.flower);
+                    let flower =
+                        rust_minecraft_client::mobs::bee::get(&mobs[i]).and_then(|b| b.flower);
                     let mut honey = Vec::new();
                     let stored = {
                         let w = mob_world!(&snapshot);

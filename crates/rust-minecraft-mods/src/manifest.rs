@@ -105,10 +105,14 @@ impl Capability {
     /// mod has; `Err` for an import RustMinecraft does not offer.
     pub fn of_import(name: &str) -> Result<Option<Capability>, String> {
         let unknown = || format!("imports {name}, which RustMinecraft does not offer");
-        let rest = name.strip_prefix("rust-minecraft:mods/").ok_or_else(unknown)?;
+        let rest = name
+            .strip_prefix("rust-minecraft:mods/")
+            .ok_or_else(unknown)?;
         let (interface, version) = rest.split_once('@').ok_or_else(unknown)?;
         if !version.starts_with("0.1.") {
-            return Err(format!("needs API {version}; this RustMinecraft runs {API}"));
+            return Err(format!(
+                "needs API {version}; this RustMinecraft runs {API}"
+            ));
         }
         if interface == "log" {
             return Ok(None);
@@ -368,7 +372,10 @@ capabilities = ["game-read", "hud"]
         );
         let with_storage = EXAMPLE.replace("\"hud\"", "\"hud\", \"storage\"");
         let m = Manifest::parse(&with_storage).unwrap();
-        assert_eq!(m.check_imports(["rust-minecraft:mods/storage@0.1.0"]), Ok(()));
+        assert_eq!(
+            m.check_imports(["rust-minecraft:mods/storage@0.1.0"]),
+            Ok(())
+        );
     }
 
     #[test]

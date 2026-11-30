@@ -1102,7 +1102,8 @@ mod tests {
     #[test]
     #[ignore = "needs the prepared resources"]
     fn index_on_vanilla_tree() {
-        let Some(root) = std::env::var_os("RUST_MINECRAFT_RESOURCES").map(std::path::PathBuf::from) else {
+        let Some(root) = std::env::var_os("RUST_MINECRAFT_RESOURCES").map(std::path::PathBuf::from)
+        else {
             return;
         };
         let data = root.join("data");

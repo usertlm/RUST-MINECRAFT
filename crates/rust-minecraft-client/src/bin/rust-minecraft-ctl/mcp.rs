@@ -74,7 +74,8 @@ impl Session {
             );
         };
         if cmd.name == "screenshot" {
-            let path = std::env::temp_dir().join(format!("rust-minecraft-ctl-{}.png", std::process::id()));
+            let path =
+                std::env::temp_dir().join(format!("rust-minecraft-ctl-{}.png", std::process::id()));
             let result = self
                 .run(&["screenshot".to_owned(), path.display().to_string()])
                 .and_then(|reply| {
@@ -232,7 +233,10 @@ mod tests {
 
     #[test]
     fn protocol_basics() {
-        let mut s = Session::new(std::env::temp_dir().join("rust-minecraft-ctl-mcp-test.sock"), None);
+        let mut s = Session::new(
+            std::env::temp_dir().join("rust-minecraft-ctl-mcp-test.sock"),
+            None,
+        );
         let init = s
             .handle("initialize", &json!({ "protocolVersion": "2025-03-26" }))
             .unwrap();

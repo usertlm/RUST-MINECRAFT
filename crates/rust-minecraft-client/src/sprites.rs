@@ -347,8 +347,10 @@ mod tests {
     use super::*;
     #[test]
     fn identical_still_textures_share_a_layer() {
-        let root =
-            std::env::temp_dir().join(format!("rust-minecraft-sprite-share-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!(
+            "rust-minecraft-sprite-share-{}",
+            std::process::id()
+        ));
         let directory = root.join("assets/a/textures/block");
         fs::create_dir_all(&directory).unwrap();
         let write = |name: &str, red: u8| {

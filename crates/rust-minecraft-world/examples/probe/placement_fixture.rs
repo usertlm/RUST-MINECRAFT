@@ -1,7 +1,9 @@
 //! Transport for placement decoding, emissions, failures and random state.
 use crate::support::placement_queries as queries;
 use rust_minecraft_core::random::{LegacyRandom, RandomSource, XoroshiroRandom};
-use rust_minecraft_world::worldgen::{anchor::WorldGenerationContext, placement::PlacementModifier};
+use rust_minecraft_world::worldgen::{
+    anchor::WorldGenerationContext, placement::PlacementModifier,
+};
 use serde_json::Value;
 use std::cell::RefCell;
 use std::{

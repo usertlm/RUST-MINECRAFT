@@ -232,7 +232,11 @@ impl Game<'_> {
     }
 
     /// LightmapRenderStateExtractor: End flashes add to the sky light factor.
-    pub(super) fn end_flash_sky(&self, sky: &mut rust_minecraft_client::environment::Sky, partial: f64) {
+    pub(super) fn end_flash_sky(
+        &self,
+        sky: &mut rust_minecraft_client::environment::Sky,
+        partial: f64,
+    ) {
         if self.dim == Dim::End {
             sky.sky_light_factor += self.end.flash.intensity(partial as f32);
         }
@@ -736,8 +740,9 @@ impl Game<'_> {
 
     fn gateway_exits(&mut self) -> &mut HashMap<[i32; 3], ([i32; 3], bool)> {
         if self.end.exits.is_none() {
-            let path = rust_minecraft_client::save::dimension_dir(&self.world_root, "minecraft:the_end")
-                .join(GATEWAY_FILE);
+            let path =
+                rust_minecraft_client::save::dimension_dir(&self.world_root, "minecraft:the_end")
+                    .join(GATEWAY_FILE);
             let parsed: Option<Vec<([i32; 3], [i32; 3], bool)>> = std::fs::read(&path)
                 .ok()
                 .and_then(|b| serde_json::from_slice(&b).ok());
@@ -1015,7 +1020,11 @@ impl Game<'_> {
                     f64::from(target[2]) + 0.5,
                 );
                 let delta = feet - from
-                    + glam::DVec3::new(0.0, f64::from(rust_minecraft_client::end_crystal::y(age)), 0.0);
+                    + glam::DVec3::new(
+                        0.0,
+                        f64::from(rust_minecraft_client::end_crystal::y(age)),
+                        0.0,
+                    );
                 self.crystal_beam(from, delta, age, camera, out);
             }
         }

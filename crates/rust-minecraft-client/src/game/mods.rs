@@ -111,10 +111,9 @@ pub(super) fn content_root(
         let content = Content::read(path, m).and_then(|content| {
             // The first of two mods owning one namespace stays on.
             let own = (m.id.as_str(), content.namespaces.as_slice());
-            match mods
-                .iter()
-                .find_map(|c| rust_minecraft_mods::content::clash((&c.id, &c.content.namespaces), own))
-            {
+            match mods.iter().find_map(|c| {
+                rust_minecraft_mods::content::clash((&c.id, &c.content.namespaces), own)
+            }) {
                 Some(e) => Err(e),
                 None => Ok(content),
             }

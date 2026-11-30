@@ -2,7 +2,7 @@
 use super::{
     BoundingBox, Mirror, Rotation, StructureResources,
     legacy::{
-        RUST_MINECRAFTTAL, PieceContext, Result, TemplateHandler, TemplatePiece, clockwise,
+        PieceContext, RUST_MINECRAFTTAL, Result, TemplateHandler, TemplatePiece, clockwise,
         counter_clockwise, create_chest, direction_name, offset, opposite,
     },
     processor::ProcessorList,

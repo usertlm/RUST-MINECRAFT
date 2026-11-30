@@ -255,8 +255,8 @@ impl Mods {
         let mut store = Store::new(engine, state);
         store.limiter(|s| &mut s.limits);
         store.set_fuel(FUEL_INIT).map_err(|e| e.to_string())?;
-        let exports =
-            RustMinecraftMod::instantiate(&mut store, &component, linker).map_err(|e| reason(&e))?;
+        let exports = RustMinecraftMod::instantiate(&mut store, &component, linker)
+            .map_err(|e| reason(&e))?;
         let mut hooks = exports
             .rust_minecraft_mods_events()
             .call_init(&mut store)
@@ -264,7 +264,10 @@ impl Mods {
         hooks.commands.retain(|c| {
             let free = !reserved(c) && !taken.contains(c);
             if !free {
-                log::warn!("RustMinecraft: mod {} cannot take /{c}: already a command", m.id);
+                log::warn!(
+                    "RustMinecraft: mod {} cannot take /{c}: already a command",
+                    m.id
+                );
             }
             free
         });
@@ -329,7 +332,10 @@ impl Mods {
             Ok(r) => Some(r),
             Err(e) => {
                 let reason = reason(&e);
-                log::warn!("RustMinecraft: mod {} stopped: {reason}", run.store.data().id);
+                log::warn!(
+                    "RustMinecraft: mod {} stopped: {reason}",
+                    run.store.data().id
+                );
                 let name = run.store.data().name.clone();
                 self.out.push(Output::Stopped {
                     name,

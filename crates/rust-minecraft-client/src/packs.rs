@@ -922,7 +922,8 @@ mod tests {
     }
     #[test]
     fn overlay_layers_packs_over_vanilla() {
-        let base = std::env::temp_dir().join(format!("rust-minecraft-packs-{}", std::process::id()));
+        let base =
+            std::env::temp_dir().join(format!("rust-minecraft-packs-{}", std::process::id()));
         let _ = fs::remove_dir_all(&base);
         let vanilla = base.join("vanilla");
         fs::create_dir_all(vanilla.join("assets/minecraft/textures/block")).unwrap();
@@ -991,7 +992,8 @@ mod tests {
             {"min_format":97,"max_format":[97,5],"directory":"also"},
             {"formats":50,"directory":"no"}]}}"#);
         assert_eq!(overlays_of(&meta), ["new", "also"]);
-        let base = std::env::temp_dir().join(format!("rust-minecraft-packs-ov-{}", std::process::id()));
+        let base =
+            std::env::temp_dir().join(format!("rust-minecraft-packs-ov-{}", std::process::id()));
         let _ = fs::remove_dir_all(&base);
         let vanilla = base.join("vanilla");
         fs::create_dir_all(vanilla.join("assets/minecraft/textures/block")).unwrap();

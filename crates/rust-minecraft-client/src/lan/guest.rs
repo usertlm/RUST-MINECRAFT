@@ -540,7 +540,9 @@ fn network_stack(
     if let Some(name) = s.custom_name() {
         stack.added.push((
             rust_minecraft_protocol::item::component::CUSTOM_NAME,
-            rust_minecraft_protocol::item::Component::Text(rust_minecraft_protocol::text::literal(name)),
+            rust_minecraft_protocol::item::Component::Text(rust_minecraft_protocol::text::literal(
+                name,
+            )),
         ));
     }
     Some(stack)

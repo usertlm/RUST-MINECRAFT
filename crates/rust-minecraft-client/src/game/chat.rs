@@ -247,7 +247,8 @@ impl Game<'_> {
         let registry = self.pack.assets.registry;
         let mut blocks: BTreeMap<String, BTreeMap<String, Vec<String>>> = BTreeMap::new();
         for id in 0..registry.len() {
-            let Some(state) = registry.state(rust_minecraft_world::registry::BlockStateId(id as u32))
+            let Some(state) =
+                registry.state(rust_minecraft_world::registry::BlockStateId(id as u32))
             else {
                 continue;
             };
@@ -746,9 +747,12 @@ impl Game<'_> {
         self.ui.clock = WorldClock::default();
         self.ui.difficulty = read_difficulty(&self.world_root).unwrap_or(2);
         if let Ok(bytes) = std::fs::read(self.world_root.join("data/minecraft/world_clocks.dat"))
-            && let Ok(raw) = rust_minecraft_world::compression::Compression::Gzip.decode(&bytes, 1 << 20)
-            && let Ok((root, _)) =
-                rust_minecraft_world::nbt::read_named(&raw, rust_minecraft_world::nbt::Limits::default())
+            && let Ok(raw) =
+                rust_minecraft_world::compression::Compression::Gzip.decode(&bytes, 1 << 20)
+            && let Ok((root, _)) = rust_minecraft_world::nbt::read_named(
+                &raw,
+                rust_minecraft_world::nbt::Limits::default(),
+            )
             && let Some(c) = root
                 .tag
                 .get("data")
@@ -928,7 +932,8 @@ fn read_difficulty(world: &std::path::Path) -> Option<u8> {
         .decode(&bytes, 64 << 20)
         .ok()?;
     let (root, _) =
-        rust_minecraft_world::nbt::read_named(&raw, rust_minecraft_world::nbt::Limits::default()).ok()?;
+        rust_minecraft_world::nbt::read_named(&raw, rust_minecraft_world::nbt::Limits::default())
+            .ok()?;
     match root.tag.get("Data")?.get("Difficulty")? {
         rust_minecraft_world::nbt::Tag::Byte(b) => Some((*b).clamp(0, 3) as u8),
         _ => None,

@@ -145,11 +145,12 @@ impl Game<'_> {
             .offers
             .iter()
             .filter_map(|o| {
-                let cost =
-                    |st: &ItemStack, hub: &mut rust_minecraft_client::lan::hub::Hub| play::NetCost {
+                let cost = |st: &ItemStack, hub: &mut rust_minecraft_client::lan::hub::Hub| {
+                    play::NetCost {
                         item: hub.item_id(&st.item),
                         count: st.count as i32,
-                    };
+                    }
+                };
                 Some(play::NetOffer {
                     cost_a: cost(&o.base_cost_a.stack, &mut host.hub),
                     result: host.hub.stack(&Some(o.result.clone()))?,

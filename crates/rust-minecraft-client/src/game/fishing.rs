@@ -169,7 +169,8 @@ impl Game<'_> {
             damage = 5;
         } else if hook.nibble > 0 {
             let biome = self.biome_name_at(hook.position);
-            let Some(loot) = rust_minecraft_client::structure_blocks::loot_data(&self.options.resources)
+            let Some(loot) =
+                rust_minecraft_client::structure_blocks::loot_data(&self.options.resources)
             else {
                 return damage;
             };
@@ -687,8 +688,11 @@ impl Game<'_> {
             Some(eye + point)
         } else {
             let model = self.player_model.as_ref()?;
-            let body =
-                rust_minecraft_client::camera::lerp(alpha as f32, model.previous_body_yaw, model.body_yaw);
+            let body = rust_minecraft_client::camera::lerp(
+                alpha as f32,
+                model.previous_body_yaw,
+                model.body_yaw,
+            );
             let angle = f64::from(body * (std::f64::consts::PI / 180.0) as f32);
             let (sin, cos) = (f64::from(trig::sin(angle)), f64::from(trig::cos(angle)));
             let right = f64::from(invert) * 0.35;

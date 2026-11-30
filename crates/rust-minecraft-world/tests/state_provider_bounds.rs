@@ -57,11 +57,21 @@ fn bound_recursive_providers_and_registry_lists_before_sampling() {
             r#"{"type":"copy_properties","source":"rust_minecraft:cycle"}"#.into(),
         ),
         ("rust-minecraft:valid".into(), r#"{"id":"stone"}"#.into()),
-        ("rust-minecraft:invalid".into(), r#"{"type":"missing"}"#.into()),
-        ("rust-minecraft:alias".into(), r#""rust_minecraft:valid""#.into()),
+        (
+            "rust-minecraft:invalid".into(),
+            r#"{"type":"missing"}"#.into(),
+        ),
+        (
+            "rust-minecraft:alias".into(),
+            r#""rust_minecraft:valid""#.into(),
+        ),
     ]);
     let catalog = StateProviderCatalog::from_resources(&definitions).unwrap();
-    assert!(catalog.provider(r#""rust_minecraft:valid""#, &bindings).is_ok());
+    assert!(
+        catalog
+            .provider(r#""rust_minecraft:valid""#, &bindings)
+            .is_ok()
+    );
     for name in [
         "rust-minecraft:cycle",
         "rust-minecraft:invalid",

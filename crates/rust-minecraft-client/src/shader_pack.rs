@@ -1225,8 +1225,10 @@ mod tests {
     fn scratch() -> PathBuf {
         static NEXT: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0);
         let n = NEXT.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
-        let dir =
-            std::env::temp_dir().join(format!("rust-minecraft-shader-pack-{}-{n}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!(
+            "rust-minecraft-shader-pack-{}-{n}",
+            std::process::id()
+        ));
         let _ = fs::remove_dir_all(&dir);
         fs::create_dir_all(&dir).unwrap();
         dir
@@ -1278,8 +1280,8 @@ override mode: i32 = 1;
 
     #[test]
     fn the_sample_pack_loads() {
-        let dir =
-            Path::new(env!("CARGO_MANIFEST_DIR")).join("../../examples/shaderpacks/rust-minecraft-sample");
+        let dir = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../examples/shaderpacks/rust-minecraft-sample");
         let pack = ShaderPack::load(&dir, &BTreeMap::new()).unwrap();
         assert_eq!(pack.id, "rust-minecraft-sample");
         assert!(!pack.stages.is_empty());

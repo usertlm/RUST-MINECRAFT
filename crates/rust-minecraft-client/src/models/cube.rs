@@ -101,7 +101,8 @@ mod tests {
             })
             .collect();
         let model = CuboidModel::from_json(&json!({"textures":{"all":"rust-minecraft:probe"},"elements":[{"from":[0,0,0],"to":[16,16,16],"faces":faces}]}).to_string()).unwrap();
-        let library = ModelLibrary::new([("rust-minecraft:cube".to_owned(), model)].into()).unwrap();
+        let library =
+            ModelLibrary::new([("rust-minecraft:cube".to_owned(), model)].into()).unwrap();
         let model = library.resolve("rust-minecraft:cube").unwrap();
         let mut eligible = 0;
         for x in 0..4 {

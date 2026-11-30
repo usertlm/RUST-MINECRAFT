@@ -312,7 +312,8 @@ impl Options {
             resources: if sibling.join("rust-minecraft-resources.json").exists() {
                 sibling
             } else {
-                std::path::Path::new(".local/rust-minecraft-client").join(rust_minecraft_core::VANILLA_VERSION)
+                std::path::Path::new(".local/rust-minecraft-client")
+                    .join(rust_minecraft_core::VANILLA_VERSION)
             },
             distance: 12,
             distance_override: None,
@@ -770,13 +771,15 @@ impl LevelAccess for GameLevel<'_> {
         let mut scene = collisions::SceneCollisions {
             world: &*self.world,
             binding: self.collision,
-            subject: player.map(|player| rust_minecraft_client::collisions::PowderSnowSubject {
-                fall_distance: player.fall_distance,
-                falling_block: false,
-                leather_boots: player.leather_boots,
-                walkable_type: false,
-                lava_walker: false,
-            }),
+            subject: player.map(
+                |player| rust_minecraft_client::collisions::PowderSnowSubject {
+                    fall_distance: player.fall_distance,
+                    falling_block: false,
+                    leather_boots: player.leather_boots,
+                    walkable_type: false,
+                    lava_walker: false,
+                },
+            ),
         };
         let Ok(shape) = self
             .collision
@@ -861,7 +864,8 @@ impl LevelAccess for GameLevel<'_> {
         for (k, v) in [("x", pos.x), ("y", pos.y), ("z", pos.z)] {
             nbt.insert(k.into(), Tag::Int(v));
         }
-        if let Some((key, entity)) = rust_minecraft_client::save::decode_block_entity(&Tag::Compound(nbt))
+        if let Some((key, entity)) =
+            rust_minecraft_client::save::decode_block_entity(&Tag::Compound(nbt))
         {
             self.world.block_entities.insert(key, entity);
         }
@@ -967,7 +971,9 @@ impl Resources {
     fn providers(&self) -> &Providers {
         &self.rest().providers
     }
-    fn block_entity_render(&self) -> &rust_minecraft_client::block_entity_render::BlockEntityRenderer {
+    fn block_entity_render(
+        &self,
+    ) -> &rust_minecraft_client::block_entity_render::BlockEntityRenderer {
         &self.rest().block_entity_render
     }
     fn animate(&self) -> &rust_minecraft_client::animate_tick::AnimateTables {
@@ -1971,13 +1977,14 @@ impl Game<'_> {
         let sprite = Self::block_particle_sprite(&self.pack, state)?;
         let chunks = &self.world.chunks;
         let (cx, cz) = (pos[0] >> 4, pos[2] >> 4);
-        let region: [[Option<&rust_minecraft_client::chunk::Chunk>; 3]; 3] = std::array::from_fn(|dz| {
-            std::array::from_fn(|dx| {
-                chunks
-                    .get(&(cx + dx as i32 - 1, cz + dz as i32 - 1))
-                    .map(|c| &**c)
-            })
-        });
+        let region: [[Option<&rust_minecraft_client::chunk::Chunk>; 3]; 3] =
+            std::array::from_fn(|dz| {
+                std::array::from_fn(|dx| {
+                    chunks
+                        .get(&(cx + dx as i32 - 1, cz + dz as i32 - 1))
+                        .map(|c| &**c)
+                })
+            });
         let tint = self
             .pack
             .context
@@ -2045,7 +2052,8 @@ impl Game<'_> {
         let boxes = self.particle_shape(pos, state);
         // Keep client effects separate from the authoritative world RNG.
         let r = self.particles.random();
-        let Some(p) = rust_minecraft_client::particles::breaking_position(r, pos, face, &boxes) else {
+        let Some(p) = rust_minecraft_client::particles::breaking_position(r, pos, face, &boxes)
+        else {
             return;
         };
         let mut particle = Particle::terrain(r, p, [0.0; 3], sprite, tint);
@@ -3079,7 +3087,8 @@ impl Game<'_> {
         // FallingBlockEntity.tick: off the ground, it gives up after 600
         // ticks (100 outside the world) and drops itself as an item.
         let y = next.y.floor() as i32;
-        let outside = y <= rust_minecraft_client::chunk::MIN_Y || y >= rust_minecraft_client::chunk::MIN_Y + 384;
+        let outside = y <= rust_minecraft_client::chunk::MIN_Y
+            || y >= rust_minecraft_client::chunk::MIN_Y + 384;
         if !on_ground && (f.age > 100 && outside || f.age > 600) {
             return Ok(if f.drop_item && entity_drops {
                 FallStep::Dropped(next)
@@ -3660,9 +3669,11 @@ impl Game<'_> {
                     for eff in effects {
                         if let Some(def) = rust_minecraft_client::brewing::effect(&eff.id) {
                             if def.instant {
-                                if let Some(a) =
-                                    rust_minecraft_client::effects::instant(def.id, eff.amplifier, 1.0)
-                                {
+                                if let Some(a) = rust_minecraft_client::effects::instant(
+                                    def.id,
+                                    eff.amplifier,
+                                    1.0,
+                                ) {
                                     self.apply_effect_action(a);
                                 }
                             } else {
@@ -4270,7 +4281,8 @@ impl Game<'_> {
                     });
                 }
                 MotionEvent::Fall(rust_minecraft_client::landing::FallEvent::Destroy {
-                    position, ..
+                    position,
+                    ..
                 }) => {
                     self.with_level(|b, level, ticks| {
                         b.notify_written(level, ticks, position, level_flags::UPDATE_ALL)
@@ -4403,10 +4415,14 @@ impl Game<'_> {
             rust_minecraft_client::spans::time("tick_items", || self.tick_items());
             rust_minecraft_client::spans::time("touch_arrows", || self.touch_arrows());
         }
-        rust_minecraft_client::spans::time("spawn_loaded_entities", || self.spawn_loaded_entities());
+        rust_minecraft_client::spans::time("spawn_loaded_entities", || {
+            self.spawn_loaded_entities()
+        });
         if running {
             rust_minecraft_client::spans::time("tick_mobs", || self.tick_mobs())?;
-            rust_minecraft_client::spans::time("recheck_golem_openers", || self.recheck_golem_openers());
+            rust_minecraft_client::spans::time("recheck_golem_openers", || {
+                self.recheck_golem_openers()
+            });
             rust_minecraft_client::spans::time("tick_experience", || self.tick_experience());
             rust_minecraft_client::spans::time("entity_portals", || {
                 self.find_entity_portals();
@@ -4426,8 +4442,12 @@ impl Game<'_> {
             rust_minecraft_client::spans::time("tick_tnt", || self.tick_tnt())?;
         }
         if running {
-            rust_minecraft_client::spans::time("tick_block_entities", || self.tick_block_entities())?;
-            rust_minecraft_client::spans::time("tick_sculk_entities", || self.tick_sculk_entities());
+            rust_minecraft_client::spans::time("tick_block_entities", || {
+                self.tick_block_entities()
+            })?;
+            rust_minecraft_client::spans::time("tick_sculk_entities", || {
+                self.tick_sculk_entities()
+            });
             rust_minecraft_client::spans::time("tick_sculk_blocks", || self.tick_sculk_blocks())?;
         }
         if running {
@@ -4778,8 +4798,11 @@ impl Game<'_> {
         // Gui.extractRenderState: the debug overlay comes after the screen
         // and the toasts, so it is over everything, menus included.
         self.draw_debug_overlay(&mut batch, size);
-        self.frame_graph
-            .draw(self.settings.rust_minecraft.overlay, &mut batch, &self.gui.atlas);
+        self.frame_graph.draw(
+            self.settings.rust_minecraft.overlay,
+            &mut batch,
+            &self.gui.atlas,
+        );
         self.draw_pad_cursor(&mut batch);
         batch
     }
@@ -4829,7 +4852,8 @@ impl Game<'_> {
             // Hud.extractCrosshair / extractItemHotbar / extractPlayerHealth /
             // extractVehicleHealth and the experience bar, laid out by hud_layout.
             let indicator = self.settings.attack_indicator;
-            let delay = rust_minecraft_client::attack_strength::delay(self.main_hand_attack_speed());
+            let delay =
+                rust_minecraft_client::attack_strength::delay(self.main_hand_attack_speed());
             let strength = self.hand_strength.scale(0.0, self.main_hand_attack_speed());
             // The 3D crosshair (F3) takes the 2D one's place.
             if self.camera_type.first_person() && !spectator && !self.debug_crosshair() {
@@ -5493,7 +5517,10 @@ impl Game<'_> {
         }
     }
     /// Several clicks on one menu instance (a quick craft drag is three).
-    fn menu_ops(&mut self, ops: &[(Option<usize>, i32, rust_minecraft_client::menu::Input)]) -> bool {
+    fn menu_ops(
+        &mut self,
+        ops: &[(Option<usize>, i32, rust_minecraft_client::menu::Input)],
+    ) -> bool {
         use rust_minecraft_client::menu::Input;
         if self.remote.is_some() && self.screen == Screen::Inventory {
             // On a server the clicks are the server's: predicted and sent.
@@ -7023,7 +7050,13 @@ impl Game<'_> {
                     .iter()
                     .any(|(_, model)| model.faces.iter().any(|f| f.translucent));
                 for (_, model) in models {
-                    rust_minecraft_client::breaking::geometry(model, origin, translucent, stage, &mut out);
+                    rust_minecraft_client::breaking::geometry(
+                        model,
+                        origin,
+                        translucent,
+                        stage,
+                        &mut out,
+                    );
                 }
             }
         }
@@ -7304,24 +7337,27 @@ impl Game<'_> {
         let old_health = self.mobs[index].health;
         let source = match from {
             Some(f) => self.attack_source(f),
-            None => rust_minecraft_client::mobs::Damage::of(rust_minecraft_client::mobs::DamageKind::Generic),
+            None => rust_minecraft_client::mobs::Damage::of(
+                rust_minecraft_client::mobs::DamageKind::Generic,
+            ),
         };
         let landed = self.hurt_by_player(index, amount, source);
         if let Some(p) = self.player.as_mut() {
             if p.attack_log.len() >= 64 {
                 p.attack_log.remove(0);
             }
-            p.attack_log.push(rust_minecraft_client::health::AttackRecord {
-                game_time: p.health.game_time(),
-                target: target_kind.clone(),
-                id: self.mobs[index].id,
-                killed: landed && !self.mobs[index].alive(),
-                amount,
-                scale,
-                crit,
-                landed,
-                dealt: old_health - self.mobs[index].health,
-            });
+            p.attack_log
+                .push(rust_minecraft_client::health::AttackRecord {
+                    game_time: p.health.game_time(),
+                    target: target_kind.clone(),
+                    id: self.mobs[index].id,
+                    killed: landed && !self.mobs[index].alive(),
+                    amount,
+                    scale,
+                    crit,
+                    landed,
+                    dealt: old_health - self.mobs[index].health,
+                });
         }
         if landed {
             if knockback > 0.0 {
@@ -9042,7 +9078,12 @@ impl Game<'_> {
                 _ => ItemPose::Swing,
             };
             let m = to_world
-                * rust_minecraft_client::first_person::item_pose(left, inverse_height, attack, pose);
+                * rust_minecraft_client::first_person::item_pose(
+                    left,
+                    inverse_height,
+                    attack,
+                    pose,
+                );
             // Seeded by the player id plus the context ordinal.
             let (context, seed) = if left {
                 (
@@ -9151,7 +9192,9 @@ impl Game<'_> {
     /// `getHeight(Heightmap.Types.MOTION_BLOCKING, x, z)`: one above the
     /// highest block in `blocks_motion_in_heightmap` or holding a fluid.
     fn rain_height(&self, x: i32, z: i32) -> i32 {
-        use rust_minecraft_world::{heightmap::HeightmapType, worldgen::terrain::TerrainBlockStates};
+        use rust_minecraft_world::{
+            heightmap::HeightmapType, worldgen::terrain::TerrainBlockStates,
+        };
         let properties = &self.pack.assets.properties;
         self.world.motion_blocking(x, z, |s| {
             HeightmapType::MotionBlocking.is_opaque(properties.heightmap_state(s))
@@ -9690,9 +9733,9 @@ impl Game<'_> {
             level.position = Some([p.position.x, p.position.y, p.position.z]);
             level.health = p.health.health();
             level.absorption = p.health.absorption();
-            let extra = level
-                .player_extra
-                .get_or_insert_with(|| rust_minecraft_world::nbt::Tag::Compound(Default::default()));
+            let extra = level.player_extra.get_or_insert_with(|| {
+                rust_minecraft_world::nbt::Tag::Compound(Default::default())
+            });
             if let rust_minecraft_world::nbt::Tag::Compound(map) = extra {
                 map.insert(
                     "Fire".into(),
@@ -9700,7 +9743,10 @@ impl Game<'_> {
                         p.fire_ticks.clamp(i32::from(i16::MIN), i32::from(i16::MAX)) as i16,
                     ),
                 );
-                map.insert("Air".into(), rust_minecraft_world::nbt::Tag::Short(p.air as i16));
+                map.insert(
+                    "Air".into(),
+                    rust_minecraft_world::nbt::Tag::Short(p.air as i16),
+                );
             }
             level.fall_distance = p.fall_distance;
 
@@ -9901,7 +9947,8 @@ impl Game<'_> {
                     .map_or(plains, |c| c.biome(qx * 4, qy * 4, qz * 4))
             })
         };
-        let blend = |pick: fn(&rust_minecraft_client::biome::BiomeInfo) -> Option<u32>, base: [f32; 3]| {
+        let blend = |pick: fn(&rust_minecraft_client::biome::BiomeInfo) -> Option<u32>,
+                     base: [f32; 3]| {
             rust_minecraft_client::biome::blend_rgb(&weights, |b| {
                 pick(biomes.get(b)).map_or(base, rust_minecraft_client::biome::rgb)
             })
@@ -9948,7 +9995,8 @@ impl Game<'_> {
         }
         let debug_lines = rust_minecraft_client::gizmos::camera_relative(&lines, at, view);
         let debug_lines_on_top = rust_minecraft_client::gizmos::camera_relative(&on_top, at, view);
-        let debug_crosshair = rust_minecraft_client::gizmos::camera_relative(&crosshair.on_top, at, view);
+        let debug_crosshair =
+            rust_minecraft_client::gizmos::camera_relative(&crosshair.on_top, at, view);
         // LevelExtractor.extractBlockOutline: model translucency controls draw order.
         let mut outline_after_terrain = false;
         let outline = if self.screen == Screen::Playing && !self.spectator() {
@@ -10082,7 +10130,10 @@ impl Game<'_> {
         if !title {
             self.end_geometry(camera, &mut entities);
         }
-        let weather = if !title && self.dim == Dim::Overworld && self.settings.rust_minecraft.weather {
+        let weather = if !title
+            && self.dim == Dim::Overworld
+            && self.settings.rust_minecraft.weather
+        {
             rust_minecraft_client::spans::time("weather", || self.weather_geometry(camera, alpha))
         } else {
             Vec::new()
@@ -10098,7 +10149,10 @@ impl Game<'_> {
         }
         let frame = Frame {
             weather: &weather,
-            weather_time: rust_minecraft_client::weather::Time::new(self.world.game_time, alpha as f32),
+            weather_time: rust_minecraft_client::weather::Time::new(
+                self.world.game_time,
+                alpha as f32,
+            ),
             shader: self.shader_inputs(camera, alpha as f32),
             nether_lighting: self.dim == Dim::Nether,
             camera,
@@ -10203,7 +10257,9 @@ impl Game<'_> {
             menu_blur: self.menu_blur(),
         };
         let result = match self.renderer.as_mut() {
-            Some(renderer) => rust_minecraft_client::spans::time("renderer", || renderer.render(&frame)),
+            Some(renderer) => {
+                rust_minecraft_client::spans::time("renderer", || renderer.render(&frame))
+            }
             None => Err("renderer".into()),
         };
         // Restore storage even when rendering fails (for example, a lost surface).
@@ -10270,7 +10326,8 @@ impl Game<'_> {
     /// `Screen.extractBlurredBackground` over the panorama or the world and
     /// HUD, when `menuBackgroundBlurriness` is at least 1.
     fn menu_blur(&self) -> Option<f32> {
-        let loading = self.loading_reason() == Some(rust_minecraft_client::level_loading::Reason::Other);
+        let loading =
+            self.loading_reason() == Some(rust_minecraft_client::level_loading::Reason::Other);
         let blurred = loading
             || self.title.as_ref().is_some_and(|t| {
                 matches!(self.screen, Screen::Options | Screen::Win)
@@ -10299,8 +10356,10 @@ impl Game<'_> {
             &mut self.border_state,
         );
         // Camera.depthFar, as the renderer's far plane.
-        let depth_far =
-            rust_minecraft_client::camera::depth_far(self.terrain_distance(), self.settings.cloud_range);
+        let depth_far = rust_minecraft_client::camera::depth_far(
+            self.terrain_distance(),
+            self.settings.cloud_range,
+        );
         if !self
             .border_renderer
             .prepare(&self.border_state, camera, distance, depth_far)
@@ -10591,8 +10650,9 @@ impl Game<'_> {
         // The loading screen's chunk map fills ring by ring, as vanilla's.
         self.streaming.loading =
             self.options.dedicated.is_none() && self.loading_reason().is_some();
-        let (uploads, unloaded) =
-            rust_minecraft_client::spans::time("streaming", || self.streaming.update(&mut self.world));
+        let (uploads, unloaded) = rust_minecraft_client::spans::time("streaming", || {
+            self.streaming.update(&mut self.world)
+        });
         if let Some(lod) = &mut self.lod {
             self.lod_observe
                 .extend(uploads.iter().map(|(key, _)| (key.0, key.2)));
@@ -10621,7 +10681,8 @@ impl Game<'_> {
             .filter(|c| self.world.modified.remove(&(c.x, c.z)))
             .cloned()
             .collect();
-        let modified = rust_minecraft_client::spans::time("with_entities", || self.with_entities(&dirty));
+        let modified =
+            rust_minecraft_client::spans::time("with_entities", || self.with_entities(&dirty));
         rust_minecraft_client::spans::time("unload_entities", || self.unload_entities(&unloaded));
         if !unloaded.is_empty() {
             let gone: rust_minecraft_client::fast_hash::FxHashSet<(i32, i32)> =
@@ -10756,7 +10817,9 @@ impl ApplicationHandler for Game<'_> {
         // Wayland names the window by its app id, which the rust_minecraft.desktop entry matches.
         #[cfg(target_os = "linux")]
         let attributes = winit::platform::wayland::WindowAttributesExtWayland::with_name(
-            attributes, "rust-minecraft", "rust-minecraft",
+            attributes,
+            "rust-minecraft",
+            "rust-minecraft",
         );
         let window = match event_loop.create_window(
             attributes
@@ -10993,10 +11056,11 @@ impl ApplicationHandler for Game<'_> {
                     {
                         if self.spectator() {
                             if let Some(player) = &mut self.player {
-                                player.flying_speed = rust_minecraft_client::mouse::spectator_flying_speed(
-                                    player.flying_speed,
-                                    vertical_steps,
-                                );
+                                player.flying_speed =
+                                    rust_minecraft_client::mouse::spectator_flying_speed(
+                                        player.flying_speed,
+                                        vertical_steps,
+                                    );
                             }
                         } else {
                             self.selected =
@@ -11078,11 +11142,14 @@ impl ApplicationHandler for Game<'_> {
                     match action {
                         Action::Quit => event_loop.exit(),
                         Action::Options => self.open_options(true),
-                        Action::Accessibility => self
-                            .open_options_at(true, rust_minecraft_client::options_ui::Page::Accessibility),
-                        Action::Language => {
-                            self.open_options_at(true, rust_minecraft_client::options_ui::Page::Language)
-                        }
+                        Action::Accessibility => self.open_options_at(
+                            true,
+                            rust_minecraft_client::options_ui::Page::Accessibility,
+                        ),
+                        Action::Language => self.open_options_at(
+                            true,
+                            rust_minecraft_client::options_ui::Page::Language,
+                        ),
                         Action::Play { folder } => {
                             self.open_world(&folder, None, None, false, None)?
                         }
@@ -11644,15 +11711,17 @@ impl ApplicationHandler for Game<'_> {
 }
 /// clouds.png as filled cells (`CloudRenderer.prepare`: alpha 10 or more).
 fn load_clouds(root: &std::path::Path) -> (u32, u32, Vec<bool>) {
-    rust_minecraft_client::hud::decode(&root.join("assets/minecraft/textures/environment/clouds.png"))
-        .map(|(w, h, px)| {
-            (
-                w,
-                h,
-                px.as_chunks::<4>().0.iter().map(|p| p[3] >= 10).collect(),
-            )
-        })
-        .unwrap_or((1, 1, vec![false]))
+    rust_minecraft_client::hud::decode(
+        &root.join("assets/minecraft/textures/environment/clouds.png"),
+    )
+    .map(|(w, h, px)| {
+        (
+            w,
+            h,
+            px.as_chunks::<4>().0.iter().map(|p| p[3] >= 10).collect(),
+        )
+    })
+    .unwrap_or((1, 1, vec![false]))
 }
 /// misc/forcefield.png for the world border wall (square, power of two).
 fn load_forcefield(root: &std::path::Path) -> (u32, u32, Vec<u8>) {
@@ -11696,7 +11765,8 @@ impl<'a> Game<'a> {
         let inventory = vec![None; 36];
         let now = Instant::now();
         let look = options.look;
-        let particles = rust_minecraft_client::particles::ParticleEngine::new(&root, &gui.atlas.sprites);
+        let particles =
+            rust_minecraft_client::particles::ParticleEngine::new(&root, &gui.atlas.sprites);
         Ok(Game {
             res: res.clone(),
             rest_loader: None,
@@ -11817,7 +11887,8 @@ impl<'a> Game<'a> {
             last_hurt_by_player: HashMap::new(),
             died: HashSet::new(),
             be_anims: {
-                let mut anims = rust_minecraft_client::block_entity_anim::BlockEntityAnims::default();
+                let mut anims =
+                    rust_minecraft_client::block_entity_anim::BlockEntityAnims::default();
                 anims.classify(registry);
                 anims
             },
@@ -12295,7 +12366,9 @@ fn load_resources(
         // Minecraft.rollbackResourcePacks: the packs' textures don't fit, start
         // with the game's own resources.
         Err(e) if root != vanilla_root => {
-            log::warn!("RustMinecraft: resource packs failed to load ({e}); using the default resources");
+            log::warn!(
+                "RustMinecraft: resource packs failed to load ({e}); using the default resources"
+            );
             pack_error = Some(e.to_string());
             root = vanilla_root.to_path_buf();
             None
@@ -12324,7 +12397,9 @@ fn load_resources(
         // Minecraft.rollbackResourcePacks: the packs break loading, start
         // with the game's own resources.
         Err(e) if root != vanilla_root => {
-            log::warn!("RustMinecraft: resource packs failed to load ({e}); using the default resources");
+            log::warn!(
+                "RustMinecraft: resource packs failed to load ({e}); using the default resources"
+            );
             pack_error = Some(e.to_string());
             root = vanilla_root.to_path_buf();
             let assets = Assets::load(vanilla_root)?;
@@ -12522,7 +12597,8 @@ fn load_world_rest(
     log::info!("load items: {:.2}s", started.elapsed().as_secs_f32());
     progress.set(7);
     let recipes = Recipes::load(root, &items)?;
-    let transformers = rust_minecraft_client::block_transform::Transformers::load(root, assets.registry)?;
+    let transformers =
+        rust_minecraft_client::block_transform::Transformers::load(root, assets.registry)?;
     log::info!(
         "RustMinecraft: resources loaded in {:.1}s; {} block states, {} items, {} biomes; {} worker threads",
         started.elapsed().as_secs_f32(),
@@ -12533,8 +12609,11 @@ fn load_world_rest(
     );
     progress.set(8);
     let stations = rust_minecraft_client::stations::StationData::load(root, &items);
-    let animate =
-        rust_minecraft_client::animate_tick::AnimateTables::load(root, registry_owner.registry, biomes)?;
+    let animate = rust_minecraft_client::animate_tick::AnimateTables::load(
+        root,
+        registry_owner.registry,
+        biomes,
+    )?;
     let fog = rust_minecraft_client::fog::FogTables::load(root, biomes);
     Ok(WorldRest {
         stations,
@@ -12927,7 +13006,9 @@ impl Loading {
         // Wayland names the window by its app id, which the rust_minecraft.desktop entry matches.
         #[cfg(target_os = "linux")]
         let attributes = winit::platform::wayland::WindowAttributesExtWayland::with_name(
-            attributes, "rust-minecraft", "rust-minecraft",
+            attributes,
+            "rust-minecraft",
+            "rust-minecraft",
         );
         let window = match event_loop.create_window(
             attributes
@@ -13001,7 +13082,8 @@ impl Loading {
             Ok(r) => {
                 self.settings
                     .clamp_gui_scale([r.config.width as i32, r.config.height as i32]);
-                rust_minecraft_client::hud::GUI_SCALE.store(self.settings.gui_scale, Ordering::Relaxed);
+                rust_minecraft_client::hud::GUI_SCALE
+                    .store(self.settings.gui_scale, Ordering::Relaxed);
                 self.renderer = Some(r);
             }
             Err(e) => self.error = Some(e),
@@ -13366,7 +13448,8 @@ mod startup_cpu_tests {
 
     #[test]
     fn worker_prepares_owned_models_and_inventory_before_handoff() {
-        let root = std::env::temp_dir().join(format!("rust-minecraft-startup-cpu-{}", std::process::id()));
+        let root =
+            std::env::temp_dir().join(format!("rust-minecraft-startup-cpu-{}", std::process::id()));
         std::fs::create_dir_all(&root).unwrap();
         std::fs::write(
             root.join("entity-models.json"),

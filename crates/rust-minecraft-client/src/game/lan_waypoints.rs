@@ -129,7 +129,9 @@ impl Game<'_> {
         for (conn, packet) in out {
             if conn == HOST_CONN {
                 // The host's own connection: its locator bar.
-                if let rust_minecraft_protocol::packets::play::Clientbound::TrackedWaypoint(w) = &packet {
+                if let rust_minecraft_protocol::packets::play::Clientbound::TrackedWaypoint(w) =
+                    &packet
+                {
                     self.handle_waypoint(w);
                 }
             } else if let Some(g) = host.hub.guest(conn) {

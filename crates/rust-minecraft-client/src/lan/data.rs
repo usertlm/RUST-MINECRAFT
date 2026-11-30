@@ -49,7 +49,8 @@ pub const SYNCHRONIZED: &[&str] = &[
     "minecraft:worldgen/block_state_provider",
 ];
 /// KnownPack.vanilla("core") for this version.
-pub const CORE_PACK: (&str, &str, &str) = ("minecraft", "core", rust_minecraft_protocol::GAME_VERSION);
+pub const CORE_PACK: (&str, &str, &str) =
+    ("minecraft", "core", rust_minecraft_protocol::GAME_VERSION);
 
 /// A data-driven registry: entry names in network order and their JSON.
 struct Entries {

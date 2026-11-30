@@ -310,7 +310,10 @@ fn logs(home: &Path, words: &[String]) -> Result<Value, Failure> {
 }
 
 fn usage(name: &str) -> String {
-    commands::find(name).map_or_else(|| name.to_owned(), |c| format!("rust-minecraft-ctl {}", c.usage))
+    commands::find(name).map_or_else(
+        || name.to_owned(),
+        |c| format!("rust-minecraft-ctl {}", c.usage),
+    )
 }
 
 /// Screenshot paths are written by the game process: make them absolute here.
@@ -485,7 +488,10 @@ fn main() -> ExitCode {
             }
         }
         Some("mcp") if session.allowed().is_err() => {
-            eprintln!("rust-minecraft-ctl mcp: {}", rust_minecraft_core::no_ai::REFUSAL);
+            eprintln!(
+                "rust-minecraft-ctl mcp: {}",
+                rust_minecraft_core::no_ai::REFUSAL
+            );
             DENIED
         }
         Some("mcp") => match mcp::serve(&mut session) {
@@ -544,7 +550,8 @@ mod tests {
 
     #[test]
     fn logs_reads_the_end_of_latest_log_and_the_newest_crash_report() {
-        let home = std::env::temp_dir().join(format!("rust-minecraft-ctl-logs-{}", std::process::id()));
+        let home =
+            std::env::temp_dir().join(format!("rust-minecraft-ctl-logs-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&home);
         let words = |s: &str| -> Vec<String> { s.split_whitespace().map(String::from).collect() };
         let failure = logs(&home, &words("")).unwrap_err();
@@ -610,7 +617,10 @@ mod tests {
 
     #[test]
     fn unreachable_games_fail_with_status_3() {
-        let mut s = Session::new(std::env::temp_dir().join("rust-minecraft-ctl-nobody.sock"), None);
+        let mut s = Session::new(
+            std::env::temp_dir().join("rust-minecraft-ctl-nobody.sock"),
+            None,
+        );
         let f = s.run(&["state".to_owned()]).unwrap_err();
         assert_eq!(f.status, UNREACHABLE);
         assert_eq!(f.reply["kind"], "connection");
@@ -620,9 +630,13 @@ mod tests {
 
     #[test]
     fn no_ai_refuses_every_command() {
-        let home = std::env::temp_dir().join(format!("rust-minecraft-ctl-no-ai-{}", std::process::id()));
+        let home =
+            std::env::temp_dir().join(format!("rust-minecraft-ctl-no-ai-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&home);
-        let mut s = Session::new(std::env::temp_dir().join("rust-minecraft-ctl-nobody.sock"), None);
+        let mut s = Session::new(
+            std::env::temp_dir().join("rust-minecraft-ctl-nobody.sock"),
+            None,
+        );
         s.home = home.clone();
         assert_eq!(
             s.run(&["state".to_owned()]).unwrap_err().status,

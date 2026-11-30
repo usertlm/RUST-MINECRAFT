@@ -267,8 +267,12 @@ impl Config {
 
     pub fn load(dir: &Path) -> Result<Self, String> {
         let path = dir.join(FILE);
-        let text = std::fs::read_to_string(&path)
-            .map_err(|e| format!("{}: {e} (run `rust-minecraft-server init` first)", path.display()))?;
+        let text = std::fs::read_to_string(&path).map_err(|e| {
+            format!(
+                "{}: {e} (run `rust-minecraft-server init` first)",
+                path.display()
+            )
+        })?;
         Self::parse(&text).map_err(|e| format!("{}: {e}", path.display()))
     }
 
@@ -626,8 +630,10 @@ mod tests {
 
     #[test]
     fn writes_properties_and_syncs_back() {
-        let dir =
-            std::env::temp_dir().join(format!("rust-minecraft-server-config-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!(
+            "rust-minecraft-server-config-{}",
+            std::process::id()
+        ));
         std::fs::create_dir_all(&dir).unwrap();
         let mut c = Config::default();
         c.properties

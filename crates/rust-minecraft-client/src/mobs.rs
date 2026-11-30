@@ -2124,7 +2124,12 @@ pub struct ElytraAnimation {
     pub angles: [f32; 3],
 }
 impl ElytraAnimation {
-    pub fn tick(&mut self, flying: bool, crouching: bool, velocity: rust_minecraft_core::geometry::Vec3) {
+    pub fn tick(
+        &mut self,
+        flying: bool,
+        crouching: bool,
+        velocity: rust_minecraft_core::geometry::Vec3,
+    ) {
         use std::f32::consts::PI;
         self.old = self.angles;
         let target = if flying {

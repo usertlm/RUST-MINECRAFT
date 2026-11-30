@@ -70,7 +70,8 @@ mod tests {
     #[ignore = "requires prepared 26.3 models and textures in RUST_MINECRAFT_TEST_RESOURCES"]
     fn metadata_head_visibility_matches_exported_no_hat_models() {
         use crate::mobs::{load_model, render::draw};
-        let root = std::env::var_os("RUST_MINECRAFT_TEST_RESOURCES").expect("RUST_MINECRAFT_TEST_RESOURCES");
+        let root = std::env::var_os("RUST_MINECRAFT_TEST_RESOURCES")
+            .expect("RUST_MINECRAFT_TEST_RESOURCES");
         let mut hats = VillagerHats::load(Path::new(&root));
         assert_eq!(hats.0["entity/villager/profession/farmer"], Hat::Full);
         assert_eq!(hats.0["entity/villager/type/plains"], Hat::None);

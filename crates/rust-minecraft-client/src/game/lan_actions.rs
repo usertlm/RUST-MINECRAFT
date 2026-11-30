@@ -1156,10 +1156,9 @@ impl Game<'_> {
                 self.sync_rules();
             }
             S::ChangeGameMode(p) if host.hub.guests[gi].permission >= 2 => {
-                if let Some(mode) = usize::try_from(p.mode)
-                    .ok()
-                    .and_then(|index| rust_minecraft_client::command::args::GameMode::ALL.get(index))
-                {
+                if let Some(mode) = usize::try_from(p.mode).ok().and_then(|index| {
+                    rust_minecraft_client::command::args::GameMode::ALL.get(index)
+                }) {
                     let lines = self.as_guest(host, conn, |g| {
                         g.chat_capture = Some(Vec::new());
                         g.change_game_mode(*mode);
@@ -1167,7 +1166,9 @@ impl Game<'_> {
                             .take()
                             .unwrap_or_default()
                             .iter()
-                            .map(|t| rust_minecraft_client::lan::data::component_nbt(&t.component()))
+                            .map(|t| {
+                                rust_minecraft_client::lan::data::component_nbt(&t.component())
+                            })
                             .collect::<Vec<_>>()
                     });
                     for content in lines.unwrap_or_default() {
@@ -1404,7 +1405,10 @@ impl Game<'_> {
             host.hub.send_to(
                 conn,
                 &C::SystemChat(play::SystemChat {
-                    content: rust_minecraft_protocol::text::translatable("command.unknown.command", &[]),
+                    content: rust_minecraft_protocol::text::translatable(
+                        "command.unknown.command",
+                        &[],
+                    ),
                     overlay: false,
                 }),
             );
@@ -1787,7 +1791,8 @@ impl Game<'_> {
                             &key,
                             &[self.player_text(&name, uuid)],
                         );
-                        let message = rust_minecraft_client::lan::data::component_nbt(&text.component());
+                        let message =
+                            rust_minecraft_client::lan::data::component_nbt(&text.component());
                         let team = self.score.board.players_team(&name);
                         if rust_minecraft_client::scoreboard::own_death_message_shown(team) {
                             host.hub.system_message(message.clone());
@@ -1880,7 +1885,9 @@ impl Game<'_> {
     pub(super) fn announce_guest_advancements(&mut self, host: &mut LanHost) {
         for text in std::mem::take(&mut self.adv.announced) {
             host.hub
-                .system_message(rust_minecraft_client::lan::data::component_nbt(&text.component()));
+                .system_message(rust_minecraft_client::lan::data::component_nbt(
+                    &text.component(),
+                ));
             if self.options.dedicated.is_none() {
                 self.system_message(text);
             }

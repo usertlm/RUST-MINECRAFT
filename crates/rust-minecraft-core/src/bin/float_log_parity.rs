@@ -1,5 +1,7 @@
 //! Binary transport for exhaustive comparison of the compiled float log sampler.
-use rust_minecraft_core::density::{DensitySampler, SampleError, SamplerContext, UnaryOp, UnarySampler};
+use rust_minecraft_core::density::{
+    DensitySampler, SampleError, SamplerContext, UnaryOp, UnarySampler,
+};
 use std::{
     io::{self, Write},
     sync::Arc,

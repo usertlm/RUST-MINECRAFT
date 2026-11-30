@@ -274,7 +274,10 @@ impl Loading {
             self.settings
                 .clamp_gui_scale([renderer.config.width as i32, renderer.config.height as i32]);
             renderer.gamma = self.settings.gamma;
-            renderer.set_present_mode(self.settings.vsync, self.settings.rust_minecraft.present_mode);
+            renderer.set_present_mode(
+                self.settings.vsync,
+                self.settings.rust_minecraft.present_mode,
+            );
         }
         rust_minecraft_client::hud::GUI_SCALE.store(self.settings.gui_scale, Ordering::Relaxed);
         if let Some(gui) = &mut self.gui {
@@ -368,7 +371,8 @@ impl Loading {
                     packs::open_folder(&dir);
                 }
                 Event::OpenModFolder => {
-                    let dir = Game::options_path().with_file_name(rust_minecraft_client::mod_list::DIR);
+                    let dir =
+                        Game::options_path().with_file_name(rust_minecraft_client::mod_list::DIR);
                     let _ = std::fs::create_dir_all(&dir);
                     packs::open_folder(&dir);
                 }
@@ -467,7 +471,9 @@ impl Loading {
                     .drop_shader_pack(&mut self.settings, &path)
                 {
                     Some(Ok(())) => self.save_menu_settings(),
-                    Some(Err(e)) => log::warn!("RustMinecraft: shader pack {}: {e}", path.display()),
+                    Some(Err(e)) => {
+                        log::warn!("RustMinecraft: shader pack {}: {e}", path.display())
+                    }
                     None => {}
                 }
             }
@@ -498,7 +504,8 @@ impl Loading {
                     let pressed = event.state == ElementState::Pressed;
                     if code == KeyCode::Escape && pressed {
                         self.menu.win = None;
-                    } else if let Some(key) = rust_minecraft_client::win_screen::Key::from_code(code)
+                    } else if let Some(key) =
+                        rust_minecraft_client::win_screen::Key::from_code(code)
                         && let Some((win, _)) = &mut self.menu.win
                     {
                         win.key(key, pressed);

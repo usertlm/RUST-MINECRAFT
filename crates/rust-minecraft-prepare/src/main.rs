@@ -70,8 +70,12 @@ fn main() -> ExitCode {
     };
     let mut root = None;
     let mut args = std::env::args_os().skip(1).peekable();
-    let assets =
-        args.next_if(|a| matches!(a.to_str(), Some("sounds" | "panorama" | "fonts" | "packs" | "lang")));
+    let assets = args.next_if(|a| {
+        matches!(
+            a.to_str(),
+            Some("sounds" | "panorama" | "fonts" | "packs" | "lang")
+        )
+    });
     while let Some(arg) = args.next() {
         let text = arg.to_string_lossy().into_owned();
         let (flag, inline) = match text.split_once('=') {

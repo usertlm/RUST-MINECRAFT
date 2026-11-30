@@ -241,7 +241,8 @@ impl Game<'_> {
                 if !ok {
                     continue;
                 }
-                let radius = rust_minecraft_client::enchant::level_value(&e["radius"], *level).max(0.0);
+                let radius =
+                    rust_minecraft_client::enchant::level_value(&e["radius"], *level).max(0.0);
                 // ExplosionDamageCalculator.getKnockbackMultiplier: 1 unless given.
                 let knockback = if e["knockback_multiplier"].is_null() {
                     1.0
@@ -452,8 +453,10 @@ impl Game<'_> {
                     )
                 });
                 if ok {
-                    let seconds =
-                        rust_minecraft_client::enchant::level_value(&effect["effect"]["duration"], *level);
+                    let seconds = rust_minecraft_client::enchant::level_value(
+                        &effect["effect"]["duration"],
+                        *level,
+                    );
                     ignite = Some(ignite.map_or(seconds, |s: f32| s.max(seconds)));
                 }
             }

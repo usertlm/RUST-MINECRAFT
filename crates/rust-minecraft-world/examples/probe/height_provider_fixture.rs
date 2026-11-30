@@ -1,6 +1,8 @@
 //! Transport for anchored provider samples and subsequent random state.
 use rust_minecraft_core::random::{LegacyRandom, RandomSource, XoroshiroRandom};
-use rust_minecraft_world::worldgen::{anchor::WorldGenerationContext, height_provider::HeightProvider};
+use rust_minecraft_world::worldgen::{
+    anchor::WorldGenerationContext, height_provider::HeightProvider,
+};
 use serde_json::Value;
 use std::{
     fs,

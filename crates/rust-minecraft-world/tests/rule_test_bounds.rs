@@ -115,13 +115,21 @@ fn matter_phase_matches_what_a_block_is_made_of() {
     .unwrap();
     let bindings = FeatureBlockBindings::new(&registry, BTreeSet::new()).unwrap();
     let mut random = rust_minecraft_core::random::LegacyRandom::new(0);
-    let matches = |phase: &str, invert: bool, random: &mut rust_minecraft_core::random::LegacyRandom| {
+    let matches = |phase: &str,
+                   invert: bool,
+                   random: &mut rust_minecraft_core::random::LegacyRandom| {
         let json = format!(
             r#"{{"predicate_type":"rust_minecraft:matter_phase","phase_to_test_for":"{phase}","invert_condition":{invert}}}"#
         );
         let test = RuleTest::from_json(&json, &bindings).unwrap();
         (0..names.len() as u32)
-            .filter(|&id| test.test(rust_minecraft_world::registry::BlockStateId(id), [0; 3], random))
+            .filter(|&id| {
+                test.test(
+                    rust_minecraft_world::registry::BlockStateId(id),
+                    [0; 3],
+                    random,
+                )
+            })
             .collect::<Vec<_>>()
     };
     assert_eq!(matches("AIR", false, &mut random), [0, 1, 2]);

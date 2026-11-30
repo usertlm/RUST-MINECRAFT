@@ -753,7 +753,8 @@ mod tests {
     #[ignore = "requires prepared items/language in RUST_MINECRAFT_TEST_RESOURCES"]
     fn equipment_attributes_with_prepared_items_and_language() {
         let root = std::path::PathBuf::from(
-            std::env::var_os("RUST_MINECRAFT_TEST_RESOURCES").expect("RUST_MINECRAFT_TEST_RESOURCES"),
+            std::env::var_os("RUST_MINECRAFT_TEST_RESOURCES")
+                .expect("RUST_MINECRAFT_TEST_RESOURCES"),
         );
         let items = crate::items::Items::catalog(&root).unwrap();
         let enchantments = crate::enchant::Enchantments::load(&root);

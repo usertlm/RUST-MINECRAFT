@@ -1126,7 +1126,9 @@ fn rust_minecraft_page_tooltip(page: Page) -> Option<&'static str> {
         Page::Extras => {
             "Optional additions, all off by default: the game stays vanilla until you turn one on."
         }
-        Page::Agent => "Let your own AI agent play: rust-minecraft-ctl and MCP clients on this computer.",
+        Page::Agent => {
+            "Let your own AI agent play: rust-minecraft-ctl and MCP clients on this computer."
+        }
         Page::Mods => {
             "Mods made for RustMinecraft, from the rust-minecraft-mods folder. Each runs in a sandbox and stays off until you turn it on."
         }
@@ -3285,7 +3287,10 @@ mod tests {
         assert_eq!(file.int("renderDistance"), 64);
     }
     fn atlas() -> HudAtlas {
-        HudAtlas::build(std::path::Path::new("/nonexistent/rust-minecraft-test-assets")).unwrap()
+        HudAtlas::build(std::path::Path::new(
+            "/nonexistent/rust-minecraft-test-assets",
+        ))
+        .unwrap()
     }
 
     #[test]
@@ -3346,7 +3351,8 @@ mod tests {
         let mut s = Settings::default();
         let mut ui = OptionsUi::default();
         let size = (480.0, 240.0);
-        let dir = std::env::temp_dir().join(format!("rust-minecraft-shaderpacks-{}", std::process::id()));
+        let dir =
+            std::env::temp_dir().join(format!("rust-minecraft-shaderpacks-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         let find = |ui: &mut OptionsUi, s: &Settings, act: &dyn Fn(&Act) -> bool| {
@@ -3436,7 +3442,10 @@ mod tests {
             false,
             false,
         );
-        assert_eq!(s.rust_minecraft.shader_pack, "", "a second click turns it off");
+        assert_eq!(
+            s.rust_minecraft.shader_pack, "",
+            "a second click turns it off"
+        );
         let _ = std::fs::remove_dir_all(&dir);
     }
 
@@ -3446,8 +3455,10 @@ mod tests {
         let mut s = Settings::default();
         let mut ui = OptionsUi::default();
         let size = (480.0, 240.0);
-        let dir =
-            std::env::temp_dir().join(format!("rust-minecraft-shaderpack-drop-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!(
+            "rust-minecraft-shaderpack-drop-{}",
+            std::process::id()
+        ));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         ui.shader_packs.poll(dir.clone());
@@ -3644,7 +3655,8 @@ mod tests {
     #[ignore = "requires prepared language data in RUST_MINECRAFT_TEST_RESOURCES; run alone"]
     fn classic_hover_draws_the_selected_options_wrapped_tooltip() {
         let root = std::path::PathBuf::from(
-            std::env::var_os("RUST_MINECRAFT_TEST_RESOURCES").expect("RUST_MINECRAFT_TEST_RESOURCES"),
+            std::env::var_os("RUST_MINECRAFT_TEST_RESOURCES")
+                .expect("RUST_MINECRAFT_TEST_RESOURCES"),
         );
         lang::set(lang::Language::load(&[&root], "en_us"));
         let atlas = atlas();

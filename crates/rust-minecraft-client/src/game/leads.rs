@@ -291,7 +291,8 @@ impl Game<'_> {
             [white.u1, white.v0],
             [white.u0, white.v0],
         ];
-        let lerp3 = |a: rust_minecraft_core::geometry::Vec3, b: rust_minecraft_core::geometry::Vec3| {
+        let lerp3 = |a: rust_minecraft_core::geometry::Vec3,
+                     b: rust_minecraft_core::geometry::Vec3| {
             glam::DVec3::new(
                 a.x + (b.x - a.x) * alpha,
                 a.y + (b.y - a.y) * alpha,
@@ -389,7 +390,10 @@ impl Game<'_> {
         static KNOT: std::sync::OnceLock<Option<rust_minecraft_client::mobs::Part>> =
             std::sync::OnceLock::new();
         let model = KNOT.get_or_init(|| {
-            rust_minecraft_client::mobs::load_model(&self.options.resources, "minecraft:leash_knot#main")
+            rust_minecraft_client::mobs::load_model(
+                &self.options.resources,
+                "minecraft:leash_knot#main",
+            )
         });
         let Some(model) = model else { return };
         let Some(r) = atlas.sprites.get("entity/lead_knot/lead_knot").copied() else {

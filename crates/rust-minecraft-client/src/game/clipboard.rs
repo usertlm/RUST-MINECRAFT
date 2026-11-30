@@ -114,4 +114,5 @@ impl Game<'_> {
 
 /// `CreativeModeInventoryScreen`'s search box: `setMaxLength(50)`.
 pub(super) const CREATIVE_SEARCH_CHARS: usize = 50;
-pub(super) const CREATIVE_SEARCH: rust_minecraft_client::clipboard::FieldId = ("creative.search", 0);
+pub(super) const CREATIVE_SEARCH: rust_minecraft_client::clipboard::FieldId =
+    ("creative.search", 0);

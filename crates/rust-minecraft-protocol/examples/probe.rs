@@ -118,8 +118,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             }
             Err(e) => return Err(e.into()),
         };
-        let name =
-            ids::name(State::Play, rust_minecraft_protocol::Direction::Clientbound, id).unwrap_or("?");
+        let name = ids::name(
+            State::Play,
+            rust_minecraft_protocol::Direction::Clientbound,
+            id,
+        )
+        .unwrap_or("?");
         let entry = counts.entry(name).or_default();
         entry.0 += 1;
         match play::Clientbound::decode(id, &payload) {

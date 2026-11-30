@@ -1654,15 +1654,16 @@ impl Game<'_> {
                 }
                 "experience_orb" => {
                     self.next_entity += 1;
-                    self.orbs.push(rust_minecraft_client::entities::ExperienceOrb {
-                        id: self.next_entity,
-                        position: Vec3::new(pos[0], pos[1], pos[2]),
-                        previous: Vec3::new(pos[0], pos[1], pos[2]),
-                        velocity: Vec3::new(0.0, 0.0, 0.0),
-                        value: 0,
-                        age: 0,
-                        on_ground: false,
-                    });
+                    self.orbs
+                        .push(rust_minecraft_client::entities::ExperienceOrb {
+                            id: self.next_entity,
+                            position: Vec3::new(pos[0], pos[1], pos[2]),
+                            previous: Vec3::new(pos[0], pos[1], pos[2]),
+                            velocity: Vec3::new(0.0, 0.0, 0.0),
+                            value: 0,
+                            age: 0,
+                            on_ground: false,
+                        });
                     name = Text::translate("entity.minecraft.experience_orb", &[]);
                 }
                 "lightning_bolt" => {
@@ -2017,21 +2018,24 @@ impl Game<'_> {
     /// Player.giveExperiencePoints including negative amounts.
     fn give_points(&mut self, amount: i32) {
         let e = &mut self.experience;
-        e.progress += amount as f32 / rust_minecraft_client::entities::Experience::needed(e.level) as f32;
+        e.progress +=
+            amount as f32 / rust_minecraft_client::entities::Experience::needed(e.level) as f32;
         e.total = e.total.saturating_add(amount).clamp(0, i32::MAX);
         while e.progress < 0.0 {
-            let f = e.progress * rust_minecraft_client::entities::Experience::needed(e.level) as f32;
+            let f =
+                e.progress * rust_minecraft_client::entities::Experience::needed(e.level) as f32;
             if e.level > 0 {
                 e.level -= 1;
-                e.progress = 1.0 + f / rust_minecraft_client::entities::Experience::needed(e.level) as f32;
+                e.progress =
+                    1.0 + f / rust_minecraft_client::entities::Experience::needed(e.level) as f32;
             } else {
                 e.level = 0;
                 e.progress = 0.0;
             }
         }
         while e.progress >= 1.0 {
-            e.progress =
-                (e.progress - 1.0) * rust_minecraft_client::entities::Experience::needed(e.level) as f32;
+            e.progress = (e.progress - 1.0)
+                * rust_minecraft_client::entities::Experience::needed(e.level) as f32;
             e.level += 1;
             e.progress /= rust_minecraft_client::entities::Experience::needed(e.level) as f32;
         }
@@ -2158,7 +2162,8 @@ impl Game<'_> {
             let value = if levels {
                 e.level
             } else {
-                (e.progress * rust_minecraft_client::entities::Experience::needed(e.level) as f32) as i32
+                (e.progress * rust_minecraft_client::entities::Experience::needed(e.level) as f32)
+                    as i32
             };
             self.system_message(Text::translate(
                 &format!("commands.experience.query.{unit}"),
@@ -2550,7 +2555,10 @@ impl Game<'_> {
         Ok(removed)
     }
     /// `PoiTypes`: the point of interest type of a block state.
-    fn poi_type(&self, state: rust_minecraft_world::registry::BlockStateId) -> Option<&'static str> {
+    fn poi_type(
+        &self,
+        state: rust_minecraft_world::registry::BlockStateId,
+    ) -> Option<&'static str> {
         let s = self.pack.assets.registry.state(state)?;
         let name = s.name.strip_prefix("minecraft:")?;
         Some(match name {
@@ -2683,7 +2691,8 @@ impl Game<'_> {
                 horizontal: 32,
                 vertical: 64,
                 min_y: rust_minecraft_client::chunk::MIN_Y,
-                max_y: rust_minecraft_client::chunk::MIN_Y + rust_minecraft_client::chunk::HEIGHT - 1,
+                max_y: rust_minecraft_client::chunk::MIN_Y + rust_minecraft_client::chunk::HEIGHT
+                    - 1,
             };
             let found = self
                 .end

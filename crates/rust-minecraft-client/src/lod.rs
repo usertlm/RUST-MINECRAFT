@@ -1653,7 +1653,8 @@ mod tests {
             testgen::TestTerrain,
         };
         let root = std::path::PathBuf::from(
-            std::env::var_os("RUST_MINECRAFT_TEST_RESOURCES").expect("RUST_MINECRAFT_TEST_RESOURCES"),
+            std::env::var_os("RUST_MINECRAFT_TEST_RESOURCES")
+                .expect("RUST_MINECRAFT_TEST_RESOURCES"),
         );
         let assets = Arc::new(Assets::load(&root)?);
         let render = Arc::new(assets.reload(&root)?);

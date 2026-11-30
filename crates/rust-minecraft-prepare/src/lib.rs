@@ -1161,8 +1161,10 @@ mod tests {
 
     #[test]
     fn datagen_reports_are_installed_beside_resources_and_missing_reports_need_repair() {
-        let dir =
-            std::env::temp_dir().join(format!("rust-minecraft-prepare-reports-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!(
+            "rust-minecraft-prepare-reports-{}",
+            std::process::id()
+        ));
         let root = dir.join("resources");
         let reports = dir.join("reports");
         mkdir(&root).unwrap();

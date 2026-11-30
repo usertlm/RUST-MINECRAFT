@@ -714,7 +714,10 @@ fn yung_element(element: &mut Value, lost: &mut BTreeMap<String, usize>) {
     }
     // A piece's own adaptation, NONE included, replaces its structure's.
     if let Some(a) = o.remove(ENHANCED_TERRAIN) {
-        o.insert(RUST_MINECRAFT_ENHANCED_TERRAIN.into(), yung_terrain(&a, lost));
+        o.insert(
+            RUST_MINECRAFT_ENHANCED_TERRAIN.into(),
+            yung_terrain(&a, lost),
+        );
     }
     if let Some(pool) = o.remove("deadend_pool").filter(Value::is_string) {
         rules.insert("deadend_pool".into(), pool);
@@ -1459,7 +1462,10 @@ mod tests {
         let mut rs = json!({"type": "repurposed_structures:generic_jigsaw_structure",
             "cannot_spawn_in_liquid": true, "vertical_distance_from_start_piece": 35});
         assert!(upgrade("structure", &mut rs, &mut report, &NO_TAGS));
-        assert_eq!(rs["rust-minecraft:start_checks"], json!({"liquid": "lowest"}));
+        assert_eq!(
+            rs["rust-minecraft:start_checks"],
+            json!({"liquid": "lowest"})
+        );
         assert!(rs.get("vertical_distance_from_start_piece").is_none());
         // Repurposed's own checks: the Nether city, Nether shipwrecks, the End stronghold.
         for (t, check) in [
@@ -1471,7 +1477,10 @@ mod tests {
                 "cannot_spawn_in_liquid": false, "size": 7});
             assert!(upgrade("structure", &mut rs, &mut report, &NO_TAGS));
             assert_eq!(rs["type"], "minecraft:jigsaw");
-            assert_eq!(rs["rust-minecraft:start_checks"], json!({"repurposed": check}));
+            assert_eq!(
+                rs["rust-minecraft:start_checks"],
+                json!({"repurposed": check})
+            );
             assert_eq!(rs["rust-minecraft:piece_limited"]["library"], "repurposed");
         }
         assert!(report.unsupported.is_empty());
@@ -1542,7 +1551,11 @@ mod tests {
             ),
             (&json!(25), &json!(22))
         );
-        assert!(set["placement"].get("rust-minecraft:exclusion_zone").is_none());
+        assert!(
+            set["placement"]
+                .get("rust-minecraft:exclusion_zone")
+                .is_none()
+        );
         let mut unknown = json!({"placement": {"type": "mostructures:type", "config_key": "x"}});
         assert!(!upgrade(
             "structure_set",
@@ -1768,7 +1781,10 @@ mod tests {
         // The vanilla counterpart is turned off only for a structure the game starts.
         let mut ported = json!({"type": "minecraft:jigsaw"});
         assert!(disables("betterstrongholds:stronghold", &mut ported));
-        assert_eq!(ported["rust-minecraft:disables"], json!(["minecraft:stronghold"]));
+        assert_eq!(
+            ported["rust-minecraft:disables"],
+            json!(["minecraft:stronghold"])
+        );
         let mut java = json!({"type": "bettermineshafts:mineshaft"});
         assert!(!disables("bettermineshafts:mineshaft_oak", &mut java));
         let mut circle = json!({"type": "minecraft:jigsaw"});
@@ -1850,7 +1866,10 @@ mod tests {
         );
         assert_eq!(counts["mvs:tower"], json!([{"name": "mvs:top", "max": 2}]));
         assert!(add_piece_counts("rs:city_nether", &mut nether, &counts));
-        assert_eq!(nether["rust-minecraft:piece_limited"]["pieces"][0]["required"], 1);
+        assert_eq!(
+            nether["rust-minecraft:piece_limited"]["pieces"][0]["required"],
+            1
+        );
         assert!(!add_piece_counts("rs:other", &mut nether, &counts));
     }
 
@@ -1911,7 +1930,10 @@ mod tests {
         };
         let (kind, added) = modifier(&pool("farmersdelight"), &only_fd, &mut report).unwrap();
         assert_eq!(kind, "template_pool");
-        assert_eq!(added["rust-minecraft:add_to"], json!(["x:houses", "y:houses"]));
+        assert_eq!(
+            added["rust-minecraft:add_to"],
+            json!(["x:houses", "y:houses"])
+        );
         assert_eq!(added["elements"][0]["weight"], 5);
         assert!(modifier(&pool("create"), &only_fd, &mut report).is_none());
         // Fabric's conditions when there are no NeoForge ones; lithostitched's own.

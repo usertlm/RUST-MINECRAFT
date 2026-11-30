@@ -307,7 +307,9 @@ impl Game<'_> {
             },
         ));
         // game_version: DebugEntryVersion (the launched version and brand).
-        d.priority(format!("Minecraft {VERSION_NAME} ({VERSION_NAME}/rust-minecraft)"));
+        d.priority(format!(
+            "Minecraft {VERSION_NAME} ({VERSION_NAME}/rust-minecraft)"
+        ));
         // player_position, player_section_position.
         if let Some(p) = self.player.as_ref() {
             let mut lines = debug_overlay::position(
@@ -714,7 +716,8 @@ impl Game<'_> {
         if add_nbt && let Some(e) = self.world.block_entities.get(&(p[0], p[1], p[2])) {
             // BlockEntity.saveWithoutMetadata: no id or position.
             let name = self.data_block_name(p);
-            let mut tag = rust_minecraft_client::save::encode_block_entity((p[0], p[1], p[2]), e, &name);
+            let mut tag =
+                rust_minecraft_client::save::encode_block_entity((p[0], p[1], p[2]), e, &name);
             if let rust_minecraft_world::nbt::Tag::Compound(c) = &mut tag {
                 for key in ["id", "x", "y", "z", "keepPacked"] {
                     c.remove(&key.into());
@@ -745,7 +748,11 @@ impl Game<'_> {
                 p.position.z.floor() as i32,
             ];
             let min_y = rust_minecraft_client::chunk::MIN_Y;
-            g.chunk_borders(block, min_y, min_y + rust_minecraft_client::chunk::HEIGHT - 1);
+            g.chunk_borders(
+                block,
+                min_y,
+                min_y + rust_minecraft_client::chunk::HEIGHT - 1,
+            );
         }
         if !self.show_hitboxes {
             return g;

@@ -44,7 +44,8 @@ fn mods_dir() -> &'static Path {
         let built = target.join("wasm32-unknown-unknown/release");
         let dir = target.join("mods");
         std::fs::create_dir_all(&dir).unwrap();
-        let example = root.join("crates/rust-minecraft-mod-sdk/examples/coords-hud/rust-minecraft-mod.toml");
+        let example =
+            root.join("crates/rust-minecraft-mod-sdk/examples/coords-hud/rust-minecraft-mod.toml");
         let mods = [
             ("coords_hud", std::fs::read_to_string(example).unwrap()),
             ("rust_minecraft_mods_test_guest", GUEST_MANIFEST.to_string()),
@@ -137,7 +138,8 @@ fn undeclared_capabilities_are_refused() {
     std::fs::write(dir.join("rust-minecraft-mod.toml"), manifest).unwrap();
     std::fs::write(dir.join("mod.wasm"), wasm).unwrap();
     let mods = Mods::load(&[dir], |_| true, |_| false);
-    let refused = Status::Failed("uses capability chat, missing from rust-minecraft-mod.toml".into());
+    let refused =
+        Status::Failed("uses capability chat, missing from rust-minecraft-mod.toml".into());
     assert_eq!(mods.entries()[0].status, refused);
 }
 
@@ -186,7 +188,11 @@ fn hot_reload_restarts_a_changed_mod() {
     let dir = mods_dir().join("reload");
     std::fs::create_dir_all(&dir).unwrap();
     let path = dir.join("guest.hmod");
-    std::fs::copy(mods_dir().join("rust_minecraft_mods_test_guest.hmod"), &path).unwrap();
+    std::fs::copy(
+        mods_dir().join("rust_minecraft_mods_test_guest.hmod"),
+        &path,
+    )
+    .unwrap();
     let mut mods = Mods::load(std::slice::from_ref(&path), |_| true, |_| false);
     mods.tick(1);
     assert!(!mods.reload_changed(|_| false));
@@ -212,7 +218,11 @@ fn storage_persists_across_reload() {
     let dir = mods_dir().join("storage_reload");
     std::fs::create_dir_all(&dir).unwrap();
     let path = dir.join("guest.hmod");
-    std::fs::copy(mods_dir().join("rust_minecraft_mods_test_guest.hmod"), &path).unwrap();
+    std::fs::copy(
+        mods_dir().join("rust_minecraft_mods_test_guest.hmod"),
+        &path,
+    )
+    .unwrap();
     let mut mods = Mods::load(std::slice::from_ref(&path), |_| true, |_| false);
     assert!(mods.command("save remembered"));
     let saved = Output::Feedback {
@@ -245,7 +255,11 @@ fn storage_write_budget_limits_one_call() {
     let dir = mods_dir().join("storage_budget");
     std::fs::create_dir_all(&dir).unwrap();
     let path = dir.join("guest.hmod");
-    std::fs::copy(mods_dir().join("rust_minecraft_mods_test_guest.hmod"), &path).unwrap();
+    std::fs::copy(
+        mods_dir().join("rust_minecraft_mods_test_guest.hmod"),
+        &path,
+    )
+    .unwrap();
     let mut mods = Mods::load(std::slice::from_ref(&path), |_| true, |_| false);
     // Under the 4 MiB on-disk quota, but over the 1 MiB a single call may
     // write: a loop replacing one key can never bypass the quota by
@@ -264,7 +278,11 @@ fn storage_quota_is_enforced() {
     let dir = mods_dir().join("storage_quota");
     std::fs::create_dir_all(&dir).unwrap();
     let path = dir.join("guest.hmod");
-    std::fs::copy(mods_dir().join("rust_minecraft_mods_test_guest.hmod"), &path).unwrap();
+    std::fs::copy(
+        mods_dir().join("rust_minecraft_mods_test_guest.hmod"),
+        &path,
+    )
+    .unwrap();
     let mut mods = Mods::load(std::slice::from_ref(&path), |_| true, |_| false);
     // Each call is under the per-call write budget; distinct keys so the
     // quota (not the fixed "note" key being overwritten) is what's tested.
@@ -292,7 +310,11 @@ fn storage_key_count_is_bounded() {
     let dir = mods_dir().join("storage_keys");
     std::fs::create_dir_all(&dir).unwrap();
     let path = dir.join("guest.hmod");
-    std::fs::copy(mods_dir().join("rust_minecraft_mods_test_guest.hmod"), &path).unwrap();
+    std::fs::copy(
+        mods_dir().join("rust_minecraft_mods_test_guest.hmod"),
+        &path,
+    )
+    .unwrap();
     let mut mods = Mods::load(std::slice::from_ref(&path), |_| true, |_| false);
     for i in 0..64 {
         assert!(mods.command(&format!("save_key k{i} x")));
@@ -319,8 +341,16 @@ fn duplicate_mod_ids_are_refused() {
     std::fs::create_dir_all(&dir).unwrap();
     let first = dir.join("first.hmod");
     let second = dir.join("second.hmod");
-    std::fs::copy(mods_dir().join("rust_minecraft_mods_test_guest.hmod"), &first).unwrap();
-    std::fs::copy(mods_dir().join("rust_minecraft_mods_test_guest.hmod"), &second).unwrap();
+    std::fs::copy(
+        mods_dir().join("rust_minecraft_mods_test_guest.hmod"),
+        &first,
+    )
+    .unwrap();
+    std::fs::copy(
+        mods_dir().join("rust_minecraft_mods_test_guest.hmod"),
+        &second,
+    )
+    .unwrap();
     // Both declare id "test_guest" (the guest's own manifest): sharing a
     // `data_dir` would let the second read, overwrite or delete the
     // first's storage, so only the first-loaded one may start.

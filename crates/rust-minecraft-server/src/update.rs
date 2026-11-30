@@ -93,7 +93,10 @@ impl Install {
     pub fn switch(&self, tag: &str) -> Result<(), String> {
         let target = self.release(tag);
         if !target.join(exe("rust-minecraft-server")).is_file() {
-            return Err(format!("{} holds no rust-minecraft-server", target.display()));
+            return Err(format!(
+                "{} holds no rust-minecraft-server",
+                target.display()
+            ));
         }
         if let Some(old) = self.current().filter(|old| old != tag) {
             std::fs::write(self.root.join("previous"), format!("{old}\n"))
@@ -624,7 +627,10 @@ pub fn command(dir: &Path, args: &[String]) -> Result<(), String> {
                 println!("Already on the newest release ({current}).");
                 return Ok(());
             }
-            println!("Downloading RustMinecraft {} ({})...", release.tag, release.asset);
+            println!(
+                "Downloading RustMinecraft {} ({})...",
+                release.tag, release.asset
+            );
             let archive = download(&install, &release)?;
             (release.tag, archive, true)
         }

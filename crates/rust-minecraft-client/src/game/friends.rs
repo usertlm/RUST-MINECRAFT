@@ -13,7 +13,9 @@ use rust_minecraft_client::{
     hud::HudBatch,
     text::Text,
 };
-use rust_minecraft_friends::{Host, HostConfig, HostEvent, PathMode, host::DEFAULT_PORT, reach, stun};
+use rust_minecraft_friends::{
+    Host, HostConfig, HostEvent, PathMode, host::DEFAULT_PORT, reach, stun,
+};
 use rust_minecraft_protocol::{GAME_VERSION, PROTOCOL_VERSION};
 use std::time::{Duration, Instant};
 
@@ -141,7 +143,9 @@ impl Game<'_> {
         for event in sharing.host.poll() {
             match event {
                 HostEvent::Code(code) => {
-                    if sharing.code.is_some() && sharing.wrong >= rust_minecraft_friends::host::MAX_WRONG {
+                    if sharing.code.is_some()
+                        && sharing.wrong >= rust_minecraft_friends::host::MAX_WRONG
+                    {
                         sharing.notice = Some(
                             "Someone kept trying a wrong short code, so it changed.".to_owned(),
                         );

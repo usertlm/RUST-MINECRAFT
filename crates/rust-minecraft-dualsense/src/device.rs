@@ -31,7 +31,8 @@ pub struct DualSense {
 /// already switched it and reads that report, but gilrs on macOS and Windows parses the simple
 /// report 0x01 and would stop seeing the pad: there it waits for `RUST_MINECRAFT_DUALSENSE_BT=1`.
 pub fn bluetooth_allowed() -> bool {
-    cfg!(target_os = "linux") || std::env::var_os("RUST_MINECRAFT_DUALSENSE_BT").is_some_and(|v| v == "1")
+    cfg!(target_os = "linux")
+        || std::env::var_os("RUST_MINECRAFT_DUALSENSE_BT").is_some_and(|v| v == "1")
 }
 
 impl DualSense {

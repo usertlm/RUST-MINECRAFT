@@ -67,7 +67,8 @@ impl Game<'_> {
         {
             self.border = rust_minecraft_client::worldborder::WorldBorder::unpack(data);
         }
-        self.score.stopwatches = rust_minecraft_client::stopwatches::Stopwatches::load(&self.world_root);
+        self.score.stopwatches =
+            rust_minecraft_client::stopwatches::Stopwatches::load(&self.world_root);
         self.sync_score_registries();
     }
     pub(super) fn save_scoreboard(&mut self) {
@@ -247,7 +248,9 @@ impl Game<'_> {
                 let data = self.entity_nbt(t);
                 for (pattern, negated) in &s.nbt {
                     let matches = match (&data, rust_minecraft_world::nbt::parse_snbt(pattern)) {
-                        (Some(d), Ok((p, _))) => rust_minecraft_client::nbt_path::compare_nbt(&p, Some(d)),
+                        (Some(d), Ok((p, _))) => {
+                            rust_minecraft_client::nbt_path::compare_nbt(&p, Some(d))
+                        }
                         _ => false,
                     };
                     if matches == *negated {

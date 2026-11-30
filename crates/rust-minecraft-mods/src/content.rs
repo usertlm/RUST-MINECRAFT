@@ -438,8 +438,10 @@ capabilities = ["registries"]
     const ITEM: &[u8] = br#"{"template": "minecraft:diamond", "rarity": "uncommon"}"#;
 
     fn scratch(name: &str) -> PathBuf {
-        let dir =
-            std::env::temp_dir().join(format!("rust-minecraft-content-{}-{name}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!(
+            "rust-minecraft-content-{}-{name}",
+            std::process::id()
+        ));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         dir
@@ -494,7 +496,10 @@ capabilities = ["registries"]
         let package = Package::read(&dir).unwrap();
         assert!(package.wasm.is_none());
         let content = Content::read(&dir, &package.manifest).unwrap();
-        assert_eq!(content.files, ["data/ruby/rust-minecraft/block/ruby_block.json"]);
+        assert_eq!(
+            content.files,
+            ["data/ruby/rust-minecraft/block/ruby_block.json"]
+        );
         assert_eq!(content.file(&content.files[0]).unwrap(), BLOCK);
         std::fs::remove_dir_all(&dir).unwrap();
     }
@@ -506,7 +511,10 @@ capabilities = ["registries"]
             assert!(!e.is_empty());
             e
         };
-        let e = refused("other-ns", &[("data/other/rust-minecraft/block/a.json", BLOCK)]);
+        let e = refused(
+            "other-ns",
+            &[("data/other/rust-minecraft/block/a.json", BLOCK)],
+        );
         assert!(e.contains("own namespaces"), "{e}");
         refused(
             "vanilla-asset",
@@ -548,7 +556,10 @@ capabilities = ["registries"]
             ],
         );
         assert!(e.contains("also a block's item"), "{e}");
-        refused("other-kind", &[("data/ruby/rust-minecraft/entity/a.json", b"{}")]);
+        refused(
+            "other-kind",
+            &[("data/ruby/rust-minecraft/entity/a.json", b"{}")],
+        );
         refused(
             "stack",
             &[(

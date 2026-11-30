@@ -208,7 +208,10 @@ fn query_bindings_reject_foreign_registries_and_preserve_resolved_tag_snapshot()
         region.fluid_state([-1, 0, 0]),
         Err(PlacementQueryError::Unavailable)
     );
-    let tags = BTreeMap::from([("rust-minecraft:ground".into(), vec!["minecraft:stone".into()])]);
+    let tags = BTreeMap::from([(
+        "rust-minecraft:ground".into(),
+        vec!["minecraft:stone".into()],
+    )]);
     // Deliberately make the water tag contain EMPTY, not water, to catch a
     // hard-coded water-family check instead of resolved tag membership.
     let fluids = BTreeMap::from([("minecraft:water".into(), vec!["minecraft:empty".into()])]);

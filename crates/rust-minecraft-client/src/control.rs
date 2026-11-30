@@ -370,8 +370,10 @@ mod tests {
 
     #[test]
     fn tcp_endpoint_round_trip() {
-        let path =
-            std::env::temp_dir().join(format!("rust-minecraft-ctl-test-{}.json", std::process::id()));
+        let path = std::env::temp_dir().join(format!(
+            "rust-minecraft-ctl-test-{}.json",
+            std::process::id()
+        ));
         let server = Server::start(&path).unwrap();
         let text = std::fs::read_to_string(&path).unwrap();
         assert!(text.contains("\"tcp\""));
@@ -394,8 +396,10 @@ mod tests {
 
     #[test]
     fn tcp_refuses_a_wrong_token() {
-        let path =
-            std::env::temp_dir().join(format!("rust-minecraft-ctl-bad-{}.json", std::process::id()));
+        let path = std::env::temp_dir().join(format!(
+            "rust-minecraft-ctl-bad-{}.json",
+            std::process::id()
+        ));
         let _server = Server::start(&path).unwrap();
         let (port, _) = read_endpoint(&path).unwrap();
         let mut stream = TcpStream::connect((Ipv4Addr::LOCALHOST, port)).unwrap();

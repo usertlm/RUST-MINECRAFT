@@ -229,7 +229,10 @@ impl SectionCoder {
         (w.data.into(), entities.into())
     }
 
-    fn section(&self, section: &Section) -> (rust_minecraft_protocol::chunk::Section, Vec<(u16, u32)>) {
+    fn section(
+        &self,
+        section: &Section,
+    ) -> (rust_minecraft_protocol::chunk::Section, Vec<(u16, u32)>) {
         let mut values = Vec::with_capacity(BLOCKS);
         let (mut non_empty, mut fluids, mut entities) = (0i16, 0i16, Vec::new());
         let mut count = |state: u32, n: i16| {
@@ -1290,7 +1293,8 @@ mod tests {
         let packet = |encoder: &ChunkEncoder, around: u64| {
             let mut packet = encoder.encode_blocks(&chunk, &entities);
             packet.light = encoder.light_data(&chunk, around);
-            rust_minecraft_protocol::packets::play::Clientbound::LevelChunkWithLight(packet).encode()
+            rust_minecraft_protocol::packets::play::Clientbound::LevelChunkWithLight(packet)
+                .encode()
         };
         let sent = encoder
             .encode_blocks(&chunk, &entities)
@@ -1329,7 +1333,8 @@ mod tests {
             "minecraft:oak_sign",
         ]
         .map(|n| (Arc::<str>::from(n), n.ends_with("water")));
-        let mut world = crate::world::World::new(rust_minecraft_world::registry::BlockStateId(0), 0);
+        let mut world =
+            crate::world::World::new(rust_minecraft_world::registry::BlockStateId(0), 0);
         for x in -2..2 {
             for z in -2..2 {
                 let mut chunk = Chunk::empty(x, z);

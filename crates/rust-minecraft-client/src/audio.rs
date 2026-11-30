@@ -948,10 +948,18 @@ mod tests {
         const VSCREEN: &str = "/run/user/1000/vscreen/main/wayland-1";
         assert!(output_disabled(env(&[("WAYLAND_DISPLAY", VSCREEN)])).is_some());
         assert!(
-            output_disabled(env(&[("WAYLAND_DISPLAY", VSCREEN), ("RUST_MINECRAFT_AUDIO", "1")])).is_none()
+            output_disabled(env(&[
+                ("WAYLAND_DISPLAY", VSCREEN),
+                ("RUST_MINECRAFT_AUDIO", "1")
+            ]))
+            .is_none()
         );
         assert!(
-            output_disabled(env(&[("RUST_MINECRAFT_NO_AUDIO", "1"), ("RUST_MINECRAFT_AUDIO", "1")])).is_some()
+            output_disabled(env(&[
+                ("RUST_MINECRAFT_NO_AUDIO", "1"),
+                ("RUST_MINECRAFT_AUDIO", "1")
+            ]))
+            .is_some()
         );
     }
     #[test]

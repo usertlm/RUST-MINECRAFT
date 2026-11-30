@@ -305,7 +305,9 @@ impl Game<'_> {
             .as_ref()
             .and_then(|p| p.get("raid_omen_position"))
         {
-            Some(rust_minecraft_world::nbt::Tag::IntArray(v)) if v.len() == 3 => Some([v[0], v[1], v[2]]),
+            Some(rust_minecraft_world::nbt::Tag::IntArray(v)) if v.len() == 3 => {
+                Some([v[0], v[1], v[2]])
+            }
             _ => None,
         };
     }
@@ -1097,7 +1099,8 @@ impl Game<'_> {
     }
     /// A firework a villager launches to celebrate (`CelebrateVillagersSurvivedRaid`).
     pub(super) fn villager_firework(&mut self, at: [f64; 3], color: usize, flight: u8) {
-        let mut stack = rust_minecraft_client::items::ItemStack::new("minecraft:firework_rocket", 1);
+        let mut stack =
+            rust_minecraft_client::items::ItemStack::new("minecraft:firework_rocket", 1);
         stack.data_mut().fireworks = Some((
             flight,
             vec![rust_minecraft_client::particles::FireworkExplosion {
@@ -1215,8 +1218,11 @@ impl Game<'_> {
         stack: &rust_minecraft_client::items::ItemStack,
     ) {
         let amplifier = stack.data().and_then(|d| d.ominous_amplifier).unwrap_or(0);
-        let mut effect =
-            rust_minecraft_client::effects::EffectInstance::new("bad_omen", 120_000, i32::from(amplifier));
+        let mut effect = rust_minecraft_client::effects::EffectInstance::new(
+            "bad_omen",
+            120_000,
+            i32::from(amplifier),
+        );
         effect.visible = false;
         let new = self.potions.effects.get("bad_omen").is_none();
         self.potions.effects.add(effect);

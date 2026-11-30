@@ -339,7 +339,10 @@ fn the_world_goes_where_terrain_draws() {
 }
 
 fn scratch(name: &str) -> PathBuf {
-    std::env::temp_dir().join(format!("rust-minecraft-shaderpack-{name}-{}", std::process::id()))
+    std::env::temp_dir().join(format!(
+        "rust-minecraft-shaderpack-{name}-{}",
+        std::process::id()
+    ))
 }
 
 /// Every program of the packs in `RUST_MINECRAFT_TEST_SHADERPACKS` (folders or

@@ -2,8 +2,8 @@
 use super::{
     Mirror, Rotation, StructureResources,
     legacy::{
-        RUST_MINECRAFTTAL, PieceContext, Result, TemplateHandler, TemplatePiece, direction_name, offset,
-        opposite,
+        PieceContext, RUST_MINECRAFTTAL, Result, TemplateHandler, TemplatePiece, direction_name,
+        offset, opposite,
     },
     processor::ProcessorList,
     start::StartContext,

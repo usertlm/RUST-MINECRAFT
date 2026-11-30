@@ -392,7 +392,8 @@ fn check_updates(shared: Arc<Shared>) {
     let Some(install) = shared.install.clone() else {
         return;
     };
-    if std::env::var_os("RUST_MINECRAFT_NO_UPDATE_CHECK").is_some_and(|v| !v.is_empty() && v != "0") {
+    if std::env::var_os("RUST_MINECRAFT_NO_UPDATE_CHECK").is_some_and(|v| !v.is_empty() && v != "0")
+    {
         return;
     }
     let _ = thread::Builder::new()
@@ -688,8 +689,10 @@ mod tests {
     #[cfg(unix)]
     fn installed(name: &str, releases: &[(&str, i32)]) -> (Arc<Shared>, std::path::PathBuf) {
         use std::os::unix::fs::PermissionsExt;
-        let root =
-            std::env::temp_dir().join(format!("rust-minecraft-server-sw-{name}-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!(
+            "rust-minecraft-server-sw-{name}-{}",
+            std::process::id()
+        ));
         let _ = std::fs::remove_dir_all(&root);
         let root = {
             std::fs::create_dir_all(&root).unwrap();
@@ -845,7 +848,8 @@ mod tests {
 
     #[test]
     fn one_supervisor_per_folder() {
-        let dir = std::env::temp_dir().join(format!("rust-minecraft-server-lock-{}", std::process::id()));
+        let dir =
+            std::env::temp_dir().join(format!("rust-minecraft-server-lock-{}", std::process::id()));
         let first = lock(&dir).unwrap();
         assert!(lock(&dir).unwrap_err().contains("already running"));
         drop(first);

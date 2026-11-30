@@ -810,21 +810,21 @@ impl Processor {
             "rust-minecraft:pillar" => Self::Pillar(Box::new(pillars::Pillar::decode(
                 value, resources, bindings, state,
             )?)),
-            "rust-minecraft:bottom_pillar" => Self::BottomPillar(Box::new(pillars::BottomPillar::decode(
-                value, resources, bindings,
-            )?)),
+            "rust-minecraft:bottom_pillar" => Self::BottomPillar(Box::new(
+                pillars::BottomPillar::decode(value, resources, bindings)?,
+            )),
             "rust-minecraft:close_off_fluid_sources" => Self::CloseOffFluidSources(Box::new(
                 pillars::CloseOffFluidSources::decode(value, resources, bindings)?,
             )),
             "rust-minecraft:close_off_air_sources" => Self::CloseOffAirSources(Box::new(
                 pillars::CloseOffAirSources::decode(value, resources, bindings)?,
             )),
-            "rust-minecraft:yung_pillar" => Self::YungPillar(Box::new(pillars::YungPillar::decode(
-                value, bindings, state,
-            )?)),
-            "rust-minecraft:stair_pillar" => Self::StairPillar(Box::new(pillars::StairPillar::decode(
-                value, resources, bindings,
-            )?)),
+            "rust-minecraft:yung_pillar" => Self::YungPillar(Box::new(
+                pillars::YungPillar::decode(value, bindings, state)?,
+            )),
+            "rust-minecraft:stair_pillar" => Self::StairPillar(Box::new(
+                pillars::StairPillar::decode(value, resources, bindings)?,
+            )),
             "rust-minecraft:flood_air" => {
                 Self::FloodAir(Box::new(sea_level::FloodAir::decode(resources.registry)?))
             }
@@ -834,9 +834,9 @@ impl Processor {
             "rust-minecraft:keep_world_block" => {
                 Self::KeepWorldBlock(Box::new(sea_level::KeepWorldBlock::decode(value)?))
             }
-            "rust-minecraft:condition" => Self::Condition(Box::new(lithostitched::Conditional::decode(
-                value, resources, bindings,
-            )?)),
+            "rust-minecraft:condition" => Self::Condition(Box::new(
+                lithostitched::Conditional::decode(value, resources, bindings)?,
+            )),
             _ => return Err(DecodeError::Field("structure processor type")),
         })
     }

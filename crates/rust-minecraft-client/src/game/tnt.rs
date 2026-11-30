@@ -2,7 +2,9 @@
 //! power 4, `TntRenderer` swell and white flash, and `TntBlock.useItemOn`
 //! (flint and steel / fire charge).
 use super::{Game, explosion::BlockInteraction};
-use rust_minecraft_client::{Result, collisions::SceneCollisions, items::ItemStack, mesher::Vertex};
+use rust_minecraft_client::{
+    Result, collisions::SceneCollisions, items::ItemStack, mesher::Vertex,
+};
 use rust_minecraft_core::{
     geometry::{Aabb, Vec3},
     position::BlockPos,
@@ -495,9 +497,11 @@ mod tests {
         }
         let assets = rust_minecraft_client::assets::Assets::load(&root).unwrap();
         let render = assets.reload(&root).unwrap();
-        let facts = rust_minecraft_client::blocks::BlockFacts::load(&root, assets.registry).unwrap();
+        let facts =
+            rust_minecraft_client::blocks::BlockFacts::load(&root, assets.registry).unwrap();
         let collision = rust_minecraft_client::collisions::load(&root, assets.registry).unwrap();
-        let mut world = rust_minecraft_client::world::World::test_scene(&assets, &render, 3).unwrap();
+        let mut world =
+            rust_minecraft_client::world::World::test_scene(&assets, &render, 3).unwrap();
         let stone = assets.registry.default_state("minecraft:stone").unwrap();
         let water = assets.registry.default_state("minecraft:water").unwrap();
         let mut state = assets.registry.state(water).unwrap().clone();

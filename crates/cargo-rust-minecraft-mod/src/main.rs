@@ -84,7 +84,10 @@ fn new(args: &[String]) -> Result<(), String> {
     };
     let files = [
         ("Cargo.toml", include_str!("../template/Cargo.toml.in")),
-        (MANIFEST, include_str!("../template/rust-minecraft-mod.toml")),
+        (
+            MANIFEST,
+            include_str!("../template/rust-minecraft-mod.toml"),
+        ),
         ("src/lib.rs", include_str!("../template/src/lib.rs")),
         (".gitignore", include_str!("../template/gitignore")),
     ];
@@ -181,7 +184,8 @@ mod tests {
 
     #[test]
     fn the_template_is_a_valid_mod() {
-        let dir = std::env::temp_dir().join(format!("rust-minecraft-mod-new-{}", std::process::id()));
+        let dir =
+            std::env::temp_dir().join(format!("rust-minecraft-mod-new-{}", std::process::id()));
         let path = dir.join("My-Mod");
         new(&[path.display().to_string(), "--name".into(), "My Mod".into()]).unwrap();
         let manifest =

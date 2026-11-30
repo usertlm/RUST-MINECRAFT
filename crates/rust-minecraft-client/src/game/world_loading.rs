@@ -43,11 +43,12 @@ impl WorldRequest {
         rust_minecraft_client::save::migrate_legacy(&save_root)?;
         let session_lock = rust_minecraft_client::save::SessionLock::acquire(&save_root)?;
         // RandomSequences: the world's data/minecraft/random_sequences.dat.
-        let rand_sequences =
-            rust_minecraft_client::save::read_dat(&save_root.join("data/minecraft/random_sequences.dat"))
-                .and_then(|t| t.get("data").cloned())
-                .map(|d| rust_minecraft_client::random_sequences::RandomSequences::from_nbt(&d))
-                .unwrap_or_default();
+        let rand_sequences = rust_minecraft_client::save::read_dat(
+            &save_root.join("data/minecraft/random_sequences.dat"),
+        )
+        .and_then(|t| t.get("data").cloned())
+        .map(|d| rust_minecraft_client::random_sequences::RandomSequences::from_nbt(&d))
+        .unwrap_or_default();
         let existing = Level::read(&save_root);
         let created = existing.is_none();
         let level = existing.unwrap_or_else(|| Level {
@@ -72,7 +73,11 @@ impl WorldRequest {
             level.hardcore = o.hardcore;
             level.difficulty = rust_minecraft_client::title::DIFFICULTIES[o.difficulty()].into();
             level.allow_commands = Some(o.commands(creative));
-            rust_minecraft_client::save::write_world_gen_settings(&save_root, level.seed, o.world_gen())?;
+            rust_minecraft_client::save::write_world_gen_settings(
+                &save_root,
+                level.seed,
+                o.world_gen(),
+            )?;
         }
         // Worlds made without the Create New World screen (--world, the
         // control socket) take its default: commands on for Creative only.

@@ -394,7 +394,9 @@ pub fn main() -> Result<()> {
                         .id(op["name"].as_str().unwrap())
                         .ok_or("missing fixture damage source")?;
                     let kind = match op["name"].as_str().unwrap() {
-                        "minecraft:fall" => rust_minecraft_world::block_landing::LandingDamage::Fall,
+                        "minecraft:fall" => {
+                            rust_minecraft_world::block_landing::LandingDamage::Fall
+                        }
                         "minecraft:stalagmite" => {
                             rust_minecraft_world::block_landing::LandingDamage::Stalagmite
                         }

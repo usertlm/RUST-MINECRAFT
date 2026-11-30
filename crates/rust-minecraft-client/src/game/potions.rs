@@ -169,7 +169,10 @@ fn thrown_kind(stack: &ItemStack) -> &'static str {
 
 impl Game<'_> {
     /// Right-click with a potion, splash/lingering potion or glass bottle.
-    pub(super) fn use_potion_item(&mut self, stack: &ItemStack) -> rust_minecraft_client::Result<bool> {
+    pub(super) fn use_potion_item(
+        &mut self,
+        stack: &ItemStack,
+    ) -> rust_minecraft_client::Result<bool> {
         match &*stack.item {
             "minecraft:potion" | "minecraft:ominous_bottle" => {
                 if self.using.is_none() {
@@ -237,7 +240,8 @@ impl Game<'_> {
                     return Ok(false);
                 };
                 let state = self.world.block(hit.pos[0], hit.pos[1], hit.pos[2]);
-                if self.res.facts().get(state).fluid != rust_minecraft_client::blocks::Fluid::Water {
+                if self.res.facts().get(state).fluid != rust_minecraft_client::blocks::Fluid::Water
+                {
                     return Ok(false);
                 }
                 let at = [
@@ -604,7 +608,9 @@ impl Game<'_> {
                 for (id, duration, amp) in effects {
                     let instant = brewing::effect(id).is_some_and(|e| e.instant);
                     if instant {
-                        if let Some(a) = rust_minecraft_client::effects::instant(id, *amp, intensity) {
+                        if let Some(a) =
+                            rust_minecraft_client::effects::instant(id, *amp, intensity)
+                        {
                             self.apply_effect_action(a);
                         }
                     } else {

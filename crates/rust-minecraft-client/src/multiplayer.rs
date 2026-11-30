@@ -292,7 +292,10 @@ fn draw_server_icon(
     x: f32,
     y: f32,
 ) {
-    let sprite = format!("rust-minecraft/world-icon{}", slot % crate::hud::WORLD_ICON_SLOTS);
+    let sprite = format!(
+        "rust-minecraft/world-icon{}",
+        slot % crate::hud::WORLD_ICON_SLOTS
+    );
     if let Some(pixels) = pixels
         && let Some(rect) = atlas.sprites.get(&sprite)
     {
@@ -1518,7 +1521,8 @@ mod tests {
 
     #[test]
     fn icon_arrows_join_and_move_servers() {
-        let dir = std::env::temp_dir().join(format!("rust-minecraft-mp-arrows-{}", std::process::id()));
+        let dir =
+            std::env::temp_dir().join(format!("rust-minecraft-mp-arrows-{}", std::process::id()));
         let saves = dir.join("saves");
         std::fs::create_dir_all(&saves).unwrap();
         let file = servers_file(&saves);
@@ -1574,7 +1578,8 @@ mod tests {
 
     #[test]
     fn delete_asks_before_removing_the_server() {
-        let dir = std::env::temp_dir().join(format!("rust-minecraft-mp-delete-{}", std::process::id()));
+        let dir =
+            std::env::temp_dir().join(format!("rust-minecraft-mp-delete-{}", std::process::id()));
         let saves = dir.join("saves");
         std::fs::create_dir_all(&saves).unwrap();
         let file = servers_file(&saves);

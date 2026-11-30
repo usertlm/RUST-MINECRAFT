@@ -255,7 +255,12 @@ impl HudAtlas {
     /// minimap, downloaded skins, world icons and the on-screen keyboard's text.
     fn slots(images: &mut Vec<PackedImage>, trim: (u32, u32)) {
         for i in 0..MAP_SLOTS {
-            images.push((format!("rust-minecraft/map{i}"), 128, 128, vec![0; 128 * 128 * 4]));
+            images.push((
+                format!("rust-minecraft/map{i}"),
+                128,
+                128,
+                vec![0; 128 * 128 * 4],
+            ));
         }
         // The minimap extra's image (game/extras.rs).
         images.push((
@@ -266,7 +271,12 @@ impl HudAtlas {
         ));
         // Downloaded skins (game/scoreboard.rs).
         for i in 0..SKIN_SLOTS {
-            images.push((format!("rust-minecraft/skin{i}"), 64, 64, vec![0; 64 * 64 * 4]));
+            images.push((
+                format!("rust-minecraft/skin{i}"),
+                64,
+                64,
+                vec![0; 64 * 64 * 4],
+            ));
         }
         for i in 0..TRIM_SLOTS {
             images.push((
@@ -1433,7 +1443,8 @@ mod tests {
     }
     #[test]
     fn a_pack_texture_keeps_the_default_textures_gui_size() {
-        let temp = std::env::temp_dir().join(format!("rust-minecraft-gui-size-{}", std::process::id()));
+        let temp =
+            std::env::temp_dir().join(format!("rust-minecraft-gui-size-{}", std::process::id()));
         let (defaults, pack) = (temp.join("defaults"), temp.join("pack"));
         write_png(&defaults, "gui/container/inventory", 256, 256);
         write_png(&defaults, "gui/sprites/widget/button", 200, 20);
@@ -1511,8 +1522,10 @@ mod tests {
 
     /// A synthetic default font: two 8x8 glyphs, 3 and 5 pixels wide.
     fn two_glyph_font(name: &str) -> std::path::PathBuf {
-        let root =
-            std::env::temp_dir().join(format!("rust-minecraft-fonts-{name}-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!(
+            "rust-minecraft-fonts-{name}-{}",
+            std::process::id()
+        ));
         let font = root.join("assets/minecraft/font");
         let textures = root.join("assets/minecraft/textures/font");
         fs::create_dir_all(&font).unwrap();
@@ -1571,8 +1584,10 @@ mod tests {
         use crate::{effects::EffectInstance, hud_layout, hud_overlays, inventory_effects};
         // A synthetic resource tree exercises loading and painting together.
         // No Minecraft installation or GPU is needed for this regression test.
-        let root =
-            std::env::temp_dir().join(format!("rust-minecraft-effect-icons-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!(
+            "rust-minecraft-effect-icons-{}",
+            std::process::id()
+        ));
         for (name, size) in [
             ("mob_effect/levitation", 18),
             ("gui/sprites/hud/effect_background", 24),

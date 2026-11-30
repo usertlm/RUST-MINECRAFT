@@ -147,7 +147,9 @@ pub fn main() -> rust_minecraft_client::Result<()> {
                             None
                         }
                         "saddle" => {
-                            m.set_saddle(Some(rust_minecraft_client::items::ItemStack::new(&s.item, 1)));
+                            m.set_saddle(Some(rust_minecraft_client::items::ItemStack::new(
+                                &s.item, 1,
+                            )));
                             None
                         }
                         "chest" => {

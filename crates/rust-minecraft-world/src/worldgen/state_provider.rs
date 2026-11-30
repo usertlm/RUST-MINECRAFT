@@ -16,9 +16,9 @@ use super::{
 };
 use crate::block_properties::{BlockPropertiesRegistry, BlockProperty, BoundBlockProperty};
 use crate::registry::{BlockRegistry, BlockStateId, BlockStateJsonCodec};
-use rust_minecraft_core::random::{InvalidBound, RandomSource};
 use noise::NoiseProvider;
 use properties::StateProperties;
+use rust_minecraft_core::random::{InvalidBound, RandomSource};
 use serde_json::value::RawValue;
 use std::{
     collections::{BTreeMap, BTreeSet},

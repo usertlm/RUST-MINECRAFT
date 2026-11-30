@@ -92,7 +92,8 @@ fn component_value(tag: &rust_minecraft_world::nbt::Tag) -> crate::server::json:
         Tag::List(items) => Json::Array(items.iter().map(component_value).collect()),
         Tag::Compound(map) => {
             if map.len() == 1
-                && let Some(Tag::String(t)) = map.get(&rust_minecraft_world::nbt::JavaString::from("text"))
+                && let Some(Tag::String(t)) =
+                    map.get(&rust_minecraft_world::nbt::JavaString::from("text"))
             {
                 return Json::String(t.to_string_lossy());
             }
@@ -876,7 +877,11 @@ impl SharedFrames {
     }
     /// `frame::contents(body, Some(threshold))`, compressed only when no
     /// connection has sent the same body lately.
-    fn contents(&self, body: &[u8], threshold: usize) -> rust_minecraft_protocol::Result<Arc<[u8]>> {
+    fn contents(
+        &self,
+        body: &[u8],
+        threshold: usize,
+    ) -> rust_minecraft_protocol::Result<Arc<[u8]>> {
         use std::hash::BuildHasher;
         let key = (
             body.len(),
@@ -888,7 +893,8 @@ impl SharedFrames {
         if let Some(contents) = cache().frames.get(&key) {
             return Ok(contents.clone());
         }
-        let contents: Arc<[u8]> = rust_minecraft_protocol::frame::contents(body, Some(threshold))?.into();
+        let contents: Arc<[u8]> =
+            rust_minecraft_protocol::frame::contents(body, Some(threshold))?.into();
         let mut cache = cache();
         if cache.frames.insert(key, contents.clone()).is_none() {
             cache.order.push_back(key);

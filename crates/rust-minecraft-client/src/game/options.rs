@@ -61,7 +61,10 @@ impl Game<'_> {
                 file.set_text(key, value)?;
                 let mut settings = rust_minecraft_client::settings::Settings::from_file(file);
                 // RustMinecraft's own files are not in options.txt.
-                std::mem::swap(&mut settings.rust_minecraft, &mut self.settings.rust_minecraft);
+                std::mem::swap(
+                    &mut settings.rust_minecraft,
+                    &mut self.settings.rust_minecraft,
+                );
                 std::mem::swap(&mut settings.controller, &mut self.settings.controller);
                 std::mem::swap(&mut settings.extras, &mut self.settings.extras);
                 self.settings = settings;
@@ -233,7 +236,8 @@ impl Game<'_> {
                     super::packs::open_folder(&dir);
                 }
                 Event::OpenModFolder => {
-                    let dir = Self::options_path().with_file_name(rust_minecraft_client::mod_list::DIR);
+                    let dir =
+                        Self::options_path().with_file_name(rust_minecraft_client::mod_list::DIR);
                     let _ = std::fs::create_dir_all(&dir);
                     super::packs::open_folder(&dir);
                 }
@@ -265,7 +269,10 @@ impl Game<'_> {
             r.set_present_mode(s.vsync, s.rust_minecraft.present_mode);
             r.animated_textures = s.rust_minecraft.animated_textures;
             r.set_mipmap_levels(s.mipmap_levels.max(0) as u32);
-            r.set_world_post(s.rust_minecraft.resolution_scale as f32 / 100.0, s.rust_minecraft.fxaa);
+            r.set_world_post(
+                s.rust_minecraft.resolution_scale as f32 / 100.0,
+                s.rust_minecraft.fxaa,
+            );
         }
         // Window.updateFullscreenIfChanged: only a changed option asks the
         // window to change, so applying settings never undoes a fullscreen
@@ -356,7 +363,11 @@ impl Game<'_> {
         let limit = self.framerate_limit();
         match self.settings.rust_minecraft.pacing {
             rust_minecraft_client::graphics::Pacing::Precise => {
-                rust_minecraft_client::window::end_frame(&mut self.limiter, limit, &mut self.frame_clock)
+                rust_minecraft_client::window::end_frame(
+                    &mut self.limiter,
+                    limit,
+                    &mut self.frame_clock,
+                )
             }
             rust_minecraft_client::graphics::Pacing::Efficient => {
                 let mut clock = rust_minecraft_client::window::SleepingClock(self.frame_clock);

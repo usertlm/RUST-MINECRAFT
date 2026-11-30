@@ -489,7 +489,8 @@ impl Game<'_> {
             r.clear_sections();
         }
         let saves = std::env::current_dir()?.join("saves");
-        let mut title = rust_minecraft_client::title::Title::new(saves.clone(), &self.options.resources);
+        let mut title =
+            rust_minecraft_client::title::Title::new(saves.clone(), &self.options.resources);
         title.last_server = self.settings.file.string("lastServer");
         if single_player && reason.is_none() {
             self.title = Some(title);
@@ -550,7 +551,8 @@ impl Game<'_> {
         let Some(id) = self.remote_effect_id(p.effect) else {
             return;
         };
-        let mut e = rust_minecraft_client::effects::EffectInstance::new(id, p.duration, p.amplifier);
+        let mut e =
+            rust_minecraft_client::effects::EffectInstance::new(id, p.duration, p.amplifier);
         e.ambient = p.flags & 1 != 0;
         e.visible = p.flags & 2 != 0;
         let list = &mut self.potions.effects.list;
@@ -577,7 +579,8 @@ impl Game<'_> {
         // A vanilla `components` compound, then the same decoder the saved
         // and command item NBT use, so tooltips and models see every field.
         let components = self.protocol_components(s);
-        let (damage, data) = rust_minecraft_client::item_data::decode_components(components.as_ref());
+        let (damage, data) =
+            rust_minecraft_client::item_data::decode_components(components.as_ref());
         out.damage = damage;
         if let Some(data) = data {
             *out.data_mut() = *data;
@@ -1185,7 +1188,9 @@ impl Game<'_> {
         for (k, v) in ["x", "y", "z"].into_iter().zip(pos) {
             full.insert(k.into(), Tag::Int(v));
         }
-        if let Some((_, loaded)) = rust_minecraft_client::save::decode_block_entity(&Tag::Compound(full)) {
+        if let Some((_, loaded)) =
+            rust_minecraft_client::save::decode_block_entity(&Tag::Compound(full))
+        {
             self.world.block_entities.insert(key, loaded);
             // The section is drawn again with what the block entity shows.
             let state = self.world.block(pos[0], pos[1], pos[2]);
@@ -1910,7 +1915,9 @@ impl Game<'_> {
                         match (index, value) {
                             (0, Value::Byte(flags)) => m.invisible = flags & 0x20 != 0,
                             (2, Value::OptText(name)) => {
-                                let text = name.as_ref().map(rust_minecraft_client::entity_nbt::name_text);
+                                let text = name
+                                    .as_ref()
+                                    .map(rust_minecraft_client::entity_nbt::name_text);
                                 m.custom_name =
                                     text.as_ref().map(rust_minecraft_client::text::Text::plain);
                                 m.custom_name_text = text;
@@ -2440,7 +2447,10 @@ impl Game<'_> {
                         for e in &p.entries {
                             if let Some(name) = &e.name {
                                 r.tab_players.entry(e.uuid).or_insert_with(|| {
-                                    rust_minecraft_client::tab_list::TabPlayer::new(e.uuid, name.clone())
+                                    rust_minecraft_client::tab_list::TabPlayer::new(
+                                        e.uuid,
+                                        name.clone(),
+                                    )
                                 });
                                 if let Some(t) = e.properties.iter().find(|p| p.name == "textures")
                                 {
@@ -2469,8 +2479,9 @@ impl Game<'_> {
                                 t.latency = latency;
                             }
                             if let Some(name) = &e.display_name {
-                                t.display_name =
-                                    name.as_ref().map(rust_minecraft_client::scoreboard::tag_to_json);
+                                t.display_name = name
+                                    .as_ref()
+                                    .map(rust_minecraft_client::scoreboard::tag_to_json);
                             }
                             if let Some(order) = e.list_order {
                                 t.list_order = order;
@@ -2736,7 +2747,11 @@ impl Game<'_> {
     /// are in the level with an upside-down name.
     pub(super) fn remote_tab_players(
         &mut self,
-    ) -> Option<(Vec<rust_minecraft_client::tab_list::TabPlayer>, bool, Vec<u128>)> {
+    ) -> Option<(
+        Vec<rust_minecraft_client::tab_list::TabPlayer>,
+        bool,
+        Vec<u128>,
+    )> {
         self.update_remote_skins();
         let mut players: Vec<_> = {
             let r = self.remote.as_ref()?;
@@ -2750,7 +2765,9 @@ impl Game<'_> {
                 .remote
                 .as_ref()
                 .and_then(|r| r.skins.get(&p.uuid).cloned())
-                .unwrap_or_else(|| rust_minecraft_client::tab_list::default_skin(p.uuid).to_owned());
+                .unwrap_or_else(|| {
+                    rust_minecraft_client::tab_list::default_skin(p.uuid).to_owned()
+                });
         }
         let r = self.remote.as_ref()?;
         let upside_down = players
@@ -3986,9 +4003,15 @@ impl Game<'_> {
                 .use_item_on(
                     &mut level,
                     &mut rust_minecraft_world::level::Ticks::default(),
-                    rust_minecraft_core::position::BlockPos::new(hit.pos[0], hit.pos[1], hit.pos[2]),
+                    rust_minecraft_core::position::BlockPos::new(
+                        hit.pos[0], hit.pos[1], hit.pos[2],
+                    ),
                     face,
-                    rust_minecraft_core::geometry::Vec3::new(hit.point[0], hit.point[1], hit.point[2]),
+                    rust_minecraft_core::geometry::Vec3::new(
+                        hit.point[0],
+                        hit.point[1],
+                        hit.point[2],
+                    ),
                     player,
                     held.map(|s| &*s.item),
                 )
@@ -4005,7 +4028,9 @@ impl Game<'_> {
             return false;
         }
         let ctx = rust_minecraft_world::level::PlaceContext {
-            clicked_pos: rust_minecraft_core::position::BlockPos::new(hit.pos[0], hit.pos[1], hit.pos[2]),
+            clicked_pos: rust_minecraft_core::position::BlockPos::new(
+                hit.pos[0], hit.pos[1], hit.pos[2],
+            ),
             face: rust_minecraft_core::geometry::Direction::ALL[face_direction(hit.face) as usize],
             hit: Vec3::new(hit.point[0], hit.point[1], hit.point[2]),
             inside: hit.face == [0; 3],
@@ -5146,7 +5171,11 @@ impl rust_minecraft_world::level::LevelAccess for DryLevel<'_> {
     fn sky_darken(&self) -> i32 {
         self.base.sky_darken()
     }
-    fn is_unobstructed(&self, pos: rust_minecraft_core::position::BlockPos, state: BlockStateId) -> bool {
+    fn is_unobstructed(
+        &self,
+        pos: rust_minecraft_core::position::BlockPos,
+        state: BlockStateId,
+    ) -> bool {
         self.base.is_unobstructed(pos, state)
     }
     fn random(&mut self) -> &mut rust_minecraft_core::random::LegacyRandom {

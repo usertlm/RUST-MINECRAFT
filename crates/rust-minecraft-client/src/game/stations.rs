@@ -980,7 +980,10 @@ impl Game<'_> {
     }
     /// Ctrl+A/C/V/X in the anvil's rename box (an `EditBox` of 50) or the
     /// recipe book's search box.
-    pub(super) fn station_shortcut(&mut self, shortcut: rust_minecraft_client::clipboard::EditShortcut) {
+    pub(super) fn station_shortcut(
+        &mut self,
+        shortcut: rust_minecraft_client::clipboard::EditShortcut,
+    ) {
         if self.recipe_search_focused() {
             self.recipe_shortcut(shortcut);
             return;
@@ -1746,7 +1749,10 @@ impl Game<'_> {
         }
         // BannerPatternLayers.addToTooltip: up to six layer names.
         if display.shows("minecraft:banner_patterns") {
-            for layer in rust_minecraft_client::banner::tooltip_layers(stack).iter().take(6) {
+            for layer in rust_minecraft_client::banner::tooltip_layers(stack)
+                .iter()
+                .take(6)
+            {
                 let key = self.res.stations().banners.layer_key(layer);
                 lines.push((self.translate(&key, &key), rgba(170, 170, 170, 255)));
             }

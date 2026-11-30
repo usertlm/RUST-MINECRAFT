@@ -17,7 +17,11 @@ const MIN_SECONDS: f32 = 60.0;
 
 /// The details of a crash report that say what the game was doing, and only those: not the
 /// world, the server or the resource packs.
-const CRASH_DETAILS: [&str; 3] = ["RustMinecraft Version", "Graphics Adapter", "Render Settings"];
+const CRASH_DETAILS: [&str; 3] = [
+    "RustMinecraft Version",
+    "Graphics Adapter",
+    "Render Settings",
+];
 
 static STARTED: OnceLock<Instant> = OnceLock::new();
 /// When the menu bundle became ready, so the time to the title screen measures
@@ -296,7 +300,8 @@ impl Session {
     /// Keeps the session's summary for the launcher to send, if the player allows performance
     /// statistics, and starts the next session (the time to the title goes with the first).
     pub fn finish(&mut self, home: &Path, settings: Settings) {
-        if rust_minecraft_telemetry::Consent::load(home).allows(rust_minecraft_telemetry::Kind::Perf)
+        if rust_minecraft_telemetry::Consent::load(home)
+            .allows(rust_minecraft_telemetry::Kind::Perf)
             && let Some(perf) = self.summary(settings)
         {
             let item = Item::new(Source::Game, version(), Payload::Perf(perf));
@@ -423,7 +428,8 @@ mod tests {
     fn a_huge_stack_is_cut_to_fit() {
         let mut report = report();
         report.stack =
-            "rust_minecraft_client::game::deep (crates/rust-minecraft-client/src/game.rs:1:1)\n".repeat(2000);
+            "rust_minecraft_client::game::deep (crates/rust-minecraft-client/src/game.rs:1:1)\n"
+                .repeat(2000);
         let item = crash_item(&report);
         assert!(item.validate().is_ok());
         let Payload::Crash(crash) = item.payload else {
@@ -435,7 +441,8 @@ mod tests {
     #[test]
     fn benchmark_reports_need_their_own_consent_and_go_dated_to_the_day() {
         let home = home("benchmark");
-        let mut report = rust_minecraft_bench::Report::new(rust_minecraft_bench::Kind::Game, Default::default());
+        let mut report =
+            rust_minecraft_bench::Report::new(rust_minecraft_bench::Kind::Game, Default::default());
         report.created = "2026-10-15T14:03:27Z".into();
         report.label = Some("my machine".into());
         keep_benchmark(&home, &report);

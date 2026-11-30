@@ -3,7 +3,9 @@
 //! `ambient_fixture ROOT INPUT OUTPUT`.
 use crate::audio_common as common;
 use common::{Fake, d, f, flush};
-use rust_minecraft_client::ambience::{Ambience, AmbientContext, AmbientSounds, Mood, bubble_column_in};
+use rust_minecraft_client::ambience::{
+    Ambience, AmbientContext, AmbientSounds, Mood, bubble_column_in,
+};
 use rust_minecraft_client::sound_engine::{Bound, SoundEngine, TickContext, Ticking};
 use rust_minecraft_client::sound_events::{SoundRegistry, normalize};
 use rust_minecraft_core::random::RandomSource;

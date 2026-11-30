@@ -39,7 +39,12 @@ fn program() -> Result<PathBuf, String> {
         .map(|p| std::env::split_paths(&p).collect::<Vec<_>>())
         .unwrap_or_default()
         .into_iter()
-        .map(|d| d.join(format!("rust-minecraft-server{}", std::env::consts::EXE_SUFFIX)))
+        .map(|d| {
+            d.join(format!(
+                "rust-minecraft-server{}",
+                std::env::consts::EXE_SUFFIX
+            ))
+        })
         .find(|p| p.is_file());
     match on_path {
         Some(path) => Ok(path),
@@ -382,9 +387,9 @@ mod tests {
             Path::new("/srv/mc"),
             Some("mc"),
         );
-        assert!(
-            unit.contains("ExecStart=\"/home/a/.local/bin/rust-minecraft-server\" --dir \"/srv/mc\" run")
-        );
+        assert!(unit.contains(
+            "ExecStart=\"/home/a/.local/bin/rust-minecraft-server\" --dir \"/srv/mc\" run"
+        ));
         assert!(unit.contains("User=mc\n"));
         assert!(unit.contains("WantedBy=multi-user.target"));
         let plist = launchd_plist(
@@ -399,8 +404,10 @@ mod tests {
     #[cfg(unix)]
     #[test]
     fn an_installed_release_runs_through_current() {
-        let root =
-            std::env::temp_dir().join(format!("rust-minecraft-service-current-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!(
+            "rust-minecraft-service-current-{}",
+            std::process::id()
+        ));
         let release = root.join("releases/v1");
         std::fs::create_dir_all(&release).unwrap();
         let exe = release.join("rust-minecraft-server");
@@ -408,7 +415,10 @@ mod tests {
         // Not the release in use (or no installer layout): this program as it is.
         assert_eq!(through_current(&exe), exe);
         std::os::unix::fs::symlink(&release, root.join("current")).unwrap();
-        assert_eq!(through_current(&exe), root.join("current/rust-minecraft-server"));
+        assert_eq!(
+            through_current(&exe),
+            root.join("current/rust-minecraft-server")
+        );
         let other = root.join("bin/rust-minecraft-server");
         assert_eq!(through_current(&other), other);
         std::fs::remove_dir_all(&root).unwrap();

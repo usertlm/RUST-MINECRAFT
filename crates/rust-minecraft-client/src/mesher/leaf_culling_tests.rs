@@ -3,8 +3,8 @@ use rust_minecraft_assets::model::Direction as ModelDirection;
 
 #[test]
 fn leaf_culling_removes_only_internal_leaf_and_root_faces() {
-    let root =
-        std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../.local/rust-minecraft-client/26.3");
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../.local/rust-minecraft-client/26.3");
     if !root.join("rust-minecraft-resources.json").exists() {
         return;
     }

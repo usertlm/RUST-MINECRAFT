@@ -515,7 +515,14 @@ fn place(name: &str, owned: &[&str]) -> Option<bool> {
 
 /// Namespaces no carried mod claims: vanilla's, the convention tags', the
 /// game's own and the loaders'.
-const NOT_CLAIMED: [&str; 6] = ["minecraft", "c", "rust-minecraft", "forge", "neoforge", "fabric"];
+const NOT_CLAIMED: [&str; 6] = [
+    "minecraft",
+    "c",
+    "rust-minecraft",
+    "forge",
+    "neoforge",
+    "fabric",
+];
 
 /// The namespaces besides `id` a mod's content owns. Some mods ship their
 /// files under other names than their id (Towns and Towers, `t_and_t`,
@@ -1476,7 +1483,8 @@ mod tests {
     /// A small NeoForge jar carried over is a content mod RustMinecraft loads.
     #[test]
     fn carried_jar_is_a_content_mod() {
-        let dir = std::env::temp_dir().join(format!("rust-minecraft-port-pack-{}", std::process::id()));
+        let dir =
+            std::env::temp_dir().join(format!("rust-minecraft-port-pack-{}", std::process::id()));
         let _ = fs::remove_dir_all(&dir);
         fs::create_dir_all(&dir).unwrap();
         let jar = dir.join("gem-1.0.jar");
@@ -1618,8 +1626,10 @@ mod tests {
         // A lithostitched pool addition, as a file the game merges, upgraded
         // as the mod's own pools are.
         let added: Value = serde_json::from_slice(
-            &fs::read(carried.join("data/gem/worldgen/template_pool/rust_minecraft_added/houses.json"))
-                .unwrap(),
+            &fs::read(
+                carried.join("data/gem/worldgen/template_pool/rust_minecraft_added/houses.json"),
+            )
+            .unwrap(),
         )
         .unwrap();
         assert_eq!(
@@ -1650,7 +1660,10 @@ mod tests {
     /// and a pack mod's namespace stay outside.
     #[test]
     fn claims_the_namespaces_its_files_name() {
-        let dir = std::env::temp_dir().join(format!("rust-minecraft-port-pack-ns-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!(
+            "rust-minecraft-port-pack-ns-{}",
+            std::process::id()
+        ));
         let _ = fs::remove_dir_all(&dir);
         fs::create_dir_all(&dir).unwrap();
         let jar = dir.join("towers-1.0.jar");

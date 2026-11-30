@@ -430,8 +430,10 @@ mod tests {
 
     #[test]
     fn only_replaces_its_own_world() {
-        let dir =
-            std::env::temp_dir().join(format!("rust-minecraft-benchmark-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!(
+            "rust-minecraft-benchmark-test-{}",
+            std::process::id()
+        ));
         let world = dir.join("saves").join(WORLD);
         std::fs::create_dir_all(&world).unwrap();
         assert!(

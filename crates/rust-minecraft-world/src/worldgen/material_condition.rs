@@ -15,15 +15,15 @@ use super::{
 use crate::registry::BlockStateId;
 pub use codec::{MaterialBiomeTag, MaterialConditionReference, MaterialConditionRegistry};
 pub use density::MaterialDensitySources;
+pub use library::MaterialRuleLibrary;
+pub use noise::MaterialNoiseSources;
+use rule::CompiledRule;
+pub use rule::{MaterialRule, MaterialRuleError};
 use rust_minecraft_core::noise::Noise;
 use rust_minecraft_core::{
     position::BlockPos,
     random::{PositionalRandom, RandomSource},
 };
-pub use library::MaterialRuleLibrary;
-pub use noise::MaterialNoiseSources;
-use rule::CompiledRule;
-pub use rule::{MaterialRule, MaterialRuleError};
 use std::{
     collections::{BTreeMap, BTreeSet},
     sync::Arc,

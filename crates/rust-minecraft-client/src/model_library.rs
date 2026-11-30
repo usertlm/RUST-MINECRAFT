@@ -143,13 +143,17 @@ mod tests {
 
     #[test]
     fn shared_views_preserve_resolution_errors_builtins_and_reload() -> Result<()> {
-        let fixture = Fixture(
-            std::env::temp_dir().join(format!("rust-minecraft-shared-models-{}", std::process::id())),
-        );
+        let fixture = Fixture(std::env::temp_dir().join(format!(
+            "rust-minecraft-shared-models-{}",
+            std::process::id()
+        )));
         fixture.write("rust-minecraft:parent", r##"{"textures":{"side":"#all","all":"block/stone"},"elements":[{"from":[0,0,0],"to":[16,8,16],"faces":{"up":{"texture":"#side"}}}]}"##);
         fixture.write("rust-minecraft:nested/child", r#"{"parent":"rust_minecraft:parent","textures":{"all":"block/glass"},"display":{"gui":{"rotation":[30,45,0]}}}"#);
         fixture.write("rust-minecraft:broken", "{");
-        fixture.write("rust-minecraft:dangling", r#"{"parent":"rust_minecraft:absent"}"#);
+        fixture.write(
+            "rust-minecraft:dangling",
+            r#"{"parent":"rust_minecraft:absent"}"#,
+        );
         fixture.write("rust-minecraft:a", r#"{"parent":"rust_minecraft:b"}"#);
         fixture.write("rust-minecraft:b", r#"{"parent":"rust_minecraft:a"}"#);
         fixture.write(
@@ -167,14 +171,22 @@ mod tests {
         ];
         let old = direct.block_library(&fixture.0, names.clone())?;
         let shared = parsed.block_library(&fixture.0, names)?;
-        for name in ["rust-minecraft:nested/child", GENERATED_MODEL, MISSING_MODEL] {
+        for name in [
+            "rust-minecraft:nested/child",
+            GENERATED_MODEL,
+            MISSING_MODEL,
+        ] {
             assert_eq!(
                 format!("{:?}", old.resolve(name)?),
                 format!("{:?}", shared.resolve(name)?)
             );
         }
         assert!(shared.resolve("rust-minecraft:a").is_err());
-        for name in ["rust-minecraft:broken", "rust-minecraft:absent", "rust-minecraft:dangling"] {
+        for name in [
+            "rust-minecraft:broken",
+            "rust-minecraft:absent",
+            "rust-minecraft:dangling",
+        ] {
             let load = |models: &ParsedModels| {
                 models
                     .block_library(&fixture.0, vec![name.into()])
@@ -222,7 +234,13 @@ mod tests {
                 .elements()
                 .is_empty()
         );
-        assert_eq!(items.resolve("rust-minecraft:nested/child")?.elements().len(), 1);
+        assert_eq!(
+            items
+                .resolve("rust-minecraft:nested/child")?
+                .elements()
+                .len(),
+            1
+        );
         // An unrelated bad item identifier must not make block preparation fail
         // (which would trigger resource-pack rollback at a different stage).
         fixture.write("rust-minecraft:INVALID", "{}");

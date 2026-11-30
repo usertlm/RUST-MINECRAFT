@@ -555,7 +555,10 @@ impl Game<'_> {
         static MODEL: std::sync::OnceLock<Option<rust_minecraft_client::mobs::Part>> =
             std::sync::OnceLock::new();
         let model = MODEL.get_or_init(|| {
-            rust_minecraft_client::mobs::load_model(&self.options.resources, "minecraft:wind_charge#main")
+            rust_minecraft_client::mobs::load_model(
+                &self.options.resources,
+                "minecraft:wind_charge#main",
+            )
         });
         let Some(model) = model else { return };
         let Some(r) = self

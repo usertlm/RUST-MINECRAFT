@@ -47,7 +47,8 @@ impl Game<'_> {
     /// `getLastHurtByMob`: the last mob to hurt the player, for 100 ticks.
     pub(super) fn player_hurt_by(&self) -> Option<(rust_minecraft_client::mobs::Who, i64)> {
         let ((id, _), at) = self.combat.last_hurt_by.as_ref()?;
-        (self.world.game_time - at <= 100).then_some((rust_minecraft_client::mobs::Who::Mob(*id), *at))
+        (self.world.game_time - at <= 100)
+            .then_some((rust_minecraft_client::mobs::Who::Mob(*id), *at))
     }
     /// Remember who deals the next `damage_type` damage to the player.
     pub(super) fn note_attacker(&mut self, damage_type: &str, mob: u32) {
@@ -135,7 +136,8 @@ impl Game<'_> {
                 (p.position.y + 0.1).floor() as i32,
                 p.position.z.floor() as i32,
             ));
-            (f.fluid == rust_minecraft_client::blocks::Fluid::Water || f.waterlogged).then_some("water")
+            (f.fluid == rust_minecraft_client::blocks::Fluid::Water || f.waterlogged)
+                .then_some("water")
         };
         (location, distance)
     }

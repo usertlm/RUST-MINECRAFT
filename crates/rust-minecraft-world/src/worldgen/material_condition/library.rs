@@ -350,7 +350,9 @@ mod tests {
             random.fork_positional(),
             Surface,
         );
-        let index = worker.add_rule(valid.rule("rust-minecraft:a").unwrap()).unwrap();
+        let index = worker
+            .add_rule(valid.rule("rust-minecraft:a").unwrap())
+            .unwrap();
         assert_eq!(
             worker.try_apply(index, BlockPos::new(0, 64, 0)).unwrap(),
             Some(BlockStateId(0))

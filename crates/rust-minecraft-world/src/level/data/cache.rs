@@ -755,7 +755,8 @@ mod tests {
         let source = std::env::var_os("RUST_MINECRAFT_RESOURCES")
             .map(PathBuf::from)
             .unwrap_or_else(|| {
-                Path::new(env!("CARGO_MANIFEST_DIR")).join("../../.local/rust-minecraft-client/26.3")
+                Path::new(env!("CARGO_MANIFEST_DIR"))
+                    .join("../../.local/rust-minecraft-client/26.3")
             });
         if !source.join("block-behaviours.json").exists() {
             eprintln!("skipping behaviour cache tests: no client resources");

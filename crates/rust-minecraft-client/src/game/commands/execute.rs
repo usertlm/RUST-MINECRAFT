@@ -674,7 +674,8 @@ impl Game<'_> {
                 continue;
             }
             let facts = self.res.facts().get(state);
-            let blocks = facts.legacy_solid || facts.fluid != rust_minecraft_client::blocks::Fluid::None;
+            let blocks =
+                facts.legacy_solid || facts.fluid != rust_minecraft_client::blocks::Fluid::None;
             let leaves = self
                 .pack
                 .assets
@@ -950,8 +951,10 @@ impl Game<'_> {
                         let Some(de) = de else {
                             return Ok((false, 0));
                         };
-                        let st = rust_minecraft_client::save::encode_block_entity((0, 0, 0), se, &name);
-                        let dt = rust_minecraft_client::save::encode_block_entity((0, 0, 0), de, &name);
+                        let st =
+                            rust_minecraft_client::save::encode_block_entity((0, 0, 0), se, &name);
+                        let dt =
+                            rust_minecraft_client::save::encode_block_entity((0, 0, 0), de, &name);
                         if st != dt {
                             return Ok((false, 0));
                         }

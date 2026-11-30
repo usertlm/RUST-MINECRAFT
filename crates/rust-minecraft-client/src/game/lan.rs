@@ -198,10 +198,12 @@ fn mob_meta(
                 meta.push((18, serializer::BYTE, Value::Byte(flags)));
             }
             let (index, registry, name) = if kind == "minecraft:cat" {
-                let v = rust_minecraft_client::mobs::tame::CAT_VARIANTS[(e.variant as usize).min(10)];
+                let v =
+                    rust_minecraft_client::mobs::tame::CAT_VARIANTS[(e.variant as usize).min(10)];
                 (20, "minecraft:cat_variant", v)
             } else {
-                let v = rust_minecraft_client::mobs::tame::WOLF_VARIANTS[(e.variant as usize).min(8)].0;
+                let v =
+                    rust_minecraft_client::mobs::tame::WOLF_VARIANTS[(e.variant as usize).min(8)].0;
                 (23, "minecraft:wolf_variant", v)
             };
             let serializer = if index == 20 {
@@ -537,7 +539,11 @@ impl Game<'_> {
         encoder.tables = Some(
             self.save
                 .tables
-                .get_or_init(|| Arc::new(rust_minecraft_client::save::SaveTables::new(&self.pack.assets)))
+                .get_or_init(|| {
+                    Arc::new(rust_minecraft_client::save::SaveTables::new(
+                        &self.pack.assets,
+                    ))
+                })
                 .clone(),
         );
         let lan = Lan::start_with(sync.clone(), net)?;
@@ -619,7 +625,11 @@ impl Game<'_> {
 
     /// Save a guest when they leave or the world closes: an integrated
     /// server's owner with the world (`save_game`), anyone else in their file.
-    pub(super) fn save_guest(&mut self, host: &LanHost, guest: &rust_minecraft_client::lan::guest::Guest) {
+    pub(super) fn save_guest(
+        &mut self,
+        host: &LanHost,
+        guest: &rust_minecraft_client::lan::guest::Guest,
+    ) {
         if host.owner.as_ref().is_some_and(|o| o.uuid == guest.uuid) {
             if guest.placed {
                 playerdata::store(guest, &mut self.level);

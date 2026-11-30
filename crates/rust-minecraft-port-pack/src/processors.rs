@@ -235,8 +235,12 @@ fn pillar_type(kind: &str) -> Option<&'static str> {
         }
         "repurposed_structures:bottom_pillar_processor" => "rust-minecraft:bottom_pillar",
         "repurposed_structures:close_off_fluid_sources_processor"
-        | "moogs_structures:close_off_fluid_sources_processor" => "rust-minecraft:close_off_fluid_sources",
-        "repurposed_structures:close_off_air_sources_processor" => "rust-minecraft:close_off_air_sources",
+        | "moogs_structures:close_off_fluid_sources_processor" => {
+            "rust-minecraft:close_off_fluid_sources"
+        }
+        "repurposed_structures:close_off_air_sources_processor" => {
+            "rust-minecraft:close_off_air_sources"
+        }
         "betterfortresses:pillar_processor" | "betterjungletemples:pillar_processor" => {
             "rust-minecraft:yung_pillar"
         }
@@ -332,7 +336,8 @@ fn apply_random(
         .into_iter()
         .map(|(weight, list)| json!({"weight": weight, "data": nested(&list, data, carried)}))
         .collect();
-    let mut out = json!({"processor_type": "rust-minecraft:apply_random", "processor_lists": lists});
+    let mut out =
+        json!({"processor_type": "rust-minecraft:apply_random", "processor_lists": lists});
     if let Some(mode) = p.get("mode") {
         out["mode"] = mode.clone();
     }
@@ -732,8 +737,10 @@ fn ocean_monument(kind: &str) -> Option<Vec<Value>> {
         .into_iter()
         .map(copper)
         .collect(),
-        "structure_void_processor" => vec![json!({"processor_type": "rust-minecraft:keep_world_block",
-            "blocks": ["minecraft:purpur_slab", "minecraft:brown_wool"]})],
+        "structure_void_processor" => {
+            vec![json!({"processor_type": "rust-minecraft:keep_world_block",
+            "blocks": ["minecraft:purpur_slab", "minecraft:brown_wool"]})]
+        }
         "air_processor" => vec![json!({"processor_type": "rust-minecraft:flood_air"})],
         "waterlog_processor" => vec![json!({"processor_type": "rust-minecraft:waterlog"})],
         "seagrass_processor" => vec![rule(&[
@@ -1632,7 +1639,11 @@ mod tests {
             .iter()
             .map(|p| p["processor_type"].as_str().unwrap())
             .collect();
-        let mut want = vec!["rust-minecraft:pick", "rust-minecraft:pick", "minecraft:rule"];
+        let mut want = vec![
+            "rust-minecraft:pick",
+            "rust-minecraft:pick",
+            "minecraft:rule",
+        ];
         want.extend(["rust-minecraft:pick"; 4]);
         want.extend([
             "rust-minecraft:keep_world_block",

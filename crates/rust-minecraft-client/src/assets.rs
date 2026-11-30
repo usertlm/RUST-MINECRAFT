@@ -88,7 +88,8 @@ pub struct RenderAssets {
     pub texture_layers: u32,
     pub model_catalog: crate::models::StateModels,
     /// Shared parsed resources; item-only validation errors surface at item preparation.
-    pub model_library: std::result::Result<Arc<rust_minecraft_assets::resolve::ModelLibrary>, String>,
+    pub model_library:
+        std::result::Result<Arc<rust_minecraft_assets::resolve::ModelLibrary>, String>,
     pub model_placements: Vec<(rust_minecraft_core::position::BlockPos, BlockStateId)>,
     pub model_gallery: Vec<Value>,
     pub animations: Vec<crate::sprites::SpriteAnimation>,
@@ -106,7 +107,9 @@ impl Assets {
             root.join("rust-minecraft-resources.json"),
         )?))?;
         if manifest["data_version"].as_i64() != Some(i64::from(DATA_VERSION)) {
-            return Err(invalid("resources do not match RustMinecraft's pinned data version").into());
+            return Err(
+                invalid("resources do not match RustMinecraft's pinned data version").into(),
+            );
         }
         let (registry, flags) =
             BlockRegistry::from_facts_json_with_flags(File::open(root.join("facts.json"))?)?;

@@ -808,7 +808,8 @@ mod tests {
         let vanilla = PathBuf::from(std::env::var("RUST_MINECRAFT_OVERLAY_BENCH_VANILLA").unwrap());
         assert!(vanilla.join("rust-minecraft-resources.json").is_file());
         let paths: Vec<PathBuf> =
-            serde_json::from_str(&std::env::var("RUST_MINECRAFT_OVERLAY_BENCH_PACKS").unwrap()).unwrap();
+            serde_json::from_str(&std::env::var("RUST_MINECRAFT_OVERLAY_BENCH_PACKS").unwrap())
+                .unwrap();
         // The original resource_root selection/cache-key path, with its original builder.
         fn original(vanilla: &Path, packs: &[Pack], cache: &Path) -> PathBuf {
             let key = packs

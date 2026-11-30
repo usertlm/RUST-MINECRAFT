@@ -78,7 +78,9 @@ impl Game<'_> {
         match owner {
             Owner::Block(p) => {
                 let size = match self.world.block_entities.get(&(p[0], p[1], p[2])) {
-                    Some(rust_minecraft_client::containers::BlockEntity::Chest(items)) => items.len(),
+                    Some(rust_minecraft_client::containers::BlockEntity::Chest(items)) => {
+                        items.len()
+                    }
                     _ => 0,
                 };
                 for i in 0..size {
@@ -917,7 +919,10 @@ impl Game<'_> {
 }
 
 /// Edit a stack's components as their saved compound.
-fn edit_components(stack: &mut ItemStack, f: impl FnOnce(&mut rust_minecraft_world::nbt::Compound)) {
+fn edit_components(
+    stack: &mut ItemStack,
+    f: impl FnOnce(&mut rust_minecraft_world::nbt::Compound),
+) {
     let mut c = match rust_minecraft_client::item_data::encode_components(stack) {
         Some(Tag::Compound(c)) => c,
         _ => rust_minecraft_world::nbt::Compound::new(),

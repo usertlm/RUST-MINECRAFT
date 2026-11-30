@@ -117,8 +117,11 @@ pub fn main() -> Result<(), Error> {
             .split(',')
             .map(str::parse)
             .collect::<Result<_, _>>()?;
-        let [x, z, view]: [i32; 3] = v.try_into().map_err(|_| "RUST_MINECRAFT_LIST_ORDER=x,z,view")?;
-        for (x, z) in rust_minecraft_world::worldgen::decoration_order::vanilla_order((x, z), view) {
+        let [x, z, view]: [i32; 3] = v
+            .try_into()
+            .map_err(|_| "RUST_MINECRAFT_LIST_ORDER=x,z,view")?;
+        for (x, z) in rust_minecraft_world::worldgen::decoration_order::vanilla_order((x, z), view)
+        {
             println!("{x} {z}");
         }
         return Ok(());

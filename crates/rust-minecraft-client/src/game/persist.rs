@@ -9,7 +9,9 @@ use rust_minecraft_client::{
     mobs::Who,
     save::{ChunkExtras, random_uuid},
 };
-use rust_minecraft_core::{geometry::Vec3, position::ChunkPos, random::RandomSource, ticks::ChunkTicks};
+use rust_minecraft_core::{
+    geometry::Vec3, position::ChunkPos, random::RandomSource, ticks::ChunkTicks,
+};
 use rust_minecraft_world::{chunk::BlockState, nbt::Tag, registry::BlockStateId};
 use std::{
     collections::{HashMap, HashSet},
@@ -98,9 +100,10 @@ impl Game<'_> {
             }
         }
         if let Some(t) = self.world.inhabited.get(&(chunk.x, chunk.z)) {
-            extras
-                .root
-                .insert("InhabitedTime".into(), rust_minecraft_world::nbt::Tag::Long(*t));
+            extras.root.insert(
+                "InhabitedTime".into(),
+                rust_minecraft_world::nbt::Tag::Long(*t),
+            );
         }
         chunk.saved = Some(Arc::new(extras));
     }
@@ -310,15 +313,16 @@ impl Game<'_> {
                             self.next_entity += 1;
                             let id = self.next_entity;
                             self.remember(id, uuid, tag);
-                            self.paintings.push(rust_minecraft_client::entities::Painting {
-                                id,
-                                pos,
-                                facing,
-                                variant: v.id,
-                                width: v.width,
-                                height: v.height,
-                                check_interval: 0,
-                            });
+                            self.paintings
+                                .push(rust_minecraft_client::entities::Painting {
+                                    id,
+                                    pos,
+                                    facing,
+                                    variant: v.id,
+                                    width: v.width,
+                                    height: v.height,
+                                    check_interval: 0,
+                                });
                         } else {
                             self.persist.unknown.entry(key).or_default().push(tag);
                         }

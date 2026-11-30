@@ -919,11 +919,17 @@ impl JavaStages {
                 let settings = plan.targets.get(i as usize)?;
                 let format = target_format(&settings.format, self.norm16);
                 let target_size = match settings.size {
-                    Some(rust_minecraft_shaderpack::pipeline::TargetSize::Relative(w, h)) if i != 0 => [
-                        (size[0] as f32 * w).round() as u32,
-                        (size[1] as f32 * h).round() as u32,
-                    ],
-                    Some(rust_minecraft_shaderpack::pipeline::TargetSize::Pixels(w, h)) if i != 0 => {
+                    Some(rust_minecraft_shaderpack::pipeline::TargetSize::Relative(w, h))
+                        if i != 0 =>
+                    {
+                        [
+                            (size[0] as f32 * w).round() as u32,
+                            (size[1] as f32 * h).round() as u32,
+                        ]
+                    }
+                    Some(rust_minecraft_shaderpack::pipeline::TargetSize::Pixels(w, h))
+                        if i != 0 =>
+                    {
                         [w, h]
                     }
                     _ => size,
@@ -1179,11 +1185,17 @@ fn folder_geometry(
             Some(geometry)
         }
         (Err(e), _) => {
-            log::warn!("RustMinecraft: shader pack {}: {e}", terrain.program.pass.program);
+            log::warn!(
+                "RustMinecraft: shader pack {}: {e}",
+                terrain.program.pass.program
+            );
             None
         }
         (_, Some(e)) => {
-            log::warn!("RustMinecraft: shader pack {}: {e}", terrain.program.pass.program);
+            log::warn!(
+                "RustMinecraft: shader pack {}: {e}",
+                terrain.program.pass.program
+            );
             None
         }
     }
@@ -1232,7 +1244,10 @@ fn folder_shadow(
     });
     let error = pollster::block_on(scope.pop());
     let warn = |e: &dyn std::fmt::Display| {
-        log::warn!("RustMinecraft: shader pack {}: {e}", solid.program.pass.program);
+        log::warn!(
+            "RustMinecraft: shader pack {}: {e}",
+            solid.program.pass.program
+        );
     };
     match (made, error) {
         (Ok((solid_gpu, water)), None) => Some(FolderShadow {

@@ -41,7 +41,11 @@ pub const DEFAULT_ENDPOINT: &str = "https://telemetry.playhorizon.dev";
 
 /// Where items are sent, if anywhere.
 pub fn endpoint() -> Option<String> {
-    resolve(std::env::var("RUST_MINECRAFT_TELEMETRY_URL").ok().as_deref())
+    resolve(
+        std::env::var("RUST_MINECRAFT_TELEMETRY_URL")
+            .ok()
+            .as_deref(),
+    )
 }
 
 fn resolve(var: Option<&str>) -> Option<String> {
@@ -100,8 +104,10 @@ pub(crate) mod test_home {
 
     /// An empty folder of its own under the system's temporary folder.
     pub fn new(name: &str) -> PathBuf {
-        let dir =
-            std::env::temp_dir().join(format!("rust-minecraft-telemetry-{name}-{}", super::random_hex(6)));
+        let dir = std::env::temp_dir().join(format!(
+            "rust-minecraft-telemetry-{name}-{}",
+            super::random_hex(6)
+        ));
         std::fs::create_dir_all(&dir).unwrap();
         dir
     }

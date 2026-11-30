@@ -1363,7 +1363,9 @@ mod tests {
             (back.menu_nav, back.keyboard),
             (MenuNav::Pointer, TextKeyboard::RustMinecraft)
         );
-        assert!(steam_keyboard(TextKeyboard::Steam) && !steam_keyboard(TextKeyboard::RustMinecraft));
+        assert!(
+            steam_keyboard(TextKeyboard::Steam) && !steam_keyboard(TextKeyboard::RustMinecraft)
+        );
     }
 
     #[test]

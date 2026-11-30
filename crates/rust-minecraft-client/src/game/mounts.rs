@@ -493,8 +493,12 @@ impl Game<'_> {
         if jump_bar {
             // JumpableVehicleBar: the cooldown shows while the jump recharges.
             let cooldown = i32::from(self.mount.jump_ticks < 0);
-            let draws =
-                rust_minecraft_client::hud_overlays::jump_bar(w, h, cooldown, self.mount.jump_scale);
+            let draws = rust_minecraft_client::hud_overlays::jump_bar(
+                w,
+                h,
+                cooldown,
+                self.mount.jump_scale,
+            );
             rust_minecraft_client::hud_layout::paint(batch, atlas, &draws);
         }
         hearts

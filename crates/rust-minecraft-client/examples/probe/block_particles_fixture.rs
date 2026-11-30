@@ -1,5 +1,7 @@
 //! Transport for ClientLevel shape-aware terrain-particle placement.
-use rust_minecraft_client::{assets::Assets, blocks::BlockFacts, mesher::MeshTables, models, particles};
+use rust_minecraft_client::{
+    assets::Assets, blocks::BlockFacts, mesher::MeshTables, models, particles,
+};
 use rust_minecraft_core::random::{LegacyRandom, RandomSource};
 use rust_minecraft_world::registry::BlockStateId;
 use serde_json::{Value, json};

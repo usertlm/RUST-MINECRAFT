@@ -175,7 +175,8 @@ pub fn store(guest: &Guest, level: &mut Level) {
             .player_extra
             .get_or_insert_with(|| rust_minecraft_world::nbt::Tag::Compound(Default::default()));
         if let rust_minecraft_world::nbt::Tag::Compound(map) = extra {
-            let short = |v: i32| rust_minecraft_world::nbt::Tag::Short(v.clamp(-32768, 32767) as i16);
+            let short =
+                |v: i32| rust_minecraft_world::nbt::Tag::Short(v.clamp(-32768, 32767) as i16);
             map.insert("Fire".into(), short(body.fire_ticks));
             map.insert("Air".into(), short(body.air));
         }

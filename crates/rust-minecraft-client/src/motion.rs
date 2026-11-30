@@ -987,8 +987,11 @@ impl MotionWorld<'_, '_, '_> {
     /// then gliding, then air), keeping 0.6 of the vertical speed while flying.
     fn player_travel(&mut self, input: Vec3) -> Result<()> {
         if self.player.swimming {
-            let look_y =
-                rust_minecraft_world::view_direction::view_vector(self.player.pitch, self.player.yaw).y;
+            let look_y = rust_minecraft_world::view_direction::view_vector(
+                self.player.pitch,
+                self.player.yaw,
+            )
+            .y;
             let near_surface = BlockPos::containing(Vec3::new(
                 self.player.position.x,
                 self.player.position.y + 1.0 - 0.1,
@@ -996,7 +999,8 @@ impl MotionWorld<'_, '_, '_> {
             ));
             if look_y <= 0.0
                 || self.player.jumping
-                || self.fluid_at(near_surface).kind() != rust_minecraft_world::fluid::FluidKind::Empty
+                || self.fluid_at(near_surface).kind()
+                    != rust_minecraft_world::fluid::FluidKind::Empty
             {
                 let blend = if look_y < -0.2 { 0.085 } else { 0.06 };
                 self.player.velocity.y += (look_y - self.player.velocity.y) * blend;
@@ -1529,7 +1533,10 @@ impl MotionWorld<'_, '_, '_> {
 }
 impl crate::auto_jump::AutoJumpWorld for MotionWorld<'_, '_, '_> {
     type Error = Box<dyn std::error::Error>;
-    fn collision_shape(&mut self, p: BlockPos) -> Result<rust_minecraft_core::geometry::VoxelShape> {
+    fn collision_shape(
+        &mut self,
+        p: BlockPos,
+    ) -> Result<rust_minecraft_core::geometry::VoxelShape> {
         let context = self.context();
         let state = self.block(p);
         let binding = self.collision_binding;
@@ -1768,7 +1775,9 @@ impl EntityMoveWorld for MotionWorld<'_, '_, '_> {
             state,
             position,
         });
-        rust_minecraft_world::living_landing::check_living_fall_damage(self, dy, grounded, state, position)
+        rust_minecraft_world::living_landing::check_living_fall_damage(
+            self, dy, grounded, state, position,
+        )
     }
     fn removed(&mut self) -> Result<bool> {
         Ok(false)
@@ -2682,7 +2691,9 @@ mod tests {
         );
         // A shield that takes the whole arrow: onBlocked's sound, no damage
         // event, so the player hears no hurt sound.
-        use rust_minecraft_world::blocking_rules::{BlockingRules, DamageReduction, ItemDamageFunction};
+        use rust_minecraft_world::blocking_rules::{
+            BlockingRules, DamageReduction, ItemDamageFunction,
+        };
         let mut player = PlayerMotion::new(&resources, Vec3::new(20.5, 4.0, 20.5)).unwrap();
         let source = resources.health.damage.id("minecraft:arrow").unwrap();
         let shield = crate::health::Blocking {

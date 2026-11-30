@@ -581,17 +581,64 @@ impl Title {
                 let cx = (w / 2.0).floor();
                 let y = (h / 4.0).floor() + 48.0;
                 let mut buttons = vec![
-                    b(cx - 100.0, y, 200.0, &lang::get_or("menu.singleplayer", "Singleplayer"), true, 1),
-                    b(cx - 100.0, y + 24.0, 200.0, &lang::get_or("menu.multiplayer", "Multiplayer"), true, 4),
-                    b(cx - 100.0, y + 48.0, 200.0, &lang::get_or("menu.online", "Minecraft Realms"), false, 0),
-                    b(cx - 100.0, y + 96.0, 98.0, &lang::get_or("menu.options", "Options..."), true, 3),
-                    b(cx + 2.0, y + 96.0, 98.0, &lang::get_or("menu.quit", "Quit Game"), true, 2),
+                    b(
+                        cx - 100.0,
+                        y,
+                        200.0,
+                        &lang::get_or("menu.singleplayer", "Singleplayer"),
+                        true,
+                        1,
+                    ),
+                    b(
+                        cx - 100.0,
+                        y + 24.0,
+                        200.0,
+                        &lang::get_or("menu.multiplayer", "Multiplayer"),
+                        true,
+                        4,
+                    ),
+                    b(
+                        cx - 100.0,
+                        y + 48.0,
+                        200.0,
+                        &lang::get_or("menu.online", "Minecraft Realms"),
+                        false,
+                        0,
+                    ),
+                    b(
+                        cx - 100.0,
+                        y + 96.0,
+                        98.0,
+                        &lang::get_or("menu.options", "Options..."),
+                        true,
+                        3,
+                    ),
+                    b(
+                        cx + 2.0,
+                        y + 96.0,
+                        98.0,
+                        &lang::get_or("menu.quit", "Quit Game"),
+                        true,
+                        2,
+                    ),
                 ];
                 for (i, (label, enabled, id, icon, size)) in [
                     // RustMinecraft's Join a Friend (an invite code) behind
                     // vanilla's Friends button.
-                    (&lang::get_or("gui.friends.open", "Friends"), true, 5, "friends/friends", 15.0),
-                    (&lang::get_or("options.language", "Language"), true, 6, "icon/language", 15.0),
+                    (
+                        &lang::get_or("gui.friends.open", "Friends"),
+                        true,
+                        5,
+                        "friends/friends",
+                        15.0,
+                    ),
+                    (
+                        &lang::get_or("options.language", "Language"),
+                        true,
+                        6,
+                        "icon/language",
+                        15.0,
+                    ),
                     (
                         &lang::get_or("options.accessibility.title", "Accessibility Settings"),
                         true,
@@ -657,7 +704,14 @@ impl Title {
                     selected.is_some(),
                     15,
                 ),
-                b((w / 2.0).floor() + 83.0, h - 28.0, 71.0, &lang::get_or("gui.back", "Back"), true, 12),
+                b(
+                    (w / 2.0).floor() + 83.0,
+                    h - 28.0,
+                    71.0,
+                    &lang::get_or("gui.back", "Back"),
+                    true,
+                    12,
+                ),
             ],
             Mode::Create {
                 creative, options, ..
@@ -818,7 +872,10 @@ impl Title {
                         ];
                     }
                 }
-                let version = format!("RustMinecraft {} (Rust)", rust_minecraft_core::VANILLA_VERSION);
+                let version = format!(
+                    "RustMinecraft {} (Rust)",
+                    rust_minecraft_core::VANILLA_VERSION
+                );
                 batch.text(atlas, &version, 2.0, h - 10.0, u32::MAX, true);
                 let notice = "Not affiliated with Mojang or Microsoft";
                 let tw = HudBatch::text_width(atlas, notice);

@@ -4,7 +4,9 @@
 //! `rust_minecraft_client::scoreboard`, in VanillaTeamRulesOracle's JSON lines.
 //!
 //! usage: team_rules_fixture INPUTS OUTPUT
-use rust_minecraft_client::scoreboard::{self as sb, CollisionRule, NameView, Scoreboard, Visibility};
+use rust_minecraft_client::scoreboard::{
+    self as sb, CollisionRule, NameView, Scoreboard, Visibility,
+};
 use serde_json::{Value, json};
 use std::{fs, io::Write};
 

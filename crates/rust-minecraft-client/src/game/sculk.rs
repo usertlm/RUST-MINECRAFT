@@ -1038,7 +1038,8 @@ impl Game<'_> {
                 f64::from(at.1),
                 f64::from(at.2) + 0.5,
             ];
-            let yaw = rust_minecraft_client::camera::wrap_degrees(self.world.random.next_float() * 360.0);
+            let yaw =
+                rust_minecraft_client::camera::wrap_degrees(self.world.random.next_float() * 360.0);
             self.next_entity += 1;
             let mut mob = Mob::new(
                 self.next_entity,
@@ -1185,9 +1186,12 @@ impl Game<'_> {
         if self.potions.effects.get("conduit_power").is_some()
             && let Some(eye) = self.eye_position()
         {
-            let in_water =
-                rust_minecraft_client::fog::fog_type(&self.world, self.res.facts(), eye, self.forward())
-                    == FogType::Water;
+            let in_water = rust_minecraft_client::fog::fog_type(
+                &self.world,
+                self.res.facts(),
+                eye,
+                self.forward(),
+            ) == FogType::Water;
             return self.fog.water_vision(in_water);
         }
         0.0
@@ -1217,8 +1221,11 @@ impl Game<'_> {
         {
             return;
         }
-        let mut effect =
-            rust_minecraft_client::effects::EffectInstance::new("darkness", warden::DARKNESS_DURATION, 0);
+        let mut effect = rust_minecraft_client::effects::EffectInstance::new(
+            "darkness",
+            warden::DARKNESS_DURATION,
+            0,
+        );
         effect.visible = false;
         self.potions.effects.add(effect);
     }
@@ -1451,8 +1458,13 @@ impl Game<'_> {
                 at[1],
                 at[2] + off(r.next_float()),
             ];
-            let particle =
-                rust_minecraft_client::particles::Particle::terrain(r, p, [0.0; 3], sprite.clone(), tint);
+            let particle = rust_minecraft_client::particles::Particle::terrain(
+                r,
+                p,
+                [0.0; 3],
+                sprite.clone(),
+                tint,
+            );
             self.particles.push(particle);
         }
     }

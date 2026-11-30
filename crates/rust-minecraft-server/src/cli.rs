@@ -142,7 +142,9 @@ fn wait_running(client: &Client, replaced: Option<u64>) -> Result<(), String> {
 /// `cmd`: one console command, and what it printed.
 pub fn command(dir: &Path, words: &[String]) -> Result<(), String> {
     if words.is_empty() {
-        return Err("cmd needs a console command, for example: rust-minecraft-server cmd list".into());
+        return Err(
+            "cmd needs a console command, for example: rust-minecraft-server cmd list".into(),
+        );
     }
     let client = running(dir)?;
     // A game that is starting or restarting takes the command once it is up.

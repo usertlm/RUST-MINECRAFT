@@ -985,9 +985,10 @@ mod click_sound_tests {
 
     #[test]
     fn only_footer_and_confirmation_buttons_request_a_click_sound() {
-        let atlas =
-            crate::hud::HudAtlas::build(std::path::Path::new("/nonexistent/rust-minecraft-test-assets"))
-                .unwrap();
+        let atlas = crate::hud::HudAtlas::build(std::path::Path::new(
+            "/nonexistent/rust-minecraft-test-assets",
+        ))
+        .unwrap();
         let m = Measure(&atlas.font);
         let mut screen = PackScreen::new(&m, 480, 320, false, Vec::new(), &[]);
         assert!(!screen.button_at(&m, 0.0, 0.0));

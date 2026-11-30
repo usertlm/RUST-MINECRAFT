@@ -426,7 +426,9 @@ impl UseResult {
         matches!(self, Self::Success { swing: true }) && before == after
     }
 }
-pub fn consumable_animation(v: &serde_json::Value) -> rust_minecraft_world::consumable::UseAnimation {
+pub fn consumable_animation(
+    v: &serde_json::Value,
+) -> rust_minecraft_world::consumable::UseAnimation {
     use rust_minecraft_world::consumable::UseAnimation;
     match v
         .get("animation")

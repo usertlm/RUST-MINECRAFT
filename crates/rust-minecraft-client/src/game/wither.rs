@@ -30,7 +30,10 @@ impl Game<'_> {
     }
     /// After a wither skeleton skull is placed: the T of soul sand (or soul
     /// soil) under three skulls, upright along X or Z, becomes a wither.
-    pub(super) fn check_wither_spawn(&mut self, placed: [i32; 3]) -> rust_minecraft_client::Result<()> {
+    pub(super) fn check_wither_spawn(
+        &mut self,
+        placed: [i32; 3],
+    ) -> rust_minecraft_client::Result<()> {
         if !self.is_wither_skull(placed) {
             return Ok(());
         }
@@ -92,7 +95,8 @@ impl Game<'_> {
                 continue;
             }
             let progress = if m.extra.counter > 0 {
-                1.0 - m.extra.counter as f32 / rust_minecraft_client::mobs::wither::INVULNERABLE as f32
+                1.0 - m.extra.counter as f32
+                    / rust_minecraft_client::mobs::wither::INVULNERABLE as f32
             } else {
                 (m.health / m.attrs.max_health).clamp(0.0, 1.0)
             };

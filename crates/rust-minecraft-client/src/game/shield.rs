@@ -227,7 +227,8 @@ impl Game<'_> {
                 } else {
                     v.y
                 };
-                p.velocity = rust_minecraft_core::geometry::Vec3::new(v.x / 2.0 - dx, y, v.z / 2.0 - dz);
+                p.velocity =
+                    rust_minecraft_core::geometry::Vec3::new(v.x / 2.0 - dx, y, v.z / 2.0 - dz);
             }
         }
         // BlocksAttacks.disable: item cooldown and stopUsingItem.

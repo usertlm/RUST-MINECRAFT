@@ -67,7 +67,10 @@ pub(super) fn install_live_features(
     match features {
         Ok(Some(features)) => {
             res.behaviours().set_live_features(Arc::new(features));
-            log::info!("RustMinecraft: live features ready in {:?}", started.elapsed());
+            log::info!(
+                "RustMinecraft: live features ready in {:?}",
+                started.elapsed()
+            );
         }
         Ok(None) => {
             log::warn!("RustMinecraft: the worldgen bundle has no features; saplings will not grow")

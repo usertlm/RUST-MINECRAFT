@@ -118,11 +118,15 @@ pub fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut bound = RegistryFluidWorld::new(&bindings[0], &support, &mut probe)?;
     assert!(matches!(
         rust_minecraft_world::fluid_flow::FluidFlowWorld::fluid(&mut bound, BlockPos::new(0, 0, 0)),
-        Err(rust_minecraft_world::registry_fluid::FluidQueryError::Data(_))
+        Err(rust_minecraft_world::registry_fluid::FluidQueryError::Data(
+            _
+        ))
     ));
     assert!(matches!(
         rust_minecraft_world::fluid_flow::FluidFlowWorld::block(&mut bound, BlockPos::new(0, 0, 0)),
-        Err(rust_minecraft_world::registry_fluid::FluidQueryError::Data(_))
+        Err(rust_minecraft_world::registry_fluid::FluidQueryError::Data(
+            _
+        ))
     ));
     assert_eq!(probe.calls, 2);
     for line in fs::read_to_string(dir.join("inputs.txt"))?.lines() {

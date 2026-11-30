@@ -192,10 +192,11 @@ impl ChunkGenerator for FlatTerrain {
     fn proto(&self, _: &mut (), cx: i32, cz: i32) -> crate::streaming::Proto {
         let mut chunk = Chunk::empty(cx, cz);
         for s in &mut chunk.sections {
-            std::sync::Arc::make_mut(s).biomes = rust_minecraft_core::paletted::PalettedContainer::new(
-                crate::chunk::BIOME_STRATEGY,
-                u32::from(self.biome),
-            );
+            std::sync::Arc::make_mut(s).biomes =
+                rust_minecraft_core::paletted::PalettedContainer::new(
+                    crate::chunk::BIOME_STRATEGY,
+                    u32::from(self.biome),
+                );
         }
         for (i, &block) in self.layers.iter().enumerate().take(384) {
             if block == 0 {

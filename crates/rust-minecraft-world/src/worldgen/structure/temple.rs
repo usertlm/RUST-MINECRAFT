@@ -1,7 +1,7 @@
 //! Desert pyramids and jungle temples (DesertPyramidPiece, JungleTemplePiece).
 use super::{
     BoundingBox,
-    legacy::{RUST_MINECRAFTTAL, LegacyPiece, PieceContext, Result, random_horizontal},
+    legacy::{LegacyPiece, PieceContext, RUST_MINECRAFTTAL, Result, random_horizontal},
     simple::Scattered,
 };
 use crate::nbt::{Compound, Tag};

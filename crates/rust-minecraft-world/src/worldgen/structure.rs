@@ -27,8 +27,8 @@ use crate::{
     nbt::{self, Limits},
     registry::{BlockRegistry, BlockStateId},
 };
-use rust_minecraft_core::geometry::Direction;
 use processor::ProcessorList;
+use rust_minecraft_core::geometry::Direction;
 use std::{
     collections::{BTreeMap, BTreeSet, HashMap},
     io::Read,

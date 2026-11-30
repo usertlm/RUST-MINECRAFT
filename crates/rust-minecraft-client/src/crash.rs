@@ -631,7 +631,8 @@ mod tests {
         )));
         assert!(text.contains("\tOperating System: "));
         assert!(text.contains("\tCPU: "));
-        let home = std::env::temp_dir().join(format!("rust-minecraft-crash-save-{}", std::process::id()));
+        let home =
+            std::env::temp_dir().join(format!("rust-minecraft-crash-save-{}", std::process::id()));
         let path = report.save(&home).unwrap();
         assert_eq!(std::fs::read_to_string(&path).unwrap(), text);
         assert!(

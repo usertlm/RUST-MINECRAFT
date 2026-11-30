@@ -3378,7 +3378,11 @@ impl<G: ChunkGenerator> ChunkGenerator for Persistent<G> {
             .save_later(&[Arc::new(chunk)], self.registry.registry, &self.biomes)
             .and_then(|_| self.save.save_entities_later(vec![(key, entities)]));
         if let Err(e) = saved {
-            log::warn!("RustMinecraft: failed to save chunk {} {}: {e}", key.0, key.1);
+            log::warn!(
+                "RustMinecraft: failed to save chunk {} {}: {e}",
+                key.0,
+                key.1
+            );
         }
     }
     fn decorates(&self) -> bool {
@@ -3442,7 +3446,8 @@ mod tests {
             "block_entities",
             Tag::String("not decoded by far sampling".into()),
         );
-        let dir = std::env::temp_dir().join(format!("rust-minecraft-lod-save-{}", std::process::id()));
+        let dir =
+            std::env::temp_dir().join(format!("rust-minecraft-lod-save-{}", std::process::id()));
         fs::create_dir_all(&dir).unwrap();
         let save = SaveDir::new(dir.clone());
         save.write_records("region", vec![((-2, 3), Some(saved))], true)
@@ -3727,7 +3732,8 @@ mod tests {
     }
     #[test]
     fn write_completion_polls_without_waiting_and_keeps_latest_snapshot() {
-        let dir = std::env::temp_dir().join(format!("rust-minecraft-save-poll-{}", std::process::id()));
+        let dir =
+            std::env::temp_dir().join(format!("rust-minecraft-save-poll-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         let save = super::SaveDir::new(dir.clone());
         let lock = super::SessionLock::acquire(&dir).unwrap();
@@ -3763,7 +3769,10 @@ mod tests {
 
     #[test]
     fn failed_async_writes_are_readable_and_never_reported_durable() {
-        let dir = std::env::temp_dir().join(format!("rust-minecraft-save-failure-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!(
+            "rust-minecraft-save-failure-{}",
+            std::process::id()
+        ));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         // A file where a directory is needed causes a real writer I/O error.
@@ -3799,7 +3808,8 @@ mod tests {
     /// world locked.
     #[test]
     fn session_lock_releases_while_a_descriptor_copy_lives() {
-        let dir = std::env::temp_dir().join(format!("rust-minecraft-lock-copy-{}", std::process::id()));
+        let dir =
+            std::env::temp_dir().join(format!("rust-minecraft-lock-copy-{}", std::process::id()));
         let lock = super::SessionLock::acquire(&dir).expect("first lock");
         let copy = lock.0.try_clone().unwrap();
         drop(lock);

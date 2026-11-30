@@ -265,7 +265,8 @@ mod tests {
     fn impact_hurts_only_living_intersecting_noninvulnerable_mobs() {
         use crate::mobs::{Mob, MobTypes};
         use std::{path::Path, sync::Arc};
-        let root = std::env::var_os("RUST_MINECRAFT_TEST_RESOURCES").expect("RUST_MINECRAFT_TEST_RESOURCES");
+        let root = std::env::var_os("RUST_MINECRAFT_TEST_RESOURCES")
+            .expect("RUST_MINECRAFT_TEST_RESOURCES");
         let types = MobTypes::load(Path::new(&root)).unwrap();
         let cow = Arc::new(types.types["minecraft:cow"].clone());
         let mut mobs = vec![

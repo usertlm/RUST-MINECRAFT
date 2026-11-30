@@ -246,7 +246,10 @@ mod tests {
     use super::*;
 
     fn atlas() -> HudAtlas {
-        HudAtlas::build(std::path::Path::new("/nonexistent/rust-minecraft-test-assets")).unwrap()
+        HudAtlas::build(std::path::Path::new(
+            "/nonexistent/rust-minecraft-test-assets",
+        ))
+        .unwrap()
     }
 
     #[test]

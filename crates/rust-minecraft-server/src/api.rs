@@ -581,7 +581,8 @@ mod tests {
 
     #[test]
     fn the_api_wants_its_token() {
-        let dir = std::env::temp_dir().join(format!("rust-minecraft-server-api-{}", std::process::id()));
+        let dir =
+            std::env::temp_dir().join(format!("rust-minecraft-server-api-{}", std::process::id()));
         std::fs::create_dir_all(dir.join(".rust-minecraft")).unwrap();
         let shared = Shared::new(&dir);
         let _endpoint = start(shared.clone()).unwrap();

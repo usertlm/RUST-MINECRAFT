@@ -241,7 +241,9 @@ mod tests {
         let program = Path::new("/opt/rust-minecraft/target/release/rust-minecraft-client");
         let found = resource_candidates(&config, dir, Some(program));
         assert_eq!(found[0], Path::new("/srv/mc/resources"));
-        assert!(found.contains(&PathBuf::from("/opt/rust-minecraft/.local/rust-minecraft-client/26.3")));
+        assert!(found.contains(&PathBuf::from(
+            "/opt/rust-minecraft/.local/rust-minecraft-client/26.3"
+        )));
         config.engine.resources = "/data/res".into();
         assert_eq!(
             resource_candidates(&config, dir, Some(program)),
@@ -251,7 +253,8 @@ mod tests {
 
     #[test]
     fn resources_prepared_without_sounds_are_found() {
-        let root = std::env::temp_dir().join(format!("rust-minecraft-server-res-{}", std::process::id()));
+        let root =
+            std::env::temp_dir().join(format!("rust-minecraft-server-res-{}", std::process::id()));
         let prepared = root.join(".local/rust-minecraft-client/26.3");
         std::fs::create_dir_all(&prepared).unwrap();
         let program = root.join("rust-minecraft-client");
@@ -329,8 +332,10 @@ mod tests {
     #[test]
     fn the_check_runs_the_program() {
         use std::os::unix::fs::PermissionsExt;
-        let root =
-            std::env::temp_dir().join(format!("rust-minecraft-server-check-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!(
+            "rust-minecraft-server-check-{}",
+            std::process::id()
+        ));
         std::fs::create_dir_all(&root).unwrap();
         let script = |name: &str, body: &str| {
             let path = root.join(name);

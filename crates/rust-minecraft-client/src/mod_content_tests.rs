@@ -118,7 +118,8 @@ fn content_root_loads_with_every_table() {
     let Some(base) = prepared() else {
         return;
     };
-    let scratch = std::env::temp_dir().join(format!("rust-minecraft-mod-content-{}", std::process::id()));
+    let scratch =
+        std::env::temp_dir().join(format!("rust-minecraft-mod-content-{}", std::process::id()));
     let _ = fs::remove_dir_all(&scratch);
     let m = ruby_mod(&scratch.join("ruby"));
     // The base as a relative path (cargo runs tests in the crate's folder):
@@ -189,9 +190,13 @@ fn content_root_loads_with_every_table() {
     let independent_behaviours = rust_minecraft_world::level::Behaviours::load(new, &root).unwrap();
     let (deferred_facts, gameplay) =
         BlockFacts::load_with_projection(&root, new, &shared_json).unwrap();
-    let deferred_behaviours =
-        rust_minecraft_world::level::Behaviours::load_with_gameplay(new, &root, &shared_json, &gameplay)
-            .unwrap();
+    let deferred_behaviours = rust_minecraft_world::level::Behaviours::load_with_gameplay(
+        new,
+        &root,
+        &shared_json,
+        &gameplay,
+    )
+    .unwrap();
     assert_eq!(shared_facts.states.len(), facts.states.len());
     for state in [ruby, ruby_door, BlockStateId(n + 65)] {
         assert_eq!(shared_facts.get(state).hardness, facts.get(state).hardness);
@@ -263,7 +268,8 @@ fn content_root_loads_with_every_table() {
     crate::models::load_visibility(&root, new).unwrap();
     crate::light::LightTables::load(&root, new, &facts).unwrap();
     crate::motion::MotionResources::load(&root, &assets).unwrap();
-    rust_minecraft_world::worldgen::generator::GeneratorData::load(&root.join("worldgen"), new).unwrap();
+    rust_minecraft_world::worldgen::generator::GeneratorData::load(&root.join("worldgen"), new)
+        .unwrap();
     assert!(root.join("assets/ruby/lang/en_us.json").is_file());
     // Blocks without a blockstate of their own take their template's.
     assert_eq!(
@@ -285,7 +291,8 @@ fn refuses_unknown_templates_and_vanilla_ids() {
     let Some(base) = prepared() else {
         return;
     };
-    let scratch = std::env::temp_dir().join(format!("rust-minecraft-mod-refuse-{}", std::process::id()));
+    let scratch =
+        std::env::temp_dir().join(format!("rust-minecraft-mod-refuse-{}", std::process::id()));
     let _ = fs::remove_dir_all(&scratch);
     let mut m = ruby_mod(&scratch.join("ruby"));
     m.content.blocks[0].template = "minecraft:not_a_block".into();
@@ -299,7 +306,8 @@ fn refuses_more_states_than_a_world_holds() {
     let Some(base) = prepared() else {
         return;
     };
-    let scratch = std::env::temp_dir().join(format!("rust-minecraft-mod-states-{}", std::process::id()));
+    let scratch =
+        std::env::temp_dir().join(format!("rust-minecraft-mod-states-{}", std::process::id()));
     let _ = fs::remove_dir_all(&scratch);
     let mut m = ruby_mod(&scratch.join("ruby"));
     // Redstone wire has 1296 states: 810 copies pass 2^20 with any game.
@@ -325,7 +333,8 @@ fn builds_past_sixteen_bit_states() {
     let Some(base) = prepared() else {
         return;
     };
-    let scratch = std::env::temp_dir().join(format!("rust-minecraft-mod-wide-{}", std::process::id()));
+    let scratch =
+        std::env::temp_dir().join(format!("rust-minecraft-mod-wide-{}", std::process::id()));
     let _ = fs::remove_dir_all(&scratch);
     let mut m = ruby_mod(&scratch.join("ruby"));
     // 40 redstone wires: 51,840 states, past 65,536 with vanilla's 35,723.
@@ -416,7 +425,10 @@ fn shared_behaviour_document_matches_independent_loaders() {
 #[test]
 fn independent_reloads_read_changed_behaviour_json_and_report_invalid_files() {
     let Some(base) = prepared() else { return };
-    let scratch = std::env::temp_dir().join(format!("rust-minecraft-json-reloads-{}", std::process::id()));
+    let scratch = std::env::temp_dir().join(format!(
+        "rust-minecraft-json-reloads-{}",
+        std::process::id()
+    ));
     let _ = fs::remove_dir_all(&scratch);
     fs::create_dir_all(&scratch).unwrap();
     // Keep the remaining resource tree intact without copying a huge prepared client.
@@ -539,7 +551,8 @@ fn content_root_is_reused_until_a_mod_changes() {
     let Some(base) = prepared() else {
         return;
     };
-    let scratch = std::env::temp_dir().join(format!("rust-minecraft-mod-reuse-{}", std::process::id()));
+    let scratch =
+        std::env::temp_dir().join(format!("rust-minecraft-mod-reuse-{}", std::process::id()));
     let _ = fs::remove_dir_all(&scratch);
     let m = ruby_mod(&scratch.join("ruby"));
     let cache = scratch.join("cache");
@@ -575,7 +588,10 @@ fn content_root_carries_a_structure_mod() {
     let Some(base) = prepared() else {
         return;
     };
-    let scratch = std::env::temp_dir().join(format!("rust-minecraft-mod-worldgen-{}", std::process::id()));
+    let scratch = std::env::temp_dir().join(format!(
+        "rust-minecraft-mod-worldgen-{}",
+        std::process::id()
+    ));
     let _ = fs::remove_dir_all(&scratch);
     let dir = scratch.join("huts");
     let files = [
@@ -718,7 +734,8 @@ fn listed_namespaces_join_the_root() {
     let Some(base) = prepared() else {
         return;
     };
-    let scratch = std::env::temp_dir().join(format!("rust-minecraft-mod-ns-{}", std::process::id()));
+    let scratch =
+        std::env::temp_dir().join(format!("rust-minecraft-mod-ns-{}", std::process::id()));
     let _ = fs::remove_dir_all(&scratch);
     let toml = manifest("towers", "\"kaisyn\"");
     let m = folder_mod(
@@ -757,7 +774,8 @@ fn listed_namespaces_join_the_root() {
 /// or both list it) are refused together, naming both.
 #[test]
 fn mods_sharing_a_namespace_are_refused() {
-    let scratch = std::env::temp_dir().join(format!("rust-minecraft-mod-clash-{}", std::process::id()));
+    let scratch =
+        std::env::temp_dir().join(format!("rust-minecraft-mod-clash-{}", std::process::id()));
     let _ = fs::remove_dir_all(&scratch);
     let towers = folder_mod(
         &scratch.join("towers"),
@@ -832,7 +850,8 @@ fn a_replacing_mod_tag_reaches_the_root() {
     let Some(base) = prepared() else {
         return;
     };
-    let scratch = std::env::temp_dir().join(format!("rust-minecraft-mod-replace-{}", std::process::id()));
+    let scratch =
+        std::env::temp_dir().join(format!("rust-minecraft-mod-replace-{}", std::process::id()));
     let _ = fs::remove_dir_all(&scratch);
     let file = "data/minecraft/tags/worldgen/biome/has_structure/village_plains.json";
     let adds = folder_mod(

@@ -566,7 +566,8 @@ impl Game<'_> {
                 json!({ "mode": "world-operation-error", "message": message })
             }
             Mode::Multiplayer(rust_minecraft_client::multiplayer::Screen::Disconnected {
-                reason, ..
+                reason,
+                ..
             }) => {
                 json!({ "mode": "multiplayer", "disconnected": reason })
             }
@@ -879,7 +880,9 @@ impl Game<'_> {
         let scale = self
             .renderer
             .as_ref()
-            .map(|r| rust_minecraft_client::hud::HudBatch::new([r.config.width, r.config.height]).scale)
+            .map(|r| {
+                rust_minecraft_client::hud::HudBatch::new([r.config.width, r.config.height]).scale
+            })
             .ok_or("no renderer yet")?;
         let device_id = DeviceId::dummy();
         for (i, &(x, y)) in points.iter().enumerate() {
@@ -1159,8 +1162,11 @@ impl Game<'_> {
             "turn" if a.has("over") => {
                 self.turning()?;
                 let (dyaw, dpitch) = (a.f64(0, "DYAW")?, a.f64(1, "DPITCH")?);
-                let motion =
-                    rust_minecraft_client::mouse::motion_for_turn(dyaw, dpitch, self.look_options());
+                let motion = rust_minecraft_client::mouse::motion_for_turn(
+                    dyaw,
+                    dpitch,
+                    self.look_options(),
+                );
                 self.start_glide(motion, a.num("over", 0.0)?, None, reply)
             }
             "look-at" => {
@@ -1211,8 +1217,11 @@ impl Game<'_> {
                 (self.yaw, self.pitch) = before;
                 let dyaw = f64::from(target.0 - before.0 + 180.0).rem_euclid(360.0) - 180.0;
                 let dpitch = f64::from(target.1 - before.1);
-                let motion =
-                    rust_minecraft_client::mouse::motion_for_turn(dyaw, dpitch, self.look_options());
+                let motion = rust_minecraft_client::mouse::motion_for_turn(
+                    dyaw,
+                    dpitch,
+                    self.look_options(),
+                );
                 self.start_glide(motion, over, Some(aim), reply)
             }
             "attack" => {
@@ -1449,7 +1458,8 @@ impl Game<'_> {
                     .renderer
                     .as_ref()
                     .map(|r| {
-                        rust_minecraft_client::hud::HudBatch::new([r.config.width, r.config.height]).scale
+                        rust_minecraft_client::hud::HudBatch::new([r.config.width, r.config.height])
+                            .scale
                     })
                     .ok_or("no renderer yet")?;
                 let device_id = DeviceId::dummy();
@@ -1530,7 +1540,9 @@ impl Game<'_> {
                                 }
                             }
                         }
-                        rust_minecraft_client::title::Mode::Edit { focused, .. } if field == "name" => {
+                        rust_minecraft_client::title::Mode::Edit { focused, .. }
+                            if field == "name" =>
+                        {
                             *focused = true
                         }
                         _ => {
@@ -1583,7 +1595,8 @@ impl Game<'_> {
                     return Err("respawn needs the death screen".into());
                 }
                 let label =
-                    rust_minecraft_client::text::Text::translate("deathScreen.respawn", &[]).plain();
+                    rust_minecraft_client::text::Text::translate("deathScreen.respawn", &[])
+                        .plain();
                 let w = widgets::find(&widgets::last(), &label)?;
                 if !w.enabled {
                     // DeathScreen enables its buttons after 20 ticks.

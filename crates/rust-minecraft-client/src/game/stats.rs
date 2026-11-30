@@ -273,7 +273,9 @@ impl Game<'_> {
         let s = &mut self.stats;
         match riding {
             Some(Ok(rust_minecraft_client::mobs::Species::Pig)) => s.custom("pig_one_cm", total),
-            Some(Ok(rust_minecraft_client::mobs::Species::Strider)) => s.custom("strider_one_cm", total),
+            Some(Ok(rust_minecraft_client::mobs::Species::Strider)) => {
+                s.custom("strider_one_cm", total)
+            }
             Some(Ok(sp)) if rust_minecraft_client::mobs::equine::is_equine(sp) => {
                 s.custom("horse_one_cm", horizontal)
             }

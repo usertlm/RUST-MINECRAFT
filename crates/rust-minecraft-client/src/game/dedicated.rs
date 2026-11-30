@@ -354,7 +354,9 @@ impl Game<'_> {
             structures: props.generate_structures,
             bonus_chest: false,
         };
-        rust_minecraft_client::save::write_world_gen_settings_with(dir, props.seed, options, settings)
+        rust_minecraft_client::save::write_world_gen_settings_with(
+            dir, props.seed, options, settings,
+        )
     }
 }
 
@@ -605,7 +607,9 @@ impl Game<'_> {
             online,
             log: Some(NetLog {
                 write: Arc::new(log_from),
-                lang: Arc::new(rust_minecraft_client::net::load_language(&self.options.resources)),
+                lang: Arc::new(rust_minecraft_client::net::load_language(
+                    &self.options.resources,
+                )),
                 log_ips: props.log_ips,
             }),
         };

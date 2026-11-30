@@ -830,7 +830,10 @@ async fn open_device(
     for (attempt, backends) in order.iter().copied().enumerate() {
         let name = backends_name(backends);
         if attempt > 0 {
-            log::warn!("RustMinecraft renderer: trying {name} ({})", failures.join("; "));
+            log::warn!(
+                "RustMinecraft renderer: trying {name} ({})",
+                failures.join("; ")
+            );
         }
         let instance = wgpu::Instance::new(instance_descriptor(backends));
         let surface = if offscreen {

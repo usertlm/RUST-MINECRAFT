@@ -163,8 +163,8 @@ impl Game<'_> {
             render::draw(pole, m, &still, r, white, light, 0, out);
             render::draw(flag, m, &flag_poses, r, white, light, 0, out);
         }
-        let layers =
-            std::iter::once(("base", "white")).chain(rust_minecraft_client::item_data::OMINOUS_LAYERS);
+        let layers = std::iter::once(("base", "white"))
+            .chain(rust_minecraft_client::item_data::OMINOUS_LAYERS);
         for (pattern, dye) in layers {
             let Some(r) = uv(&format!("entity/banner/{pattern}")) else {
                 continue;

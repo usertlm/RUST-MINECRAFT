@@ -665,7 +665,8 @@ fn world_search_hint_is_gray_and_only_shown_empty_and_unfocused() {
     let mut f = Fixture::new();
     f.world("World", "World");
     f.select();
-    let atlas = crate::hud::HudAtlas::build(Path::new("/nonexistent/rust-minecraft-test-assets")).unwrap();
+    let atlas =
+        crate::hud::HudAtlas::build(Path::new("/nonexistent/rust-minecraft-test-assets")).unwrap();
     let draw = |title: &Title| {
         let mut batch = HudBatch::new([480, 262]);
         title.draw(&atlas, &mut batch, (0.0, 0.0), true);
@@ -705,7 +706,8 @@ fn scrolled_world_list_draws_inside_the_list_and_drags_its_scroller() {
     f.title.release();
     f.title.drag((bar.0, 60.0), size);
     assert_eq!(f.title.scroll.get().amount, moved);
-    let atlas = crate::hud::HudAtlas::build(Path::new("/nonexistent/rust-minecraft-test-assets")).unwrap();
+    let atlas =
+        crate::hud::HudAtlas::build(Path::new("/nonexistent/rust-minecraft-test-assets")).unwrap();
     let mut batch = HudBatch::new([480, 262]);
     f.title.draw(&atlas, &mut batch, (0.0, 0.0), true);
     assert!(!batch.vertices.is_empty());

@@ -166,7 +166,10 @@ impl Game<'_> {
         }
     }
     /// Ctrl+A/C/V/X in the search box.
-    pub(super) fn recipe_shortcut(&mut self, shortcut: rust_minecraft_client::clipboard::EditShortcut) {
+    pub(super) fn recipe_shortcut(
+        &mut self,
+        shortcut: rust_minecraft_client::clipboard::EditShortcut,
+    ) {
         if let Some(search) = self.recipe_ui.search.as_mut() {
             search.shortcut(shortcut, &mut self.clipboard);
         }
@@ -842,13 +845,15 @@ impl Game<'_> {
         if self.remote.is_some() {
             // The server places it and answers with the slots, or a ghost.
             let container = self.remote_menu_id();
-            self.send(rust_minecraft_protocol::packets::play::Serverbound::PlaceRecipe(
-                rust_minecraft_protocol::packets::recipes::PlaceRecipe {
-                    container,
-                    recipe: entry.display_id,
-                    use_max,
-                },
-            ));
+            self.send(
+                rust_minecraft_protocol::packets::play::Serverbound::PlaceRecipe(
+                    rust_minecraft_protocol::packets::recipes::PlaceRecipe {
+                        container,
+                        recipe: entry.display_id,
+                        use_max,
+                    },
+                ),
+            );
             return;
         }
         let creative = self.creative;
