@@ -27,7 +27,7 @@ SKIP = {'classes', 'client-classes', 'export.log', 'model-state-export.log'}
 
 LAUNCHER = r'''#!/bin/sh
 # Starts RustMinecraft. Saves and options.txt live in $RUST_MINECRAFT_HOME
-# (default ~/.local/share/rust-minecraft), so unpacking an update keeps them.
+# (default ~/.local/share/rust_minecraft), so unpacking an update keeps them.
 here=$(cd "$(dirname "$0")" && pwd)
 if [ "$1" = "--install" ]; then
     apps="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
@@ -38,7 +38,7 @@ Type=Application
 Name=RustMinecraft
 Comment=Minecraft Java Edition @MINECRAFT@ in Rust
 Exec="$here/rust-minecraft.sh"
-Icon=$here/rust-minecraft.png
+Icon=$here/rust_minecraft.png
 Terminal=false
 Categories=Game;
 EOF
@@ -53,10 +53,10 @@ exec "$here/rust-minecraft-client" "$@"
 
 README = '''RustMinecraft {version} ({commit}) for {platform}
 
-Run ./rust-minecraft.sh (add --help for options, e.g. --render-distance 24 or --creative).
-./rust-minecraft.sh --install adds RustMinecraft to the application menu.
+Run ./rust_minecraft.sh (add --help for options, e.g. --render-distance 24 or --creative).
+./rust_minecraft.sh --install adds RustMinecraft to the application menu.
 
-Saves and options.txt are kept in ~/.local/share/rust-minecraft (override with RUST_MINECRAFT_HOME).
+Saves and options.txt are kept in ~/.local/share/rust_minecraft (override with RUST_MINECRAFT_HOME).
 Esc pauses and releases the mouse; F3 shows the debug screen.
 
 The resources folder contains Mojang's game assets for personal use only;

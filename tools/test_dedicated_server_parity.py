@@ -452,17 +452,17 @@ def main():
         results[label] = run_side(label, command, directory, client)
         (build / f'{label}.txt').write_text('\n'.join(results[label]) + '\n', encoding='utf-8')
     client_checks = rust_minecraft_client_joins(vanilla_server, binary, world, build, results['vanilla'])
-    vanilla, rust-minecraft = results['vanilla'], results['rust-minecraft']
-    errors = [l for l in vanilla + rust-minecraft if l.startswith('error')] + [l for l in client_checks if not l.endswith(': ok')]
+    vanilla, rust_minecraft = results['vanilla'], results['rust-minecraft']
+    errors = [l for l in vanilla + rust_minecraft if l.startswith('error')] + [l for l in client_checks if not l.endswith(': ok')]
     for line in client_checks:
         print(line)
     differences = []
     import difflib
-    for line in difflib.unified_diff(vanilla, rust-minecraft, 'vanilla', 'rust-minecraft', n=0, lineterm=''):
+    for line in difflib.unified_diff(vanilla, rust_minecraft, 'vanilla', 'rust-minecraft', n=0, lineterm=''):
         differences.append(line[:400])
     # Name the chunks that differ instead of the whole line.
     chunk_lines = [dict(re.findall(r'(-?\d+,-?\d+)=(\w+)', next((l for l in side if l.startswith('play-chunks')), '')))
-                   for side in (vanilla, rust-minecraft)]
+                   for side in (vanilla, rust_minecraft)]
     for key in sorted(set(chunk_lines[0]) | set(chunk_lines[1])):
         a, b = chunk_lines[0].get(key), chunk_lines[1].get(key)
         if a != b:

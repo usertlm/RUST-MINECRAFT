@@ -7,7 +7,7 @@ Three sources, all in the repository:
 - Rust comments: a CamelCase name in a `//` comment that is exactly one vanilla class's simple name (or
   `Outer.Inner`), or any class name followed by `.member`, `::member` or `#member`, maps that file (and the
   member, when named) to the class.
-- Java oracles (mods/rust-minecraft/src/test/java/dev/rustminecraftlab/parity): the vanilla classes each one imports or
+- Java oracles (mods/rust_minecraft/src/test/java/dev/rustminecraftlab/parity): the vanilla classes each one imports or
   names in full; a harness uses the oracles its script names, and those its recorded parity dependencies list.
 - Harness probes: the crate examples and binaries a harness script names, and the modules they `use`; the
   harness proves those files, so it covers the classes they name.

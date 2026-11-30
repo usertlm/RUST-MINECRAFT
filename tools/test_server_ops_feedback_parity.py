@@ -134,13 +134,13 @@ def main():
             lines, errors = run_side(label, case, command, client, build, world)
             sides[label][0].extend(lines)
             sides[label][1].extend(errors)
-    (vanilla, vanilla_errors), (rust-minecraft, rust_minecraft_errors) = sides['vanilla'], sides['rust-minecraft']
+    (vanilla, vanilla_errors), (rust_minecraft, rust_minecraft_errors) = sides['vanilla'], sides['rust-minecraft']
     (build / 'vanilla.txt').write_text('\n'.join(vanilla) + '\n', encoding='utf-8')
-    (build / 'rust-minecraft.txt').write_text('\n'.join(rust-minecraft) + '\n', encoding='utf-8')
+    (build / 'rust-minecraft.txt').write_text('\n'.join(rust_minecraft) + '\n', encoding='utf-8')
     errors = vanilla_errors + rust_minecraft_errors
-    if errors or vanilla != rust-minecraft:
+    if errors or vanilla != rust_minecraft:
         import difflib
-        diff = '\n'.join(difflib.unified_diff(vanilla, rust-minecraft, 'vanilla', 'rust-minecraft', n=1, lineterm=''))
+        diff = '\n'.join(difflib.unified_diff(vanilla, rust_minecraft, 'vanilla', 'rust-minecraft', n=1, lineterm=''))
         raise AssertionError(f'{len(errors)} errors, transcripts differ (see {build}/vanilla.txt and rust-minecraft.txt):\n'
                              + '\n'.join(errors[:10]) + '\n' + diff[:6000])
     if sum('[Server' in l or 'chat.type.admin' in l for l in vanilla) < 5:

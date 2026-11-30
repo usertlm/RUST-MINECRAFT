@@ -283,10 +283,10 @@ def main():
 
     world = generate_world(vanilla_server, build)
     vanilla = compared(run_side('vanilla', vanilla_server, client, build, world))
-    rust-minecraft = compared(run_side('rust-minecraft', rust_minecraft_server, client, build, world))
+    rust_minecraft = compared(run_side('rust-minecraft', rust_minecraft_server, client, build, world))
     differ, fixed = [], []
     for case in CASES:
-        want, got = vanilla.get(case, []), rust-minecraft.get(case, [])
+        want, got = vanilla.get(case, []), rust_minecraft.get(case, [])
         if case not in vanilla or any(' error ' in f' {l} ' or 'disconnected' in l for l in want):
             raise AssertionError(f'{case}: vanilla recorded nothing or failed: {want}')
         if want == got:

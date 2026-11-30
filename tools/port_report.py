@@ -129,12 +129,12 @@ def blocking_items(diff, mapping, pinned_facts, root, regen=None):
         changed = [c for c in classes["changed"] if c.startswith(DATAFIX)]
         schemas = sorted(c for c in added if "/schemas/V" in c and "$" not in c)
         fixes = sorted(c for c in added if "/fixes/" in c and "$" not in c)
-        rust-minecraft = vanilla_map.lookup(mapping, "net/minecraft/util/datafix/DataFixers")
+        rust_minecraft = vanilla_map.lookup(mapping, "net/minecraft/util/datafix/DataFixers")
         named = {f for c in schemas + fixes for f in mapping["classes"].get(c, {}).get("rust", {})}
         a, b = diff["facts"]["world_version"]
         items.append(item(1, "save-format", f"Save format: DataFixers {a} -> {b}: {len(schemas)} schemas, "
                           f"{len(fixes)} fixes added, {len(changed)} datafix classes changed",
-                          files=sorted(set(rust-minecraft["rust"]) | named), harnesses=rust-minecraft["harnesses"],
+                          files=sorted(set(rust_minecraft["rust"]) | named), harnesses=rust_minecraft["harnesses"],
                           details={"schemas": schemas, "fixes": fixes, "changed": changed}))
     registry = diff["registries"]["changed"].get("minecraft:data_component_type", {})
     if registry.get("added") or registry.get("removed"):

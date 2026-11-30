@@ -15,8 +15,8 @@
    activity, and `data get` of every block entity and entity must print the same
    data as the server that loaded V0 (so vanilla reads RustMinecraft's files as it reads its own).
 
-  test_save_roundtrip_parity.py [--keep] [--skip-rust-minecraft] [--bin-dir DIR] [--stage gen|resave|compare|all]
-                                [--world DIR] (compare an existing V0/H pair: --vanilla DIR --rust-minecraft DIR)
+  test_save_roundtrip_parity.py [--keep] [--skip-rust_minecraft] [--bin-dir DIR] [--stage gen|resave|compare|all]
+                                [--world DIR] (compare an existing V0/H pair: --vanilla DIR --rust_minecraft DIR)
 
 Run files stay under .local/save-roundtrip/run. On Linux the RustMinecraft client runs on the
 virtual screen (`vscreen`), never on a real monitor, with a null ALSA device; on macOS it
@@ -473,16 +473,16 @@ BLANK_STATUSES = {'minecraft:empty', 'minecraft:structure_starts', 'minecraft:st
 LIT_STATUSES = {'minecraft:light', 'minecraft:spawn', 'minecraft:full'}
 
 
-def compare_chunks(vanilla, rust-minecraft, report):
-    for key in sorted(set(vanilla) | set(rust-minecraft)):
-        if key not in rust-minecraft:
+def compare_chunks(vanilla, rust_minecraft, report):
+    for key in sorted(set(vanilla) | set(rust_minecraft)):
+        if key not in rust_minecraft:
             report.append((f'chunk {key}', 'present', 'missing from RustMinecraft'))
             continue
         if key not in vanilla:
             report.append((f'chunk {key}', 'missing from vanilla', 'present'))
             continue
         va, vs = normalize_chunk(vanilla[key])
-        ha, hs = normalize_chunk(rust-minecraft[key])
+        ha, hs = normalize_chunk(rust_minecraft[key])
         out = []
         diff(va, ha, 'chunk', out)
         promoted = va.get('Status') != 'minecraft:full' and ha.get('Status') == 'minecraft:full'
@@ -524,7 +524,7 @@ def chunk_of(entity):
     return int(x // 16), int(z // 16)
 
 
-def compare_entities(vanilla, rust-minecraft, report, chunks=None):
+def compare_entities(vanilla, rust_minecraft, report, chunks=None):
     def collect(regions):
         out = {}
         for key, root in regions.items():
@@ -532,7 +532,7 @@ def compare_entities(vanilla, rust-minecraft, report, chunks=None):
                 uuid = tuple(e['UUID'][1]) if 'UUID' in e else None
                 out[uuid] = e
         return out
-    a, b = collect(vanilla), collect(rust-minecraft)
+    a, b = collect(vanilla), collect(rust_minecraft)
     # Entities RustMinecraft adds in the chunks vanilla never generated (chunk-generation
     # spawns) are not part of the scene; anywhere else they are a difference.
     vanilla_chunks = {chunk_of(e) for e in a.values()} | set(chunks or ())
@@ -573,16 +573,16 @@ def dimension(world):
     return d if d.is_dir() else world
 
 
-def compare_worlds(vanilla, rust-minecraft):
+def compare_worlds(vanilla, rust_minecraft):
     report = []
-    va, ha = dimension(vanilla), dimension(rust-minecraft)
+    va, ha = dimension(vanilla), dimension(rust_minecraft)
     compare_chunks(load_regions(va / 'region'), load_regions(ha / 'region'), report)
     chunks = {(k[1], k[2]) for k in load_regions(va / 'region')}
     compare_entities(load_regions(va / 'entities'), load_regions(ha / 'entities'), report, chunks)
     for rel in ['level.dat'] + sorted(
             str(p.relative_to(vanilla)) for pattern in ('data/**/*.dat', 'players/**/*.dat')
             for p in vanilla.glob(pattern)):
-        a, b = vanilla / rel, rust-minecraft / rel
+        a, b = vanilla / rel, rust_minecraft / rel
         if not b.exists():
             report.append((rel, 'present', 'missing from RustMinecraft'))
         elif a.exists():
@@ -644,8 +644,8 @@ def main():
             print('vanilla log:', line)
     if args.gen_only:
         return
-    if args.rust-minecraft:
-        h = Path(args.rust-minecraft)
+    if args.rust_minecraft:
+        h = Path(args.rust_minecraft)
     else:
         bin_dir = Path(args.bin_dir).resolve() if args.bin_dir else None
         if bin_dir is None:

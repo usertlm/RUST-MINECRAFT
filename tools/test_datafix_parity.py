@@ -9,7 +9,7 @@ generated automatically when missing), two upgrades run on a copy:
   vanilla  VanillaDataFixOracle: FileFixerUpper, then DataFixers on level.dat, every
            chunk, entity chunk and POI chunk, player, saved data, advancements and
            statistics file, exactly as 26.3 does when it opens the world
-  rust-minecraft  the `datafix_world` probe of rust-minecraft-world, which does the same with
+  rust_minecraft  the `datafix_world` probe of rust-minecraft-world, which does the same with
            rust_minecraft_world::datafix
 
 Then every file is compared: region files chunk by chunk, NBT files and JSON
@@ -139,9 +139,9 @@ def files(world):
     return out
 
 
-def compare(vanilla, rust-minecraft):
+def compare(vanilla, rust_minecraft):
     report = []
-    a, b = files(vanilla), files(rust-minecraft)
+    a, b = files(vanilla), files(rust_minecraft)
     for rel in sorted(a | b, key=str):
         name = str(rel)
         if rel not in b:
@@ -150,7 +150,7 @@ def compare(vanilla, rust-minecraft):
         if rel not in a:
             report.append((name, 'missing from vanilla', 'present'))
             continue
-        va, ha = vanilla / rel, rust-minecraft / rel
+        va, ha = vanilla / rel, rust_minecraft / rel
         if name.endswith('.mca'):
             vc, hc = anvil_dump.region_chunks(str(va)), anvil_dump.region_chunks(str(ha))
             for key in sorted(set(vc) | set(hc)):

@@ -4,7 +4,7 @@
     neoforge_oracle.py export --jars DIR [--deps DIR] [--namespaces a,b] --out FACTS.json
 
 installs a NeoForge server under .local/neoforge-oracle (once), builds the exporter mod in
-mods/rust-minecraft/src/neoforge-oracle, starts the server headless with the given mod jars, and writes every
+mods/rust_minecraft/src/neoforge-oracle, starts the server headless with the given mod jars, and writes every
 block, item, recipe and tag of the mods' namespaces (and the vanilla blocks, for templates) to
 FACTS.json. The jars are the user's own; nothing here is shipped or committed.
 """

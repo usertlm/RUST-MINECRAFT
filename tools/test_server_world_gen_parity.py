@@ -139,15 +139,15 @@ def main():
     vanilla_server = ['java', '-Xmx2g', '-Duser.timezone=UTC', '-cp', dependencies, 'net.minecraft.server.Main',
                       'nogui']
     rust_minecraft_server = [binary, '--resources', lab.LOCAL / 'rust-minecraft-client/26.3', '--dedicated', '--nogui']
-    vanilla, rust-minecraft = [], []
+    vanilla, rust_minecraft = [], []
     for case in CASES:
         vanilla += run_case('vanilla', vanilla_server, build, case)
-        rust-minecraft += run_case('rust-minecraft', rust_minecraft_server, build, case)
+        rust_minecraft += run_case('rust-minecraft', rust_minecraft_server, build, case)
     (build / 'vanilla.txt').write_text('\n'.join(vanilla) + '\n', encoding='utf-8')
-    (build / 'rust-minecraft.txt').write_text('\n'.join(rust-minecraft) + '\n', encoding='utf-8')
-    if vanilla != rust-minecraft:
+    (build / 'rust-minecraft.txt').write_text('\n'.join(rust_minecraft) + '\n', encoding='utf-8')
+    if vanilla != rust_minecraft:
         import difflib
-        diff = '\n'.join(difflib.unified_diff(vanilla, rust-minecraft, 'vanilla', 'rust-minecraft', n=2, lineterm=''))
+        diff = '\n'.join(difflib.unified_diff(vanilla, rust_minecraft, 'vanilla', 'rust-minecraft', n=2, lineterm=''))
         raise AssertionError(f'world settings differ (see {build}/vanilla.txt and rust-minecraft.txt):\n' + diff[:6000])
     if not any('minecraft:flat' in l for l in vanilla) or not any(l.startswith('ERROR: ') for l in vanilla):
         raise AssertionError(f'vanilla made no flat world or logged no error (see {build})')

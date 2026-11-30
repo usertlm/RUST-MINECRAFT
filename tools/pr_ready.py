@@ -58,7 +58,7 @@ HOST_SETUP = {
 # workspace (as its second runner does), so the vanilla data, preparations, recorded harness dependencies, passes and
 # machine slots are CI's; the parity state and probe builds stay per checkout.
 HARNESS_SETUP = {
-    "macmini": """export RUNNER_WORKSPACE="$HOME/.actions-runners/rust-minecraft/_work/rust-minecraft" RUNNER_TEMP="$(mktemp -d)"
+    "macmini": """export RUNNER_WORKSPACE="$HOME/.actions-runners/rust_minecraft/_work/rust_minecraft" RUNNER_TEMP="$(mktemp -d)"
 export GITHUB_PATH="$RUNNER_TEMP/path" GITHUB_ENV="$RUNNER_TEMP/env"
 bash tools/ci/runner-env.sh || exit 1
 while read -r entry; do PATH="$entry:$PATH"; done < "$GITHUB_PATH"; set -a; . "$GITHUB_ENV"; set +a

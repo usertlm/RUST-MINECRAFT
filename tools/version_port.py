@@ -461,16 +461,16 @@ def class_names(old, new, moved):
 
 def diff_classes(result, mapping):
     """The class diff, each changed or removed class with the RustMinecraft files and harnesses that concern it."""
-    rust-minecraft = {}
+    rust_minecraft = {}
     for name in result["changed"]:
         entry = vanilla_map.lookup(mapping, name)
         if entry["rust"] or entry["harnesses"]:
-            rust-minecraft[name] = entry
+            rust_minecraft[name] = entry
     for name in result["removed"]:
         entry = vanilla_map.lookup(mapping, name)
         if entry["rust"] or entry["harnesses"]:
-            rust-minecraft[name] = entry
-    result["rust-minecraft"] = rust-minecraft
+            rust_minecraft[name] = entry
+    result["rust-minecraft"] = rust_minecraft
     return result
 
 

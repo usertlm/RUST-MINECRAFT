@@ -5,8 +5,8 @@ the provider's network name (ClientboundCommandsPacket sends it; the commands
 report does not). The list comes from VanillaCommandSuggestionsExporter run
 against the pinned client jar:
 
-  javac --release 25 -proc:none -sourcepath mods/rust-minecraft/src/test/java -cp CLIENT_CP \\
-      -d BUILD mods/rust-minecraft/src/test/java/dev/rustminecraftlab/parity/VanillaCommandSuggestionsExporter.java
+  javac --release 25 -proc:none -sourcepath mods/rust_minecraft/src/test/java -cp CLIENT_CP \\
+      -d BUILD mods/rust_minecraft/src/test/java/dev/rustminecraftlab/parity/VanillaCommandSuggestionsExporter.java
   java -cp BUILD:CLIENT_CP dev.rustminecraftlab.parity.VanillaCommandSuggestionsExporter suggestions.tsv
   generate_command_suggestions.py suggestions.tsv
 """

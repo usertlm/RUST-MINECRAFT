@@ -8,26 +8,26 @@ settle and fly a fixed straight path at constant speed. Every frame time of
 every flight is kept and the statistics are computed here, by one function,
 for every game. RSS is sampled from outside the process for every game too.
 
-    python3 tools/perf_bench.py --game rust-minecraft --label rust-minecraft-m4
+    python3 tools/perf_bench.py --game rust_minecraft --label rust-minecraft-m4
     python3 tools/perf_bench.py --game vanilla --label vanilla-m4
     python3 tools/perf_bench.py --game vanilla-mods --label mods-m4
     python3 tools/perf_bench.py --table rust-minecraft-m4 vanilla-m4 mods-m4
 
 A ported mod pack against the same mods on their own loader (docs/modpacks.md, "Measured"):
 
-    python3 tools/perf_bench.py --game rust-minecraft --port-work WORK --label pack-rust-minecraft
+    python3 tools/perf_bench.py --game rust_minecraft --port-work WORK --label pack-rust_minecraft
     python3 tools/perf_bench.py --game neoforge --mod-jars JARS --deps DEPS --label pack-neoforge
 
 Games:
-  rust-minecraft       target/release/rust-minecraft-client, driven over its control socket
+  rust_minecraft       target/release/rust-minecraft-client, driven over its control socket
   vanilla       your own 26.3 client.jar + Fabric Loader + a dev-only driver
-                mod (mods/rust-minecraft/src/bench), built here; nothing of the game
+                mod (mods/rust_minecraft/src/bench), built here; nothing of the game
                 is redistributed
   vanilla-mods  the same + Sodium, Lithium, FerriteCore and ImmediatelyFast
                 (pinned in packs/mods.lock.json)
   neoforge      Minecraft 1.21.1 on NeoForge (dev-only, tools/neoforge_oracle.py
                 installs it under .local/neoforge-oracle) + a driver mod
-                (mods/rust-minecraft/src/neoforge-bench) + the jars of --mod-jars and
+                (mods/rust_minecraft/src/neoforge-bench) + the jars of --mod-jars and
                 --deps, the user's own; 26.3 options it does not know are ignored
 
 --port-work loads the mods a rust-minecraft-port-pack work folder carried over into

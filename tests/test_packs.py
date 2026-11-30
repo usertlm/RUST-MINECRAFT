@@ -388,7 +388,7 @@ class ComparisonTests(unittest.TestCase):
         result = compare_benchmarks.compare(baseline, candidate)
         self.assertEqual(result["mismatches"], [])
         self.assertIn("Only baseline: rustminecraftlab@0.16.0.", result["warnings"])
-        self.assertIn("Only candidate: rustminecraftlab@0.17.0, iris@1.11.7.", result["warnings"])
+        self.assertIn("Only candidate: iris@1.11.7, rustminecraftlab@0.17.0.", result["warnings"])
         for field in ["java_vendor", "java_vm_name", "java_runtime_version"]:
             candidate[field] = "Different implementation"
             self.assertTrue(any(f"Software {field} differs" in warning

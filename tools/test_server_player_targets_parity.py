@@ -159,13 +159,13 @@ def main():
 
     world = generate_world(vanilla_server, build)
     vanilla, vanilla_errors = run_side('vanilla', vanilla_server, client, build, world)
-    rust-minecraft, rust_minecraft_errors = run_side('rust-minecraft', rust_minecraft_server, client, build, world)
+    rust_minecraft, rust_minecraft_errors = run_side('rust-minecraft', rust_minecraft_server, client, build, world)
     (build / 'vanilla.txt').write_text('\n'.join(vanilla) + '\n', encoding='utf-8')
-    (build / 'rust-minecraft.txt').write_text('\n'.join(rust-minecraft) + '\n', encoding='utf-8')
+    (build / 'rust-minecraft.txt').write_text('\n'.join(rust_minecraft) + '\n', encoding='utf-8')
     errors = vanilla_errors + rust_minecraft_errors
-    if errors or vanilla != rust-minecraft:
+    if errors or vanilla != rust_minecraft:
         import difflib
-        diff = '\n'.join(difflib.unified_diff(vanilla, rust-minecraft, 'vanilla', 'rust-minecraft', n=1, lineterm=''))
+        diff = '\n'.join(difflib.unified_diff(vanilla, rust_minecraft, 'vanilla', 'rust-minecraft', n=1, lineterm=''))
         raise AssertionError(f'{len(errors)} errors, transcripts differ (see {build}/vanilla.txt and rust-minecraft.txt):\n'
                              + '\n'.join(errors[:10]) + '\n' + diff[:8000])
     for needle in ('gamemode 0', 'minecraft:diamond x3', 'effect minecraft:speed', 'respawn ' + NETHER,

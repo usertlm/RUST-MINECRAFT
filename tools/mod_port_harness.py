@@ -17,7 +17,7 @@ and what the game's loaders make of it. For every block and item the mod registe
 - recipes: each recipe's result, count and ingredients;
 - items: present, and their stack size.
 
-Each mod is probed on its own, against vanilla. Writes WORK/mods/<id>/harness/{rust-minecraft,result}.json
+Each mod is probed on its own, against vanilla. Writes WORK/mods/<id>/harness/{rust_minecraft,result}.json
 per mod and prints a table. Jars, facts and results stay
 in WORK, outside the repository.
 """
@@ -76,10 +76,10 @@ class Check:
         return {'passed': self.passed, 'failed': self.failed, 'examples': self.examples}
 
 
-def sound_upgrades(oracle, rust-minecraft):
+def sound_upgrades(oracle, rust_minecraft):
     """The oracle version's vanilla sound sets → this version's, through the vanilla blocks both have."""
     out = {}
-    for name, hs in rust-minecraft.get('vanilla_sounds', {}).items():
+    for name, hs in rust_minecraft.get('vanilla_sounds', {}).items():
         ob = oracle['blocks'].get(name)
         if ob:
             os_ = ob['states'].get(ob['default']) or next(iter(ob['states'].values()))
@@ -87,7 +87,7 @@ def sound_upgrades(oracle, rust-minecraft):
     return out
 
 
-def compare_mod(mod, oracle, rust-minecraft, carry, upgrades, old_items):
+def compare_mod(mod, oracle, rust_minecraft, carry, upgrades, old_items):
     checks = {c: Check() for c in CHECKS}
     prefix = mod + ':'
     templates = {prefix + b: t for b, t in carry.get('blocks', {}).items()}
@@ -95,7 +95,7 @@ def compare_mod(mod, oracle, rust-minecraft, carry, upgrades, old_items):
     for name, ob in oracle['blocks'].items():
         if not name.startswith(prefix):
             continue
-        hb = rust-minecraft['blocks'].get(name)
+        hb = rust_minecraft['blocks'].get(name)
         checks['blocks'].record(hb is not None, f'{name}: not in RustMinecraft ({carry.get("blocks_unknown", {}).get(name[len(prefix):], "left out")})')
         if hb is None:
             continue
@@ -132,11 +132,11 @@ def compare_mod(mod, oracle, rust-minecraft, carry, upgrades, old_items):
                     f'{name} on {face}: {placed} vs {template} {theirs}')
         for tag, members in vanilla_tags.items():
             if name in members:
-                checks['tags'].record(name in rust-minecraft['block_tags'].get(tag, []), f'{name}: not in #{tag}')
+                checks['tags'].record(name in rust_minecraft['block_tags'].get(tag, []), f'{name}: not in #{tag}')
     for rid, orec in oracle['recipes'].items():
         if not rid.startswith(prefix):
             continue
-        hrec = rust-minecraft['recipes'].get(rid)
+        hrec = rust_minecraft['recipes'].get(rid)
         if hrec is None:
             checks['recipes'].record(False, f'{rid} ({orec["type"]}): not loaded')
             continue
@@ -153,7 +153,7 @@ def compare_mod(mod, oracle, rust-minecraft, carry, upgrades, old_items):
     for iid, oi in oracle['items'].items():
         if not iid.startswith(prefix):
             continue
-        hi = rust-minecraft['items'].get(iid)
+        hi = rust_minecraft['items'].get(iid)
         checks['items'].record(hi is not None and hi['max_stack_size'] == oi['max_stack_size'],
                                f'{iid}: {"missing" if hi is None else "stack " + str(hi["max_stack_size"])}')
     result = {c: v.json() for c, v in checks.items()}
@@ -196,10 +196,10 @@ def main():
         out = work / 'mods' / mod / 'harness' / 'rust-minecraft.json'
         out.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run([str(probe), args.resources, str(work), str(out), mod], check=True)
-        rust-minecraft = json.loads(out.read_text())
+        rust_minecraft = json.loads(out.read_text())
         carry_report = work / 'mods' / mod / 'carry-report.json'
         carry = json.loads(carry_report.read_text()) if carry_report.exists() else {}
-        rows.append(compare_mod(mod, oracle, rust-minecraft, carry, sound_upgrades(oracle, rust-minecraft), old_items))
+        rows.append(compare_mod(mod, oracle, rust_minecraft, carry, sound_upgrades(oracle, rust_minecraft), old_items))
     print(f'{"mod":<16} {"result":<7} ' + ' '.join(f'{c:>12}' for c in CHECKS))
     for result in rows:
         mod = result['mod']

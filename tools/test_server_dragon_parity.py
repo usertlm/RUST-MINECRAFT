@@ -98,7 +98,7 @@ def main():
     subprocess.run(['javac', '--release', str(lock['minecraft']['java_major']), '-proc:none', '-nowarn', '-sourcepath',
                     lab.ROOT / 'mods/rust-minecraft/src/test/java', '-cp', dependencies, '-d', classes, oracle],
                    cwd=lab.ROOT, check=True, capture_output=True)
-    # SERVER_DRAGON_SIDES=vanilla (or rust-minecraft) runs one side and reads the other's last transcript.
+    # SERVER_DRAGON_SIDES=vanilla (or rust_minecraft) runs one side and reads the other's last transcript.
     sides = [s for s in os.environ.get('SERVER_DRAGON_SIDES', 'vanilla,rust-minecraft').split(',') if s]
     if 'rust-minecraft' in sides:
         subprocess.run(['cargo', 'build', '--release', '-p', 'rust-minecraft-client', '--bin', 'rust-minecraft-client'], cwd=lab.ROOT,

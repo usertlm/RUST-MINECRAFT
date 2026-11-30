@@ -219,14 +219,14 @@ def main():
     os.environ['RUST_MINECRAFT_API_DISCOVERY'] = discovery
     try:
         vanilla = run_side('vanilla', vanilla_server, build, services)
-        rust-minecraft = run_side('rust-minecraft', rust_minecraft_server, build, services)
+        rust_minecraft = run_side('rust-minecraft', rust_minecraft_server, build, services)
     finally:
         services.stop()
     (build / 'vanilla.txt').write_text('\n'.join(vanilla) + '\n', encoding='utf-8')
-    (build / 'rust-minecraft.txt').write_text('\n'.join(rust-minecraft) + '\n', encoding='utf-8')
-    if vanilla != rust-minecraft:
+    (build / 'rust-minecraft.txt').write_text('\n'.join(rust_minecraft) + '\n', encoding='utf-8')
+    if vanilla != rust_minecraft:
         import difflib
-        diff = '\n'.join(difflib.unified_diff(vanilla, rust-minecraft, 'vanilla', 'rust-minecraft', n=1, lineterm=''))
+        diff = '\n'.join(difflib.unified_diff(vanilla, rust_minecraft, 'vanilla', 'rust-minecraft', n=1, lineterm=''))
         raise AssertionError(f'transcripts differ (see {build}/vanilla.txt and rust-minecraft.txt):\n' + diff[:6000])
     if not any('Notch' in l for l in vanilla if l.startswith('usercache.json')):
         raise AssertionError(f'the cache never held the looked-up account (see {build})')

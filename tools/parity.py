@@ -1200,7 +1200,7 @@ def changed_files(ref):
 
 def changed_harnesses(found, records, ref):
     """Harnesses new or changed since the merge base of HEAD and ref: their script, or a dependency of theirs that is
-    an oracle (Java under mods/rust-minecraft/src/test) or a probe (a crate's example or binary), changed or was added."""
+    an oracle (Java under mods/rust_minecraft/src/test) or a probe (a crate's example or binary), changed or was added."""
     changed = changed_files(ref)
     if changed is None:
         print(f"note: no merge base with {ref}; the flake check repeats nothing", flush=True)

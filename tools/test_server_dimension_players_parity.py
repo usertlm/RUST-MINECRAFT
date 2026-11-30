@@ -135,10 +135,10 @@ def main():
     vanilla_all = run_side('vanilla', vanilla_server, client, build, world)
     rust_minecraft_all = run_side('rust-minecraft', rust_minecraft_server, client, build, world)
     errors = [l for l in vanilla_all + rust_minecraft_all if ' error ' in f' {l} ' or 'disconnected' in l]
-    vanilla, rust-minecraft = shown(vanilla_all), shown(rust_minecraft_all)
-    if errors or vanilla != rust-minecraft:
+    vanilla, rust_minecraft = shown(vanilla_all), shown(rust_minecraft_all)
+    if errors or vanilla != rust_minecraft:
         import difflib
-        diff = '\n'.join(difflib.unified_diff(vanilla, rust-minecraft, 'vanilla', 'rust-minecraft', n=1, lineterm=''))
+        diff = '\n'.join(difflib.unified_diff(vanilla, rust_minecraft, 'vanilla', 'rust-minecraft', n=1, lineterm=''))
         raise AssertionError(f'{len(errors)} errors, transcripts differ (see {build}/vanilla.txt and rust-minecraft.txt):\n'
                              + '\n'.join(errors[:10]) + '\n' + diff[:6000])
     if sum(' respawn ' in l for l in vanilla) < 6:

@@ -154,7 +154,7 @@ def main():
     subprocess.run(['javac', '--release', str(lock['minecraft']['java_major']), '-proc:none', '-nowarn', '-sourcepath',
                     lab.ROOT / 'mods/rust-minecraft/src/test/java', '-cp', dependencies, '-d', classes, oracle],
                    cwd=lab.ROOT, check=True, capture_output=True)
-    # SERVER_ENTITIES_SIDES=vanilla (or rust-minecraft) runs one side and reads the other's last transcript.
+    # SERVER_ENTITIES_SIDES=vanilla (or rust_minecraft) runs one side and reads the other's last transcript.
     sides = [s for s in os.environ.get('SERVER_ENTITIES_SIDES', 'vanilla,rust-minecraft').split(',') if s]
     if 'rust-minecraft' in sides:
         subprocess.run(['cargo', 'build', '--release', '-p', 'rust-minecraft-client', '--bin', 'rust-minecraft-client'], cwd=lab.ROOT,
@@ -175,11 +175,11 @@ def main():
             results[label] = run_side(label, command, client, build, world)
         else:
             results[label] = (build / f'{label}.txt').read_text(encoding='utf-8').splitlines()
-    vanilla, rust-minecraft = scene_lines(results['vanilla']), scene_lines(results['rust-minecraft'])
+    vanilla, rust_minecraft = scene_lines(results['vanilla']), scene_lines(results['rust-minecraft'])
     errors = [l for l in results['vanilla'] + results['rust-minecraft'] if l.startswith('error')]
-    if errors or vanilla != rust-minecraft:
+    if errors or vanilla != rust_minecraft:
         import difflib
-        diff = '\n'.join(difflib.unified_diff(vanilla, rust-minecraft, 'vanilla', 'rust-minecraft', n=0, lineterm=''))
+        diff = '\n'.join(difflib.unified_diff(vanilla, rust_minecraft, 'vanilla', 'rust-minecraft', n=0, lineterm=''))
         raise AssertionError(f'{len(errors)} errors, transcripts differ (see {build}/vanilla.txt and rust-minecraft.txt):\n'
                              + '\n'.join(errors[:10]) + '\n' + diff[:8000])
     if len(vanilla) < len(SCENE) - 2:

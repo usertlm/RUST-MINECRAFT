@@ -360,10 +360,10 @@ def main():
     discovery = services.url + '/minecraft/client'
     vanilla = ['java', '-Xmx2g', '-Duser.timezone=UTC', f'-Dminecraft.api.discovery.host={discovery}',
                '-cp', dependencies, 'net.minecraft.server.Main', 'nogui']
-    rust-minecraft = [binary, '--resources', lab.LOCAL / 'rust-minecraft-client/26.3', '--dedicated', '--nogui']
+    rust_minecraft = [binary, '--resources', lab.LOCAL / 'rust-minecraft-client/26.3', '--dedicated', '--nogui']
     checks, transcripts = [], {}
     try:
-        for label, command in [('vanilla', vanilla), ('rust-minecraft', rust-minecraft)]:
+        for label, command in [('vanilla', vanilla), ('rust-minecraft', rust_minecraft)]:
             side_checks, transcripts[label] = run_side(label, command, binary, build, services, discovery)
             checks += [f'{label}: {c}' for c in side_checks]
     finally:

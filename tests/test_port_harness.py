@@ -4,7 +4,7 @@ import unittest
 
 from tools import port_harness as harness
 
-JAVAC = """/x/mods/rust-minecraft/src/test/java/dev/rustminecraftlab/parity/ParityData.java:45: error: cannot find symbol
+JAVAC = """/x/mods/rust_minecraft/src/test/java/dev/rustminecraftlab/parity/ParityData.java:45: error: cannot find symbol
   symbol:   variable WORLD
   location: class RegistryLayer
 1 error

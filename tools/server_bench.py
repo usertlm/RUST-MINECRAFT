@@ -13,7 +13,7 @@ then measures for a while:
   "moved wrongly" lines);
 - the start time to `Done`, and every bot that failed to join or was dropped.
 
-    python3 tools/server_bench.py --servers rust-minecraft,vanilla --bots 1,10,25 --behaviour walk,explore
+    python3 tools/server_bench.py --servers rust_minecraft,vanilla --bots 1,10,25 --behaviour walk,explore
 
 The bots can run on another machine, so they don't take the server's CPU: `--bots-via 'ssh macmini'` with
 `--bots-bin` naming rust-minecraft-bots there and `--connect` the address it reaches this machine at. `--nice 19`
