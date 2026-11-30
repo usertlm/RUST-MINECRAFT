@@ -4,7 +4,7 @@
 /// interface but `log` is a capability: the mod's manifest lists the ones it
 /// uses, the player sees them before turning the mod on, and the game refuses
 /// a component that imports one its manifest does not declare.
-package horizon:mods@0.1.0;
+package rust-minecraft:mods@0.1.0;
 
 /// The mod's log, in the game's log under the mod's id. Always granted.
 interface log {
