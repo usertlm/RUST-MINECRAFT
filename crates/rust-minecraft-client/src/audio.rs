@@ -548,6 +548,9 @@ impl Audio {
     pub fn silent(root: &Path) -> Self {
         Self::with_output(root, false)
     }
+    // Without the `audio` feature `Self::open` always errors, so the `Ok` arm
+    // of the match below is unreachable in that build.
+    #[cfg_attr(not(feature = "audio"), allow(unreachable_code))]
     fn with_output(root: &Path, output: bool) -> Self {
         let registry = SoundRegistry::load(root);
         if output && registry.is_empty() {
