@@ -52,6 +52,10 @@ The binary is written to `target/fast/rust-minecraft-client.exe`.
 
 ## Running
 
+A pre-built launcher for the game is available in the
+[RM Lunch Box](https://github.com/usertlm/RM-lunch-box) repository — download it
+and it prepares, updates and launches RustMinecraft for you.
+
 - **Windows**: double-click `launch.bat`, or run:
 
   ```bat
