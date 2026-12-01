@@ -199,7 +199,7 @@ impl Default for Settings {
             // capped frame rate leaves the cores idle when VSync is off.
             max_fps: 120,
             vsync: true,
-            fullscreen: false,
+            fullscreen: true,
             smooth_lighting: true,
             clouds: "true".into(),
             cloud_range: 128,
